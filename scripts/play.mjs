@@ -8,13 +8,15 @@ const p = await (await b.newContext({ viewport: { width: +w, height: +h }, devic
 p.on('pageerror', e => say('ERROR', e.message)); p.on('response', r => { if (r.status() >= 400) say(r.status(), r.url().split('/').slice(3).join('/')) })
 if (!process.env.REAL) await p.addInitScript(() => { const s = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { this.playbackRate.value = 6; return s.apply(this, a) } }) // quicker than real time
 if (process.env.DPR) await p.addInitScript(() => { const s = setTimeout; window.setTimeout = (f, ms) => s(f, ms === 1900 ? 8000 : ms) }) // large pictures take longer to shoot, so the map stands still
+if (process.env.VIA) await p.goto(process.env.VIA) // a share link opens the door first
+let bytes = 0; const net = await p.context().newCDPSession(p); await net.send('Network.enable'); await net.send('Network.setCacheDisabled', { cacheDisabled: true }); net.on('Network.loadingFinished', e => { bytes += e.encodedDataLength })
 let n = 0; const shot = async name => p.screenshot({ path: out + '/' + String(n++).padStart(2, '0') + '-' + name + '.png' })
-await p.goto((process.env.AT || 'http://127.0.0.1:4791/') + '?open&lang=' + lang + (process.env.ROUND ? '&round=' + process.env.ROUND : '')); await p.waitForFunction(() => !document.querySelector('#enter').disabled); await p.waitForTimeout(600)
+await p.goto((process.env.AT || 'http://127.0.0.1:4791/') + (floor > 1 ? '?open&' : '?') + 'lang=' + lang + (process.env.ROUND ? '&round=' + process.env.ROUND : '')); await p.waitForFunction(() => !document.querySelector('#enter').disabled); await p.waitForTimeout(600); say((bytes / 1e6).toFixed(2) + ' MB until the door opens')
 await shot('door'); const press = async l => +w < 800 ? l.tap() : l.click()
 await press(+floor > 1 ? p.locator('.room').nth(floor - 1) : p.locator('#enter'))
 const lineIs = l => (lang === 'en' ? l.en : l.say)
 for (const how of plan) {
-  let step = 0, round = null; await p.waitForSelector('.replies:not(.done) .reply', { timeout: 60000 })
+  let step = 0, round = null; await p.waitForSelector('.replies:not(.done) .reply', { timeout: 60000 }); say((bytes / 1e6).toFixed(2) + ' MB so far')
   for (;;) {
     await p.waitForFunction(() => document.querySelector('.replies:not(.done) .reply') || !document.querySelector('#down').hidden, null, { polling: 60, timeout: 60000 })
     if (await p.isVisible('#down')) break
