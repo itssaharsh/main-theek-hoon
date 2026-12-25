@@ -4,47 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Main Theek Hoon: her questions are easy, your answers are not</title>
-<meta name="description" content="A talking game in Hinglish. Riya asks, you answer, and every wrong word digs the hole a little deeper.">
-<meta name="theme-color" content="#120b08">
+<meta name="description" content="A talking game in Hinglish and English. Seven floors, three hearts. On every floor Riya asks, and she remembers what you said.">
+<meta name="theme-color" content="#0b1020">
 <link rel="preload" href="font/Modak-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffb52e'/%3E%3Cellipse cx='16' cy='19' rx='10' ry='6' fill='%23120b08'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffb52e'/%3E%3Cpath d='M16 26 6.5 16.4a5.6 5.6 0 0 1 8-7.9l1.5 1.6 1.5-1.6a5.6 5.6 0 0 1 8 7.9z' fill='%238c1c2b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-screen="door">
-<canvas id="room" aria-hidden="true"></canvas>
-<div class="dusk" aria-hidden="true"></div>
-
+<body data-screen="house">
 <header>
-  <button id="list-tab" class="tab" hidden aria-expanded="false" aria-controls="list">Riya ki list <b id="list-count">0</b></button>
-  <p id="depth" class="depth" hidden aria-live="polite"><b>0</b> metre neeche</p>
+  <p id="hearts" class="hearts" role="img"></p>
+  <p id="where" class="where"></p>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="hi">Hinglish</button><button data-lang="en">English</button></div>
 </header>
 
-<ol id="list" class="list" hidden aria-label="What you have said so far"></ol>
+<section id="house" class="house">
+  <div id="world" class="world">
+    <div class="sky"><h1>Main<br>Theek<br>Hoon</h1></div>
+    <ol id="floors"></ol>
+    <div class="deep"></div>
+  </div>
+  <div id="door" class="door">
+    <p id="lead" class="lead"></p>
+    <p id="rule" class="small"></p>
+    <button id="enter" class="go" disabled></button>
+    <p id="choose" class="small" hidden></p>
+  </div>
+</section>
 
-<main>
-  <section id="door" class="door">
-    <h1>Main<br>Theek<br>Hoon</h1>
-    <p class="lead">Riya ke sawaal aasaan hain. <br>Tumhare jawaab nahi.</p>
-    <p class="en">Her questions are easy. Your answers are not.</p>
-    <button id="enter" class="go" disabled>Darwaza khul raha hai</button>
-    <p class="credit">Riya is made from <a href="https://studio.blender.org/characters/rain/">Rain Rig</a> (CC) Blender Foundation | studio.blender.org, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed by us.</p>
-  </section>
-
-  <section id="talk" class="talk" hidden>
+<section id="talk" class="talk" hidden>
+  <picture><source id="wide" media="(orientation: landscape) and (min-width: 820px)"><img id="tall" alt=""></picture>
+  <div class="panel">
     <p id="line" class="line" aria-live="polite"></p>
-    <p id="line-en" class="en"></p>
+    <p id="line-en" class="small"></p>
     <div id="replies" class="replies"></div>
-    <button id="mic" class="mic" hidden><span class="ring"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span id="mic-text">ya bol ke jawaab do</span></button>
-  </section>
+    <button id="mic" class="mic" hidden><span class="ring"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span id="mic-text"></span></button>
+    <button id="down" class="go" hidden></button>
+  </div>
+</section>
 
-  <section id="end" class="end" hidden>
-    <p class="metres"><b id="end-depth"></b><span id="end-unit"></span></p>
+<section id="end" class="end" hidden>
+  <img id="end-picture" alt="">
+  <div class="panel">
+    <div class="reach"><p id="end-big" class="big"></p><div id="end-house" class="mini" aria-hidden="true"></div></div>
+    <p id="end-where" class="line"></p>
+    <p id="end-hearts" class="small"></p>
     <div id="end-quotes" class="quotes"></div>
-    <p id="end-line" class="line"></p>
-    <p id="end-en" class="en"></p>
-    <div class="row"><button id="again" class="soft">Phir se</button><button id="next" class="go">Agla sawaal</button></div>
-  </section>
-</main>
+    <button id="again" class="go"></button>
+    <div class="row"><button id="share" class="soft"></button><button id="map" class="soft"></button></div>
+  </div>
+</section>
 <script type="module" src="app.js"></script>
 </body>
 </html>

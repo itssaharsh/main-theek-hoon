@@ -1,10 +1,8 @@
-// The rules of a round. No screen, no sound, no clock: only what was asked, what was answered, and how deep the hole is.
+// The rules of a round. No screen, no sound, no clock: only what was asked and what was answered.
 // A round is data in one of two shapes. A case is a row of questions with one trap; a talk is a tree where each reply has its own reaction.
 
-export const FALL = 7 // metres of the last fall, when she closes the case
-
 export function start(round) {
-  return { at: round.nodes ? round.start : 0, list: [], depth: 0, end: null }
+  return { at: round.nodes ? round.start : 0, list: [], end: null }
 }
 
 // {"1":[2],"4":[1,3]} fits when question 1 was answered with reply 2 and question 4 with reply 1 or 3. No condition fits always.
@@ -22,8 +20,8 @@ export function answer(round, state, pick, said) {
   if (state.end) throw new Error('the round is over')
   const reply = question(round, state).replies[pick]
   if (!reply) throw new Error('no such reply')
-  const list = [...state.list, { step: state.list.length + 1, pick, text: said || reply.text, en: said ? '' : reply.en, spoken: Boolean(said) }]
-  const next = { at: state.at, list, depth: state.depth + reply.metres, end: null }
+  const list = [...state.list, { step: state.list.length + 1, pick, text: said || reply.text, en: said || reply.en, spoken: Boolean(said) }]
+  const next = { at: state.at, list, end: null }
 
   if (round.nodes) {
     if (reply.next) next.at = reply.next
@@ -34,7 +32,6 @@ export function answer(round, state, pick, said) {
     next.at = state.at + 1
   } else {
     const n = round.closes.findIndex(c => fits(c.when, list)) // the first that fits; the last one always does
-    next.depth += FALL
     next.end = { won: false, finisher: list.at(-1), quote: list[round.quote - 1], line: round.closes[n], key: 'close-' + (n + 1) }
   }
   return { state: next, reply }

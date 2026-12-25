@@ -1,7 +1,7 @@
 // The page and the functions on this computer. node --env-file=.env scripts/dev.mjs
 import http from 'node:http'
 import { readFile } from 'node:fs/promises'
-const type = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', mp3: 'audio/mpeg', woff2: 'font/woff2', json: 'application/json', glb: 'model/gltf-binary' }, port = +(process.env.PORT || 4791)
+const type = { html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', mp3: 'audio/mpeg', woff2: 'font/woff2', json: 'application/json', webp: 'image/webp' }, port = +(process.env.PORT || 4791)
 http.createServer(async (req, res) => {
   const p = new URL(req.url, 'http://x').pathname, api = /^\/api\/(\w+)$/.exec(p)?.[1]
   try {

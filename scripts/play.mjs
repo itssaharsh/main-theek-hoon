@@ -1,20 +1,34 @@
-// Plays rounds in a real browser and keeps pictures. node scripts/play.mjs <folder> <width> <height> <round number> <reply texts, by their start, "|" between them> [wav that is spoken instead of reply 1]
+// Plays the game in a browser and takes pictures. CHROME=... node scripts/play.mjs <folder> <width> <height> <floor 1-7> <lang> <how each round goes: w or l, such as llw> [wav file for the microphone]
 import { chromium } from 'playwright-core'
-const [dir, w, h, nr, picks, wav] = process.argv.slice(2)
-const b = await chromium.launch({ executablePath: process.env.CHROME, args: [...(process.env.GPU ? ['--use-angle=gl-egl'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(wav ? ['--use-file-for-fake-audio-capture=' + wav + '%noloop'] : [])] })
-const p = await (await b.newContext({ viewport: { width: +w, height: +h }, hasTouch: true, permissions: ['microphone'] })).newPage()
-p.on('console', m => { if (m.type() === 'error') console.log('PAGE', m.text(), m.location().url) }); p.on('pageerror', e => console.log('ERROR', e.message))
-p.on('crash', () => { console.log('CRASH'); process.exit(1) })
-const t0 = Date.now(), t = () => ((Date.now() - t0) / 1000).toFixed(1) + 's'
-await p.goto((process.env.AT || 'http://127.0.0.1:4791/') + '?look&from=' + nr); await p.waitForFunction(() => window.stage && !document.querySelector('#enter').disabled, null, { timeout: 90000 }); console.log(t(), 'ready')
-await p.evaluate(() => stage.renderer.setAnimationLoop(null)) // slow machine: draw a few times a second only
-await p.evaluate(() => { setInterval(() => { for (let i = 0; i < 6; i++) stage.frame(1 / 24, true) }, 250) })
-let n = 0; const shot = async name => { await p.evaluate(() => { for (let i = 0; i < 40; i++) stage.frame(1 / 30, true); stage.frame(1 / 30) }); await p.screenshot({ path: dir + '/' + String(n++).padStart(2, '0') + '-' + name + '.png', timeout: 90000 }) }
-await p.click('#enter'); let first = wav
-for (const pick of picks.split('|')) {
-  await p.waitForSelector('.replies:not(.done) .reply', { timeout: 60000 }); console.log(t(), 'SHE', await p.textContent('#line')); await shot('ask')
-  if (first) { first = null; await p.click('#mic'); await p.waitForSelector('.reply.picked', { timeout: 40000 }); console.log(t(), 'SPOKE', await p.textContent('.picked')) }
-  else { await p.locator('.reply', { hasText: pick }).first().click(); console.log(t(), 'YOU', pick) }
+import { readFileSync } from 'node:fs'
+const [out, w, h, floor, lang, plan, wav] = process.argv.slice(2), read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
+const cases = read('cases.json'), talks = read('talks.json'), t0 = Date.now(), say = (...x) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...x)
+const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(wav ? ['--use-file-for-fake-audio-capture=' + wav + '%noloop'] : [])] })
+const p = await (await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: +(process.env.DPR || 1), hasTouch: +w < 800 })).newPage()
+p.on('pageerror', e => say('ERROR', e.message)); p.on('response', r => { if (r.status() >= 400) say(r.status(), r.url().split('/').slice(3).join('/')) })
+if (!process.env.REAL) await p.addInitScript(() => { const s = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { this.playbackRate.value = 6; return s.apply(this, a) } }) // quicker than real time
+let n = 0; const shot = async name => p.screenshot({ path: out + '/' + String(n++).padStart(2, '0') + '-' + name + '.png' })
+await p.goto((process.env.AT || 'http://127.0.0.1:4791/') + '?open&lang=' + lang + (process.env.ROUND ? '&round=' + process.env.ROUND : '')); await p.waitForFunction(() => !document.querySelector('#enter').disabled); await p.waitForTimeout(600)
+await shot('door'); await p.evaluate(i => document.querySelectorAll('.room')[i].click(), floor - 1)
+const lineIs = l => (lang === 'en' ? l.en : l.say)
+for (const how of plan) {
+  let step = 0, round = null; await p.waitForSelector('.replies:not(.done) .reply', { timeout: 60000 })
+  for (;;) {
+    await p.waitForFunction(() => document.querySelector('.replies:not(.done) .reply') || !document.querySelector('#down').hidden, null, { polling: 60, timeout: 60000 })
+    if (await p.isVisible('#down')) break
+    const line = await p.textContent('#line'), texts = await p.$$eval('.reply span', x => x.map(e => e.textContent)), key = lang === 'en' ? 'en' : 'text'
+    round ||= [...cases, ...talks.map(t => ({ ...t, steps: [t.nodes[t.start]] }))].find(c => c.steps[0].replies.every(r => texts.includes(r[key])))
+    if (!round) { say('unknown round', line); process.exit(1) }
+    step++; const want = round.way?.[step], node = round.nodes && Object.values(round.nodes).find(q => q.replies.every(r => texts.includes(r[key])))
+    let i = node ? node.replies.findIndex(r => (how === 'w') === ['heart', 'okay'].includes(r.outcome)) : how === 'w' && want ? want - 1 : (want ? 0 : step % 4)
+    const text = (node || round.steps[step - 1]).replies[Math.max(0, i)][key]
+    if (step < 3) await shot('ask'); say(round.id, '|', line, '|', text)
+    if (wav && step === 1) { await p.click('#mic'); await p.waitForSelector('.replies.done', { timeout: 25000 }); say('SPOKE', await p.textContent('.reply.picked')) } else await p.evaluate(t => [...document.querySelectorAll('.reply')].find(e => e.firstChild.textContent === t).click(), text)
+    await p.waitForFunction(() => document.querySelector('.replies.done') || !document.querySelector('.reply'), null, { polling: 30 }); await p.waitForTimeout(50)
+  }
+  await p.waitForTimeout(1500); await shot('close'); say(how, (await p.textContent('#line')), '|', await p.getAttribute('#hearts', 'aria-label'), '|', await p.textContent('#down'))
+  await p.click('#down'); await p.waitForTimeout(300)
+  if (await p.isVisible('#end')) { await p.waitForTimeout(400); await shot('end'); say('END', (await p.innerText('#end')).replace(/\n+/g, ' / ')); break }
+  if (await p.isVisible('#house')) { await p.waitForTimeout(1750); await shot('map') }
 }
-let last = ''; for (;;) { const l = await p.evaluate(() => document.querySelector('#talk').hidden ? '' : document.querySelector('#line').textContent); if (l !== last) { if (l) { console.log(t(), 'SHE', l); await shot('close') } last = l } if (!l) break; await p.waitForTimeout(200) }
-await p.waitForTimeout(1500); await shot('end'); console.log(t(), 'END', (await p.innerText('#end')).replace(/\s+/g, ' ')); await b.close()
+await b.close()

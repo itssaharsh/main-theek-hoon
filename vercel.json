@@ -38,7 +38,7 @@
       ]
     },
     {
-      "source": "/(voice|models|sound)/(.*)",
+      "source": "/(voice|floors|sound)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

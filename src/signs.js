@@ -1,0 +1,3 @@
+// Two small drawings: a heart that can break in two, and a chilli for how hot a floor is.
+export const HEART = '<svg viewBox="0 0 32 30"><path class="gone" d="M16 27 3.4 14.7a8 8 0 0 1 0-11.5 8 8 0 0 1 11.3 0L16 4.6l1.3-1.4a8 8 0 0 1 11.3 0 8 8 0 0 1 0 11.5z"/><path class="left" d="M16 27 3.4 14.7a8 8 0 0 1 0-11.5 8 8 0 0 1 11.3 0L16 4.6l-2.5 6 4 4z"/><path class="right" d="M16 27l1.5-12.4-4-4 2.5-6 1.3-1.4a8 8 0 0 1 11.3 0 8 8 0 0 1 0 11.5z"/></svg>'
+export const MIRCHI = '<svg viewBox="0 0 24 14"><path d="M5 4.5c-2 5.5 6 9.5 17 7.5-5-1-8-3.5-9.5-7.5z" fill="#ff5436"/><path d="M4.5 4.8C6 3 11 2.8 12.8 4.6 11 6.4 6 6.6 4.5 4.8zM5.5 4C5 2.5 3.5 1.5 1.5 1.5" fill="#63b04d" stroke="#63b04d" stroke-width="1.4" stroke-linecap="round"/></svg>'
