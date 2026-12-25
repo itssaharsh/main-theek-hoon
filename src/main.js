@@ -11,7 +11,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms))
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches
 
 // what is played, in this order; a new case in the data only needs its name here
-const ORDER = ['sabse-sundar', 's1', 's5', 's4', 'a1']
+const ORDER = ['sabse-sundar', 's1', 's5', 's4', 'a1', 's22', 's13', 's2', 's21', 's12', 's24', 's14', 's3', 's11', 's23', 's15', 's25']
 const rounds = ORDER.map(id => talks.find(t => t.id === id) || cases.find(c => c.id === id))
 const SLOW = 4500 // she notices when an answer takes longer than this
 

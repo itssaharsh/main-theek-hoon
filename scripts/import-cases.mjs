@@ -11,7 +11,8 @@ const first = (rules, text, other) => rules.find(([r]) => r.test(text || ''))?.[
 
 const cases = read('CASES-BANK.json').map(c => {
   const [, say, , en = ''] = c.aftertaste.match(/^(.*?)( \(([^()]+)\))?$/s)
-  const line = l => ({ say: l.line || l.riya, en: l.en || '' }), when = l => (Object.keys(l.when || {}).length ? { when: l.when } : {})
+  const hers = s => s.replace(/(\w+)\/\w+/g, '$1') // "sunaungi/sunaunga": her form comes first
+  const line = l => ({ say: hers(l.line || l.riya), en: l.en || '' }), when = l => (Object.keys(l.when || {}).length ? { when: l.when } : {})
   // a wording that needs the whole way through is never heard: the round is over by then
   return {
     id: c.id.toLowerCase(), title: c.title, quote: c.trap_laid_at, way: c.way,
@@ -21,7 +22,7 @@ const cases = read('CASES-BANK.json').map(c => {
       ...(s.slow_line && { slow: { say: s.slow_line, en: s.slow_line_en } }),
       replies: s.replies.map((r, j) => ({ text: r.text, en: r.en, metres: c.way[i + 1] === j + 1 ? 0 : Math.max(1, r.hole) })),
     })),
-    closes: c.closes.map(l => ({ ...when(l), ...line(l) })), won: line(c.won), after: { say, en },
+    closes: c.closes.map(l => ({ ...when(l), ...line(l) })), won: line(c.won), after: { say: hers(say), en },
   }
 })
 

@@ -32,6 +32,12 @@ for (const c of cases) test(c.title + ': one way through, every other road close
   assert.ok(c.steps.every(s => s.replies.length === 4))
 })
 
+for (const [id, lines] of Object.entries(read('spoken.json')).filter(([id]) => cases.some(c => c.id === id))) test(id + ': she has a recorded line for every road', () => {
+  const c = cases.find(c => c.id === id), need = new Set(['won', 'after', ...[1, 2, 3, 4].map(n => `said-${c.quote}-${n}`)])
+  for (const g of games(c)) [...g.keys, g.end.key].forEach(k => need.add(k))
+  assert.deepEqual(Object.keys(lines).filter(k => !k.endsWith('-slow')).sort(), [...need].sort())
+})
+
 for (const t of talks) test(t.title + ': ends on every road', () => {
   const all = [...games(t)]
   assert.ok(all.every(g => g.list.length <= 6))
