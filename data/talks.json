@@ -1,0 +1,2951 @@
+[
+ {
+  "id": "sabse-sundar",
+  "title": "Sabse Sundar",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Sach batao. Main duniya ki sabse sundar ladki hoon na?",
+    "en": "Tell me the truth. I am the most beautiful girl in the world, right?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Top ten mein toh pakka ho.",
+      "en": "Definitely in the top ten.",
+      "outcome": "shout",
+      "metres": 0,
+      "next": "n2b",
+      "react": {
+       "say": "Top TEN? Matlab nau log mujhse aage baithe hain?",
+       "en": "Top TEN? So nine people are sitting ahead of me?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Pata nahi. Nazar tumse hati hi nahi.",
+      "en": "No idea. My eyes never left you.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Nazar nahi hati? Isliye doodh roz ubal ke girta hai. Maaf kiya.",
+       "en": "Your eyes never leave me? So that is why the milk boils over every day. Forgiven.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Haan, poori duniya mein!",
+      "en": "Yes, in the whole world!",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "Ohhh. Poori duniya mein.",
+       "en": "Ohhh. In the whole world.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Statistics ke hisaab se toh haan, pakka.",
+      "en": "According to statistics, yes, for sure.",
+      "outcome": "hole",
+      "metres": 3,
+      "next": "n2",
+      "react": {
+       "say": "Statistics? Yeh data kab collect hua? Jab 'office mein bahut kaam' tha?",
+       "en": "Statistics? When was this data collected? When there was 'so much work at office'?",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Toh tumne duniya ki saari ladkiyan dekh li hain?",
+    "en": "So you have seen all the girls in the world?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Suraj dekh liya. Taare kaun ginta hai?",
+      "en": "I have seen the sun. Who counts stars?",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Suraj? Achha, isliye AC ka bill itna aata hai. Idhar aao.",
+       "en": "The sun? So that is why the AC bill is so high. Come here.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Nahi nahi! Maine kisi ko nahi dekha!",
+      "en": "No no! I have not looked at anyone!",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n3",
+      "react": {
+       "say": "Achha. Kisi ko bhi nahi.",
+       "en": "I see. Not at anyone.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Sirf photos mein! Asli mein ek bhi nahi.",
+      "en": "Only in photos! Not one in real life.",
+      "outcome": "okay",
+      "metres": 0,
+      "next": "n3b",
+      "react": {
+       "say": "Ohhh. Toh phone pe yeh padhai chalti hai.",
+       "en": "Ohhh. So this is what you study on your phone.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Sab nahi, par kaafi.",
+      "en": "Not all, but quite a few.",
+      "outcome": "shout",
+      "metres": 0,
+      "next": "n3b",
+      "react": {
+       "say": "KAAFI? Chalo, kam se kam mehnat toh ki.",
+       "en": "QUITE A FEW? Well, at least you worked hard.",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": "Theek hai. Number one ka naam batao. Main bas congratulate karungi.",
+    "en": "Fine. Tell me the name of number one. I only want to congratulate them.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Arre, number one toh tum hi ho, obviously!",
+      "en": "But number one is you, obviously!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "'Top ten mein toh pakka ho.' Do second mein number one? Kisko hataya?",
+       "en": "'Definitely in the top ten.' Number one in two seconds? Whom did you remove?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Number one toh Mummy hain!",
+      "en": "Number one is Mummy!",
+      "outcome": "okay",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Nice try. Ab number do se nau tak. Woh bhi Mummy hain?",
+       "en": "Nice try. Now number two to nine. Are they Mummy too?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "List mein das ke das naam tumhare hain.",
+      "en": "All ten names on the list are yours.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Das ke das main? Toh number saat wali mujhse zyada cute kyun hai? Mazaak hai. Aao.",
+       "en": "All ten are me? Then why is number seven cuter than me? Joking. Come here.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Naam yaad nahi, bas smile yaad hai.",
+      "en": "I forget the name, I only remember the smile.",
+      "outcome": "hole",
+      "metres": 12,
+      "next": null,
+      "react": {
+       "say": "SMILE yaad hai? Mere naye haircut pe tumne poocha tha, 'light change ki kya?'",
+       "en": "You remember the SMILE? At my new haircut you asked, 'did you change the light?'",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "Toh main competition jeeti hoon, ya sirf main hi aayi thi?",
+    "en": "So did I win the competition, or was I the only one who turned up?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Competition kahan, tumhara toh seedha selection hua!",
+      "en": "What competition, you were selected directly!",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Bina interview ke? Isko management quota kehte hain.",
+       "en": "Without an interview? That is called management quota.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Jeet tumhari! Sabko hara ke!",
+      "en": "You won! You beat everyone!",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "SABKO? 'Maine kisi ko nahi dekha.' Toh maine kisko haraya, hawa ko?",
+       "en": "EVERYONE? 'I have not looked at anyone.' So whom did I beat, the air?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Entry ek hi thi, par achhi thi.",
+      "en": "There was only one entry, but a good one.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "Wah. Main sabse sundar nahi, main unopposed hoon. Jaise society ka secretary.",
+       "en": "Wow. I am not the most beautiful, I am unopposed. Like the housing society secretary.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Main judge nahi hoon. Main fan hoon.",
+      "en": "I am not the judge. I am the fan.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Fan? Theek hai. Par light jaate hi band mat ho jaana.",
+       "en": "A fan? Fine. But do not stop the moment the power goes.",
+       "acting": "laughing"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": "Toh ginti batao. Round figure bhi chalega.",
+    "en": "So give me the count. A round figure will do.",
+    "acting": "sweet",
+    "slow": {
+     "say": "Haan haan, aaram se gino. Chai banne tak time hai.",
+     "en": "Yes yes, count in peace. You have until the tea is ready.",
+     "acting": "sweet"
+    },
+    "replies": [
+     {
+      "text": "Bas do-teen, isse zyada nahi, pakka!",
+      "en": "Just two or three, no more, promise!",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Do-teen logon mein number one? Itne log toh humari lift mein hote hain.",
+       "en": "Number one out of two or three? That many people fit in our lift.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Rough estimate? Chhe sau.",
+      "en": "Rough estimate? Six hundred.",
+      "outcome": "hole",
+      "metres": 13,
+      "next": null,
+      "react": {
+       "say": "CHHE SAU! Aur mere birthday ke liye tumhe reminder lagana padta hai!",
+       "en": "SIX HUNDRED! And for my birthday you need a reminder!",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Ginti nahi ki, bas aise hi nazar pad gayi.",
+      "en": "I did not count, I just happened to see them.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Nazar pad gayi? Fridge mein saamne rakha dahi toh tumhe kabhi nahi dikhta.",
+       "en": "Just happened to see? The curd right in front in the fridge you never see.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Ginti tumhare hello pe hi ruk gayi.",
+      "en": "The count stopped right at your hello.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Mere hello pe? Achha. Toh phir se sun lo: hello.",
+       "en": "At my hello? Okay. Then hear it again: hello.",
+       "acting": "whisper"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "paneer-tikka",
+  "title": "Neend Mein Kiska Naam",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kal call pe neend mein tumne bade pyaar se ek naam liya. Kiska?",
+    "en": "On the call last night, asleep, you said a name. Very lovingly. Whose?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Pehle batao, raat bhar call pe kaun tha?",
+      "en": "First tell me, who was on the call all night?",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Main. Aur naam 'paneer tikka' tha. Kharrate alag. Case band.",
+       "en": "Me. And the name was 'paneer tikka'. The snoring was extra. Case closed.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Neend mein bola toh count nahi hota.",
+      "en": "What I say asleep does not count.",
+      "outcome": "hole",
+      "metres": 3,
+      "next": "n2",
+      "react": {
+       "say": "Achha? Kal 'I love you' bhi neend mein bola tha. Woh bhi cancel?",
+       "en": "Really? Last night you said 'I love you' in your sleep too. Is that cancelled as well?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Tumhara hi hoga!",
+      "en": "It must have been yours!",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "'Hoga'? Matlab audition mein aur bhi log the?",
+       "en": "'Must have been'? So there were others in the audition?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Kaunsa wala? Ek hi liya kya?",
+      "en": "Which one? Did I say only one?",
+      "outcome": "shout",
+      "metres": 0,
+      "next": "n2",
+      "react": {
+       "say": "KAUNSA wala? Neend mein poori attendance lagti hai kya?",
+       "en": "WHICH one? Do you take the full attendance in your sleep?",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Naam tha 'paneer tikka'. Do baar. Mujhe itne pyaar se kabhi bulaya hai?",
+    "en": "The name was 'paneer tikka'. Twice. Have you ever called ME with that much love?",
+    "acting": "whisper",
+    "replies": [
+     {
+      "text": "Tumhe toh isse bhi zyada pyaar se!",
+      "en": "You, with even more love than that!",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n3",
+      "react": {
+       "say": "Achha? Isse bhi zyada?",
+       "en": "Oh? Even more than that?",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Paneer itne sawaal nahi poochta.",
+      "en": "Paneer does not ask so many questions.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "Theek hai. Aaj se 'pahunch ke call karna' bhi paneer hi bolega.",
+       "en": "Fine. From today paneer will also say 'call me when you get there'.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Do plate thi. Doosri tumhari.",
+      "en": "It was two plates. The second was yours.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Isliye do baar bola! Achha... meri plate mein extra chutney boli thi na?",
+       "en": "That is why you said it twice! And you did ask for extra chutney on mine?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Arre, bas bhookh lagi thi!",
+      "en": "I was just hungry!",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n3b",
+      "react": {
+       "say": "Achha. Bhookh mein paneer yaad aata hai.",
+       "en": "I see. When you are hungry you think of paneer.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "Toh abhi bolo mera naam. Usi tone mein. Paneer wali.",
+    "en": "Then say my name now. In that same tone. The paneer one.",
+    "acting": "sweet",
+    "slow": {
+     "say": "Paneer ke time toh neend mein bhi turant nikla tha.",
+     "en": "For paneer it came out at once, even in your sleep.",
+     "acting": "icy"
+    },
+    "replies": [
+     {
+      "text": "Paneer... matlab, jaan!",
+      "en": "Paneer... I mean, jaan!",
+      "outcome": "hole",
+      "metres": 14,
+      "next": null,
+      "react": {
+       "say": "'Isse bhi zyada pyaar se.' Aur nikla kya? PANEER! Woh bhi jaagte hue!",
+       "en": "'With even more love than that.' And what came out? PANEER! And this time awake!",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Mujhe sone do. Neend mein pakka niklega.",
+      "en": "Let me sleep. It will come out in my sleep.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "So jao. Main call pe hi hoon. Sun rahi hoon.",
+       "en": "Sleep. I am right here on the call. Listening.",
+       "acting": "whisper"
+      }
+     },
+     {
+      "text": "Meri jaan... meri pyaari jaan...",
+      "en": "My jaan... my sweet jaan...",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Yeh toh customer care wali awaaz hai. Paneer ko poora dil mila tha.",
+       "en": "That is your customer care voice. Paneer got your whole heart.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Woh wali tone sirf khaali pet aati hai.",
+      "en": "That tone only comes on an empty stomach.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Theek hai. Aaj dinner cancel. Main tone ka wait karungi.",
+       "en": "Fine. No dinner tonight. I will wait for the tone.",
+       "acting": "sweet"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": "Toh main kab yaad aati hoon? Time batao.",
+    "en": "So when do you think of me? Give me a time.",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Jab restaurant mein bill aata hai.",
+      "en": "When the bill comes at the restaurant.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Bill ke saath toh saunf aati hai. Main SAUNF hoon?",
+       "en": "With the bill comes the fennel. Am I the FENNEL?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Jab aakhri tukda bachta hai. Woh tumhara.",
+      "en": "When one last piece is left. That is yours.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Aakhri tukda? Mera? Theek hai, yeh toh sach mein pyaar hai.",
+       "en": "The last piece? Mine? Okay, this really is love.",
+       "acting": "tearful"
+      }
+     },
+     {
+      "text": "Khane ke baad. Meethe ki tarah.",
+      "en": "After the meal. Like dessert.",
+      "outcome": "hole",
+      "metres": 7,
+      "next": null,
+      "react": {
+       "say": "Khane ke BAAD? Matlab pet mein jagah bachi, toh main?",
+       "en": "AFTER the meal? So only if there is room left, then me?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Har waqt! Har ek second! Neend mein bhi!",
+      "en": "All the time! Every second! Even asleep!",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Neend mein bhi? Toh sapne mein paneer kaise ghusa? Gate kisne khola?",
+       "en": "Even asleep? Then how did paneer get into the dream? Who opened the gate?",
+       "acting": "icy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "bas-sorry",
+  "title": "Bas Sorry Bol Do",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Main naraaz nahi hoon. Bas ek baar pyaar se sorry bol do.",
+    "en": "I am not angry. Just say sorry once, nicely.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Par maine toh kuch kiya hi nahi!",
+      "en": "But I did not do anything!",
+      "outcome": "hole",
+      "metres": 5,
+      "next": "n2",
+      "react": {
+       "say": "Sahi. Kal bartan ka bhi kuch nahi kiya. Par woh alag hai.",
+       "en": "Right. You did nothing about the dishes yesterday either. But that is separate.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Sorry, agar tumhe bura laga.",
+      "en": "Sorry, if you felt bad.",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n2",
+      "react": {
+       "say": "'Agar'? Matlab galti meri feelings ki thi?",
+       "en": "'If'? So it was my feelings that made the mistake?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Pehle batao hua kya. Phir asli sorry.",
+      "en": "First tell me what happened. Then a real sorry.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Finally kisi ne poocha! Mera charger liya tumne. Tumhara phone sau pe, mera do pe.",
+       "en": "Finally somebody asked! You took my charger. Your phone is at a hundred, mine at two.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Sorry baby, galti meri thi. Poori meri.",
+      "en": "Sorry baby, it was my fault. All mine.",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "Aww. Dekha, kitna aasaan tha?",
+       "en": "Aww. See how easy that was?",
+       "acting": "sweet"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Meri list mein ek hi galti hai. Jaldi bolo, mere phone mein do percent hai.",
+    "en": "There is only one mistake on my list. Quick, my phone is at two percent.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Woh... tumhari call dekh ke bhi nahi uthayi?",
+      "en": "That... I saw your call and still did not pick up?",
+      "outcome": "hole",
+      "metres": 6,
+      "next": "n3",
+      "react": {
+       "say": "Yeh toh list mein thi hi NAHI! Ruko, pen do.",
+       "en": "That was NOT even on the list! Wait, give me a pen.",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Ek hi? Mujhe laga paanch hongi.",
+      "en": "Only one? I thought there would be five.",
+      "outcome": "hole",
+      "metres": 7,
+      "next": "n3b",
+      "react": {
+       "say": "Paanch? Mere paas ek thi. Tumhare paas toh poora stock hai.",
+       "en": "Five? I had one. You have a whole stock.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Wahi, jo tumhari list mein hai.",
+      "en": "The one that is on your list.",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Exam mein bhi yahi likha tha? 'Wahi, jo sir ne padhaya'?",
+       "en": "Did you write that in exams too? 'The thing that sir taught'?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Do percent? Tumhara charger mere paas hai.",
+      "en": "Two percent? I have your charger.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "CHARGER! Haan! Sorry baad mein, pehle charger do.",
+       "en": "The CHARGER! Yes! Sorry later, charger first.",
+       "acting": "laughing"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "'Dekh ke bhi nahi uthayi.' Likh liya, galti number do. Teesri bhi bolo.",
+    "en": "'Saw it and still did not pick up.' Noted, mistake number two. Now the third.",
+    "acting": "sweet",
+    "slow": {
+     "say": "Itna mat socho. Page khatam hoga toh doosra le lenge.",
+     "en": "Do not think so much. If the page is full we will take another.",
+     "acting": "sweet"
+    },
+    "replies": [
+     {
+      "text": "Teesri nahi, pehli. Tumhara charger.",
+      "en": "Not the third, the first. Your charger.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Haan, CHARGER! Bas wahi tha! Par yeh nayi list main rakhungi.",
+       "en": "Yes, the CHARGER! That was all! But this new list I am keeping.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Tumhara birthday cake... woh maine khaya tha.",
+      "en": "Your birthday cake... I was the one who ate it.",
+      "outcome": "hole",
+      "metres": 15,
+      "next": null,
+      "react": {
+       "say": "TUMNE? Maine do saal se padosi ke bachche se baat nahi ki!",
+       "en": "YOU? I have not spoken to the neighbour's kid for two years!",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Yeh sorry hai ya police station?",
+      "en": "Is this a sorry or a police station?",
+      "outcome": "hole",
+      "metres": 7,
+      "next": null,
+      "react": {
+       "say": "Maine toh bas ek sorry maanga tha. Baaki report tumne khud likhwayi.",
+       "en": "I only asked for one sorry. The rest of the report you filed yourself.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Teesri yeh ki maine doosri bata di.",
+      "en": "The third is that I told you the second.",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "Aur meri list? Usme sirf charger tha. Yeh gaddha tumne khud khoda.",
+       "en": "And my list? It had only the charger. This hole you dug yourself.",
+       "acting": "whisper"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": "'Paanch hongi.' Chalo, ek meri. Baaki chaar tum sunao.",
+    "en": "'There would be five.' Okay, one is mine. You tell me the other four.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Tumhara cup billi ne nahi toda tha.",
+      "en": "It was not the cat that broke your cup.",
+      "outcome": "hole",
+      "metres": 14,
+      "next": null,
+      "react": {
+       "say": "Toh main teen mahine se KIS billi ko dhoondh rahi hoon?",
+       "en": "Then WHICH cat have I been hunting for three months?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Arre, paanch toh maine mazaak mein bola tha!",
+      "en": "I said five as a joke!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "Mazaak mein log 'bahut saari' bolte hain. Tumne toh GINTI batayi.",
+       "en": "As a joke people say 'loads'. You gave me a COUNT.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Chaaron ek saath maaf kar do, bulk mein.",
+      "en": "Forgive all four together, in bulk.",
+      "outcome": "okay",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Bulk discount chahiye? Pehle chaaron ginwao.",
+       "en": "You want a bulk discount? First list all four.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Pehle tumhari wali. Wahi zaroori hai.",
+      "en": "Yours first. That is the one that matters.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Meri? Tumne mera charger liya tha. Baaki chaar kal poochungi.",
+       "en": "Mine? You took my charger. The other four I will ask about tomorrow.",
+       "acting": "whisper"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "mummy-line-pe",
+  "title": "Mummy Line Pe Hain",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Sach bolna. Mere haath ka rajma better hai ya tumhari Mummy ke haath ka?",
+    "en": "Be honest. Whose rajma is better, mine or your mum's?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Tumhare haath ka, always!",
+      "en": "Yours, always!",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "Aww! Ek minute, yahi Mummy ko bolo. Line pe hain.",
+       "en": "Aww! One minute, say the same to Mummy. She is on the line.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Dono katori lao. Jo pehle khaali, woh jeeti.",
+      "en": "Bring both bowls. The first one empty wins.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Smart. Khana bhi double, jhagda bhi nahi. Baitho, lagati hoon.",
+       "en": "Smart. Double the food and no fight. Sit, I will serve.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Dono ka apna apna style hai, compare kaise karun?",
+      "en": "Each has its own style, how can I compare?",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n2",
+      "react": {
+       "say": "Style? Isliye mera style plate mein chhoot jaata hai? Lo, Mummy line pe hain.",
+       "en": "Style? Is that why my style gets left on the plate? Here, Mummy is on the line.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Mummy ke haath ka. Sorry, sach bola.",
+      "en": "Mum's. Sorry, I told the truth.",
+      "outcome": "hole",
+      "metres": 6,
+      "next": "n2b",
+      "react": {
+       "say": "Achha hai. Mujhe honest log pasand hain. Bhookhe bhi.",
+       "en": "Good. I like honest people. Hungry ones too.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Haan bolo. Raat ke nau baje Mummy line pe hain. Kiska rajma best?",
+    "en": "Go on. It is nine at night and Mummy is on the line. Whose rajma is best?",
+    "acting": "whisper",
+    "slow": {
+     "say": "Mummy, hold kijiye. Idhar diplomacy load ho rahi hai.",
+     "en": "Mummy, please hold. Diplomacy is loading here.",
+     "acting": "whisper"
+    },
+    "replies": [
+     {
+      "text": "Mummy, bachao!",
+      "en": "Mummy, save me!",
+      "outcome": "hole",
+      "metres": 6,
+      "next": null,
+      "react": {
+       "say": "Line pe koi nahi hai. Matlab bachane wala bhi koi nahi.",
+       "en": "There is nobody on the line. So nobody to save you either.",
+       "acting": "whisper"
+      }
+     },
+     {
+      "text": "Hello? Hello? Awaaz kat rahi hai...",
+      "en": "Hello? Hello? You are breaking up...",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Awaaz kat rahi hai? Maine toh abhi call lagayi hi nahi.",
+       "en": "Breaking up? I have not even placed the call yet.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Nau baje? Tab toh Mummy serial dekhti hain.",
+      "en": "At nine? That is when Mummy watches her serial.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Uff, serial ka time! Pakdi gayi. Theek hai, garam rajma lo.",
+       "en": "Oh no, serial time! Caught. Fine, have some hot rajma.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Namaste Mummy! Aapke haath ka rajma sabse best!",
+      "en": "Hello Mummy! Your rajma is the best of all!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": "n3",
+      "react": {
+       "say": "Line pe koi nahi hai. Party badalne mein tumhe do second lage.",
+       "en": "There is nobody on the line. It took you two seconds to change parties.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": "Toh aaj dinner Mummy ke haath ka. Woh Nagpur mein hain. Plan kya hai?",
+    "en": "So dinner tonight is by Mummy. She is in Nagpur. What is the plan?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Recipe Mummy ki, haath tumhare, bartan mere.",
+      "en": "Mummy's recipe, your hands, and I do the dishes.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Bartan bhi? Ruko, yeh record karti hoon. Phir se bolo.",
+       "en": "The dishes too? Wait, let me record this. Say it again.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Koi nahi, bahar se mangwa lete hain.",
+      "en": "No problem, we will order in.",
+      "outcome": "hole",
+      "metres": 10,
+      "next": null,
+      "react": {
+       "say": "Matlab main Mummy se bhi neeche, aur dhabe se bhi?",
+       "en": "So I am below Mummy, and below the dhaba too?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Arre mazaak tha! Tumhare haath ka hi best hai!",
+      "en": "I was joking! Yours is the best!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "'Sorry, sach bola.' Yeh tumne bola tha. Sach ki expiry do minute hai?",
+       "en": "'Sorry, I told the truth.' You said that. Does truth expire in two minutes?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Raat ki bus se dabba aa jaayega.",
+      "en": "The night bus can bring a tiffin.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Rajma ke liye raat ki bus? Mujhe station se lene mein 'bahut traffic' tha!",
+       "en": "A night bus for rajma? To fetch me from the station there was 'too much traffic'!",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "'Aapke haath ka rajma sabse best.' Achha. Toh mere wale mein kya kami hai?",
+    "en": "'Your rajma is the best of all.' I see. So what is missing in mine?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Kami yeh ki katori khaali hai.",
+      "en": "What is missing is that my bowl is empty.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Matlab... aur chahiye? Ruko, garam karke laati hoon.",
+       "en": "You mean... you want more? Wait, I will heat some up.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Bas namak, masala, aur thoda time.",
+      "en": "Just salt, spices and a little time.",
+      "outcome": "hole",
+      "metres": 13,
+      "next": null,
+      "react": {
+       "say": "Namak nahi, masala nahi, time nahi. Toh achha kya tha, PAANI?",
+       "en": "No salt, no spices, no time. So what was good, the WATER?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Mummy ko tees saal ka experience hai.",
+      "en": "Mummy has thirty years of experience.",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "Theek hai, tees saal baad poochungi. Tab tak roti khud banao.",
+       "en": "Fine, I will ask again in thirty years. Until then make your own rotis.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Kuch nahi! Tumhara toh perfect hai!",
+      "en": "Nothing! Yours is perfect!",
+      "outcome": "hole",
+      "metres": 7,
+      "next": null,
+      "react": {
+       "say": "Perfect bhi, aur second bhi? Yeh rajma hai ya silver medal?",
+       "en": "Perfect, and still second? Is it rajma or a silver medal?",
+       "acting": "icy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "jaan-2",
+  "title": "Jaan Two",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Mujhse pehle kisi ko 'jaan' bulaya hai?",
+    "en": "Before me, did you ever call anyone 'jaan'?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "'Jaan' toh sabko bolte hain, style hai.",
+      "en": "One calls everybody 'jaan', it is a style.",
+      "outcome": "okay",
+      "metres": 0,
+      "next": "n2",
+      "react": {
+       "say": "Sabko? Doodh wale bhaiya ko bhi? Isliye woh extra dete hain?",
+       "en": "Everybody? The milkman too? Is that why he pours extra?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Haan, par woh serious nahi tha.",
+      "en": "Yes, but that was not serious.",
+      "outcome": "hole",
+      "metres": 6,
+      "next": "n2b",
+      "react": {
+       "say": "Serious nahi tha? Yeh usko pata tha, ya aaj main bataun?",
+       "en": "Not serious? Did they know that, or shall I tell them today?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Bulaya hoga. Mud ke sirf tumne dekha.",
+      "en": "Maybe. But only you turned around.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Main toh isliye mudi ki tumne mera chips ka packet uthaya tha.",
+       "en": "I only turned because you had picked up my packet of chips.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Nahi! Zindagi mein sirf tumhe!",
+      "en": "No! In my whole life only you!",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "Aww. Sirf mujhe.",
+       "en": "Aww. Only me.",
+       "acting": "sweet"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Toh mera naya number 'Jaan Two' naam se kyun save hai?",
+    "en": "So why is my new number saved as 'Jaan Two'?",
+    "acting": "icy",
+    "slow": {
+     "say": "Yaad nahi aa raha? Jaan One ko phone karke pooch lo.",
+     "en": "Cannot remember? Call Jaan One and ask.",
+     "acting": "sweet"
+    },
+    "replies": [
+     {
+      "text": "Arre, Jaan One toh bas koi purana number hai!",
+      "en": "Oh, Jaan One is just some old number!",
+      "outcome": "hole",
+      "metres": 5,
+      "next": "n3",
+      "react": {
+       "say": "KOI purana? Mera bhi ek purana number tha. Woh kis naam se hai?",
+       "en": "SOME old one? I had an old number too. What name is that one under?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Kyunki Jaan One already taken tha.",
+      "en": "Because Jaan One was already taken.",
+      "outcome": "hole",
+      "metres": 10,
+      "next": "n3",
+      "react": {
+       "say": "Taken? KISNE liya? Main rishte mein hoon ya email ID bana rahi hoon?",
+       "en": "Taken? By WHOM? Am I in a relationship or making an email ID?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Two matlab double pyaar!",
+      "en": "Two means double love!",
+      "outcome": "okay",
+      "metres": 0,
+      "next": "n3",
+      "react": {
+       "say": "Achha? Toh 'Raju Plumber Two' se bhi double pyaar hai?",
+       "en": "Oh? So you have double love for 'Raju Plumber Two' as well?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Kyunki Jaan One tumhara purana number hai.",
+      "en": "Because Jaan One is your old number.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Mera hi? Matlab pehli bhi main, doosri bhi main? Pass.",
+       "en": "Mine? So I am the first and also the second? You pass.",
+       "acting": "laughing"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": "Toh mujhe 'jaan' bolna serious hai, ya bas aadat hai?",
+    "en": "So is calling me 'jaan' serious, or just a habit?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Tumhare saath toh bilkul serious!",
+      "en": "With you it is totally serious!",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Kal tumne TV ke remote ko bola tha, 'jaan, kahan ho?'",
+       "en": "Yesterday you said to the TV remote, 'jaan, where are you?'",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Aadat hoti toh paseena kyun aata? Dekho.",
+      "en": "If it were a habit, why would I sweat? Look.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Haan, paseena toh asli hai. Lo, paani piyo, jaan.",
+       "en": "Yes, that sweat is real. Here, drink some water, jaan.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Yeh wali bahut serious aadat hai!",
+      "en": "This one is a very serious habit!",
+      "outcome": "hole",
+      "metres": 7,
+      "next": null,
+      "react": {
+       "say": "'Woh serious nahi tha.' Main 'serious aadat'. Aadat toh log January mein chhod dete hain.",
+       "en": "'That was not serious.' And I am a 'serious habit'. Habits are what people give up in January.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Thodi si aadat bhi hai.",
+      "en": "It is a bit of a habit too.",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "Aadat toh nakhoon chabana bhi hai. Main nakhoon hoon?",
+       "en": "Biting nails is a habit too. Am I a fingernail?",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "Chalo, Jaan One ko call lagao. Abhi. Speaker pe.",
+    "en": "Come on, call Jaan One. Now. On speaker.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Chhodo na! Dekho, abhi delete kar diya!",
+      "en": "Leave it! Look, I have deleted it!",
+      "outcome": "hole",
+      "metres": 12,
+      "next": null,
+      "react": {
+       "say": "Delete? Woh mera purana number tha. Tumne MUJHE delete kiya?",
+       "en": "Deleted? That was my old number. You deleted ME?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Lagao. Tumhara hi purana phone bajega.",
+      "en": "Go ahead. It is your own old phone that will ring.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Baj raha hai. Mere purane number ko bhi jaan bulaya? Achha, maaf kiya.",
+       "en": "It is ringing. You called even my old number jaan? Okay, forgiven.",
+       "acting": "whisper"
+      }
+     },
+     {
+      "text": "Mere phone mein balance hi nahi hai.",
+      "en": "I have no balance on my phone.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Balance nahi? Lo, mere phone se lagao. Number toh zubaani yaad hoga.",
+       "en": "No balance? Here, use my phone. Surely you know the number by heart.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Abhi? Itni raat ko disturb nahi karte.",
+      "en": "Now? One should not disturb people so late.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "Uski neend ki fikr? Maine laga diya. Arre, MERA purana phone baj raha hai!",
+       "en": "Worried about their sleep? I have dialled it. Hey, MY old phone is ringing!",
+       "acting": "shout"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "blue-waiter",
+  "title": "Pehli Date",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Humari pehli date yaad hai?",
+    "en": "Do you remember our first date?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Itna yaad hai, ghar nahi jaana tha.",
+      "en": "I remember I did not want to go home.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Haan! Waiter ne teen baar light band ki thi. Achha, pass.",
+       "en": "Yes! The waiter switched the lights off three times. Okay, pass.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Kaunsi wali pehli?",
+      "en": "Which first one?",
+      "outcome": "hole",
+      "metres": 8,
+      "next": "n2",
+      "react": {
+       "say": "KAUNSI wali? Pehli kitni baar hoti hai?",
+       "en": "WHICH one? How many times does a first happen?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Haan, ek ek second yaad hai!",
+      "en": "Yes, every single second!",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "Ek ek second! Wah.",
+       "en": "Every single second! Wow.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Haan, bill terah sau pachaas tha. Plus tip.",
+      "en": "Yes, the bill was thirteen hundred and fifty. Plus tip.",
+      "outcome": "hole",
+      "metres": 6,
+      "next": "n2",
+      "react": {
+       "say": "Bill yaad hai! Main date pe calculator ke saath gayi thi kya?",
+       "en": "You remember the bill! Was I on a date with a calculator?",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Toh batao, maine kaunsa colour pehna tha?",
+    "en": "So tell me, what colour was I wearing?",
+    "acting": "sweet",
+    "slow": {
+     "say": "Load ho raha hai? Ya kisi aur ki date khul gayi?",
+     "en": "Is it loading? Or did somebody else's date open?",
+     "acting": "icy"
+    },
+    "replies": [
+     {
+      "text": "Light kam thi, sab kuch black lag raha tha.",
+      "en": "The light was low, everything looked black.",
+      "outcome": "okay",
+      "metres": 0,
+      "next": "n3b",
+      "react": {
+       "say": "Andhere mein menu ke saare discount toh padh liye the.",
+       "en": "In that darkness you did read every discount on the menu.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Blue! Pakka blue!",
+      "en": "Blue! Definitely blue!",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n3",
+      "react": {
+       "say": "Blue. Achha. Blue toh WAITER ne pehna tha.",
+       "en": "Blue. I see. It was the WAITER who wore blue.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Colour nahi dekha. Tumhari hansi dekhi thi.",
+      "en": "I did not see the colour. I saw you laughing.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Main isliye hans rahi thi ki tumne menu ulta pakda tha.",
+       "en": "I was laughing because you held the menu upside down.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Colour toh nahi, par starter yaad hai.",
+      "en": "Not the colour, but I remember the starter.",
+      "outcome": "hole",
+      "metres": 7,
+      "next": "n3b",
+      "react": {
+       "say": "Starter yaad hai, main nahi? Starter ne kya pehna tha, chutney?",
+       "en": "You remember the starter and not me? What was the starter wearing, chutney?",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "Toh poori date tumhari nazar WAITER pe thi?",
+    "en": "So all through our date your eyes were on the WAITER?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Khana late tha, toh dekhna pada.",
+      "en": "The food was late, so I had to look.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "Khana pachaas minute late tha. Matlab pachaas minute eye contact?",
+       "en": "The food was fifty minutes late. So fifty minutes of eye contact?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Bas isliye ki bill jaldi aaye!",
+      "en": "Only so that the bill comes quickly!",
+      "outcome": "hole",
+      "metres": 12,
+      "next": null,
+      "react": {
+       "say": "Bill JALDI? Pehli date se bhaagna tha kya?",
+       "en": "The bill QUICKLY? Did you want to run from our first date?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Nahi nahi! Nazar toh sirf tum pe thi!",
+      "en": "No no! My eyes were only on you!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "Achha. Ek aankh mujh pe, aur 'pakka blue' wali waiter pe?",
+       "en": "I see. One eye on me, and the 'definitely blue' one on the waiter?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Usse chupke se tumhara gulab jamun mangwana tha.",
+      "en": "I had to order your gulab jamun from him secretly.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Ruko. Usne toh bola tha free hai. Woh TUMNE bheja tha?",
+       "en": "Wait. He said it was free. YOU sent that?",
+       "acting": "tearful"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": "Achha, aasaan wala. Maine us din order kya kiya tha?",
+    "en": "Okay, an easy one. What did I order that day?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Kuch nahi. Phir meri plate gayab thi.",
+      "en": "Nothing. And then my plate was gone.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Yaad hai! Maine bas chakha tha. Poora chakha tha.",
+       "en": "You do remember! I only tasted it. I tasted all of it.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Wahi, jo tumhe sabse zyada pasand hai!",
+      "en": "The thing you like the most!",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Wahi, jo pasand hai. Itna toh horoscope bhi bata deta hai.",
+       "en": "The thing I like. Even a horoscope tells me that much.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Yaad nahi. Phone pe match chal raha tha.",
+      "en": "I forget. The match was on, on my phone.",
+      "outcome": "hole",
+      "metres": 14,
+      "next": null,
+      "react": {
+       "say": "MATCH? Tumne toh bola tha, 'office ka urgent message hai'!",
+       "en": "The MATCH? You told me it was 'an urgent message from office'!",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Tumhara favourite, white sauce pasta!",
+      "en": "Your favourite, white sauce pasta!",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Maine bola tha, 'kuch nahi, bas tumhara chakh lungi'. Phir poori plate khayi.",
+       "en": "I said, 'nothing, I will just taste yours'. Then I ate your whole plate.",
+       "acting": "icy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "naya-perfume",
+  "title": "Naya Perfume",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Mera naya perfume kaisa hai? Sach batana.",
+    "en": "How is my new perfume? Be honest.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Wow, bahut achhi khushboo hai!",
+      "en": "Wow, it smells so good!",
+      "outcome": "hole",
+      "metres": 3,
+      "next": "n2",
+      "react": {
+       "say": "Achha? Maine toh aaj lagaya hi nahi.",
+       "en": "Really? I am not wearing any today.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Door se kya bataun? Paas aao.",
+      "en": "How can I tell from here? Come closer.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Aa gayi. Waise lagaya hi nahi tha. Test tha. Pass.",
+       "en": "Here I am. By the way, I am not wearing any. It was a test. Pass.",
+       "acting": "whisper"
+      }
+     },
+     {
+      "text": "Thoda strong hai, sar dukh raha hai.",
+      "en": "A bit strong, my head hurts.",
+      "outcome": "hole",
+      "metres": 7,
+      "next": "n2b",
+      "react": {
+       "say": "Sar dukh raha hai? Lagaya bhi nahi hai. Bas main aayi hoon.",
+       "en": "Your head hurts? I am not even wearing it. I only walked in.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Kal wale se toh better hai!",
+      "en": "Better than yesterday's!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": "n2b",
+      "react": {
+       "say": "Kal? Kal toh hum mile hi nahi.",
+       "en": "Yesterday? We did not even meet yesterday.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Toh yeh khushboo KISKI hai?",
+    "en": "So WHOSE scent is this?",
+    "acting": "icy",
+    "slow": {
+     "say": "Aaram se soongho. Naam khud yaad aa jaayega.",
+     "en": "Take your time, sniff. The name will come to you.",
+     "acting": "sweet"
+    },
+    "replies": [
+     {
+      "text": "Arre... meri hi hogi!",
+      "en": "Oh... it must be mine!",
+      "outcome": "okay",
+      "metres": 0,
+      "next": "n3",
+      "react": {
+       "say": "Ohhh. Tumhari khud ki.",
+       "en": "Ohhh. Your very own.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Auto share kiya tha, kisi ke saath.",
+      "en": "I shared an auto, with somebody.",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "'Kisi' ke saath? Itni achhi khushboo, aur naam bhi nahi poocha?",
+       "en": "With 'somebody'? Such a nice scent, and you did not even ask the name?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Kisi ki nahi. Darr ke wow bola.",
+      "en": "Nobody's. I said wow out of fear.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Darr ke? Chalo, kuch toh sach bola. Ab asli wala lagaun?",
+       "en": "Out of fear? Well, finally the truth. Shall I put the real one on?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Sabun hoga! Naya wala sabun hai!",
+      "en": "It must be soap! It is a new soap!",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "KAUNSA sabun? Tumhare bathroom mein toh handwash se kaam chal raha hai.",
+       "en": "WHICH soap? In your bathroom the handwash does all the work.",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": "Toh mujhse pehle yahan kaun baitha tha?",
+    "en": "So who was sitting here before me?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Mummy aayi thi achanak.",
+      "en": "Mummy dropped in suddenly.",
+      "outcome": "shout",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "MUMMY aayi thi? Sink mein itne saare bartan the! Unhone DEKHA?",
+       "en": "MUMMY was here? There were so many dishes in the sink! Did she SEE?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Koi nahi, kasam se! Main aur sofa!",
+      "en": "Nobody, I swear! Me and the sofa!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "Toh table pe do cup kyun hain? Sofa chai peeta hai?",
+       "en": "Then why are there two cups on the table? Does the sofa drink tea?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Room freshener hai, lavender wala!",
+      "en": "It is room freshener, lavender!",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "Tumne room freshener kharida? KHUD? Aisa kya chhupana tha?",
+       "en": "You bought room freshener? On your OWN? What did you need to hide?",
+       "acting": "whisper"
+      }
+     },
+     {
+      "text": "Koi nahi. Bina soonghe bol diya.",
+      "en": "Nobody. I spoke without smelling.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Bina soonghe review de diya? Theek hai, sach ke do star.",
+       "en": "You gave a review without smelling? Fine, two stars for the truth.",
+       "acting": "laughing"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "'Wow, bahut achhi khushboo.' Khud ko bola? Main jaun, tum dono baitho?",
+    "en": "'Wow, it smells so good.' To yourself? Shall I leave, so that you two can sit?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Mat jao! Tumhari khushboo zyada achhi hai!",
+      "en": "Do not go! Your scent is nicer!",
+      "outcome": "hole",
+      "metres": 10,
+      "next": null,
+      "react": {
+       "say": "Meri? Yeh PYAAZ hai. Main pakode bana ke aayi hoon.",
+       "en": "Mine? This is ONION. I just made pakodas.",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Khud se pyaar karna bhi zaroori hai.",
+      "en": "Self-love is important too.",
+      "outcome": "hole",
+      "metres": 6,
+      "next": null,
+      "react": {
+       "say": "Bilkul. Toh anniversary ka dinner bhi khud ke saath kar lena.",
+       "en": "Absolutely. Then have the anniversary dinner with yourself too.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Wow perfume pe nahi, tumhare aane pe bola.",
+      "en": "I said wow at you coming in, not at the perfume.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Toh seedha bolo na! Main darwaze se dobara aati hoon.",
+       "en": "Then say so! I will come in through the door again.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Do minute do, achhi aa rahi hai.",
+      "en": "Give us two minutes, it smells good.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Zaroor. Candle bhi jala dun tum dono ke liye?",
+       "en": "Of course. Shall I light a candle for the two of you?",
+       "acting": "sweet"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "kabootar",
+  "title": "Kabootar",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Agar main kabootar ban jaun, tab bhi mujhse pyaar rahega?",
+    "en": "If I turned into a pigeon, would you still love me?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Toh main bhi kabootar. Rent zero.",
+      "en": "Then I am a pigeon too. Zero rent.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Rent zero! Theek hai. Par chhat main choose karungi.",
+       "en": "Zero rent! Fine. But I choose the roof.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Haan baby, hamesha! Kuch bhi ban jao!",
+      "en": "Yes baby, always! Turn into anything!",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "Aww. Pakka? Kabootar se bhi?",
+       "en": "Aww. Sure? Even a pigeon?",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Haan! Courier ka kharcha bachega.",
+      "en": "Yes! We would save on courier charges.",
+      "outcome": "okay",
+      "metres": 0,
+      "next": "n2",
+      "react": {
+       "say": "Courier? Matlab tumhare return wale parcel bhi MAIN uthaungi?",
+       "en": "Courier? So I will be carrying your return parcels too?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Nahi yaar, kabootar gandagi karte hain.",
+      "en": "No, pigeons make a mess.",
+      "outcome": "shout",
+      "metres": 0,
+      "next": "n2",
+      "react": {
+       "say": "Gandagi MAIN karungi? Geela towel bed pe kaun chhodta hai?",
+       "en": "I would make a mess? Who leaves the wet towel on the bed?",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Achha. Toh balcony mein kabootar wali jaali kisne lagwayi?",
+    "en": "I see. So who put up the pigeon net on the balcony?",
+    "acting": "icy",
+    "slow": {
+     "say": "Jaldi bolo. Kabootar kuch nahi bhoolte.",
+     "en": "Quick. Pigeons never forget.",
+     "acting": "whisper"
+    },
+    "replies": [
+     {
+      "text": "Maine. Paanch hazaar lage the.",
+      "en": "I did. It cost five thousand.",
+      "outcome": "hole",
+      "metres": 9,
+      "next": "n3b",
+      "react": {
+       "say": "Paanch HAZAAR, ek jaali ke liye? Mera birthday teen sau mein nipta tha!",
+       "en": "Five THOUSAND for a net? My birthday was done in three hundred!",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Landlord ne. Usko pyaar ka kya pata.",
+      "en": "The landlord. What does he know of love.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Haan! Usne rent bhi badhaya tha. Main uski gaadi pe baithungi.",
+       "en": "Yes! He raised the rent too. I will go and sit on his car.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Woh toh doosre kabootaron ke liye hai!",
+      "en": "That is for the other pigeons!",
+      "outcome": "hole",
+      "metres": 5,
+      "next": "n3",
+      "react": {
+       "say": "DOOSRE kabootar?",
+       "en": "OTHER pigeons?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Safety ke liye! Tum gir jao toh?",
+      "en": "For safety! What if you fall?",
+      "outcome": "hole",
+      "metres": 6,
+      "next": "n3b",
+      "react": {
+       "say": "Main kabootar hoon. Mere paas PANKH hain.",
+       "en": "I am a pigeon. I have WINGS.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "Matlab mere alawa bhi koi balcony pe aata hai?",
+    "en": "So somebody besides me comes to the balcony?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Sirf tum! Baaki sab ko uda diya!",
+      "en": "Only you! I shooed all the others away!",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "'Doosre kabootar.' 'Baaki sab.' Yeh balcony hai ya railway station?",
+       "en": "'Other pigeons.' 'All the others.' Is this a balcony or a railway station?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Ek aata hai, subah paanch baje.",
+      "en": "One comes, at five in the morning.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "Uske liye PAANCH baje? Mere liye toh alarm chhe baar snooze hota hai!",
+       "en": "FIVE o'clock for that one? For me the alarm is snoozed six times!",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Bas friends hain, daana khane aate hain.",
+      "en": "Just friends, they come to eat grain.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Friends? Toh unko basmati, aur mujhe kal ka chawal kyun?",
+       "en": "Friends? Then why do they get basmati and I get yesterday's rice?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Aate hain. Jaali sirf tumhare liye khulegi.",
+      "en": "They do. The net opens only for you.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Theek hai. Chaabi mere pankh ke neeche rahegi. Gutar-goo.",
+       "en": "Fine. The key stays under my wing. Coo.",
+       "acting": "whisper"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": "Toh jaali mujhe andar rakhne ke liye hai, ya bahar?",
+    "en": "So is the net there to keep me in, or out?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Jaali nahi, isko machhardani samjho.",
+      "en": "Do not call it a net, think mosquito net.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Kabootar se seedha machhar? Do minute mein itna demotion?",
+       "en": "From pigeon straight to mosquito? Such a demotion in two minutes?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Bahar. Wahan kapde sookhte hain.",
+      "en": "Out. That is where the clothes dry.",
+      "outcome": "hole",
+      "metres": 12,
+      "next": null,
+      "react": {
+       "say": "Main versus geeli t-shirt. Aur t-shirt JEET gayi?",
+       "en": "Me versus a wet T-shirt. And the T-shirt WON?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Kal utar jaayegi. Bas gutar-goo dheere.",
+      "en": "It comes down tomorrow. Just coo softly.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Dheere? Roz subah paanch baje, full volume. Yahi pyaar hai.",
+       "en": "Softly? Every day at five, full volume. That is love.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Andar! Taaki tum hamesha paas raho!",
+      "en": "In! So that you always stay close!",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "Isko pyaar nahi, PINJRA kehte hain.",
+       "en": "That is not called love, that is called a CAGE.",
+       "acting": "icy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "main-theek-hoon",
+  "title": "Main Theek Hoon, Tum Jao",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Jao, doston ke saath enjoy karo. Main bilkul theek hoon.",
+    "en": "Go, have fun with your friends. I am perfectly fine.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Pakka? Cab neeche khadi hai.",
+      "en": "Sure? The cab is downstairs.",
+      "outcome": "shout",
+      "metres": 0,
+      "next": "n2b",
+      "react": {
+       "say": "Cab aa BHI gayi? Maine permission abhi di hai!",
+       "en": "The cab is ALREADY here? I gave permission just now!",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Okay, thank you baby!",
+      "en": "Okay, thank you baby!",
+      "outcome": "hole",
+      "metres": 3,
+      "next": "n2",
+      "react": {
+       "say": "Thank you? Itni khushi toh mere 'I love you' pe bhi nahi hui.",
+       "en": "Thank you? You were not this happy even at my 'I love you'.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Achha, lo, plan cancel kar diya!",
+      "en": "Okay, there, I cancelled the plan!",
+      "outcome": "hole",
+      "metres": 5,
+      "next": "n2c",
+      "react": {
+       "say": "Cancel? Itni jaldi?",
+       "en": "Cancelled? So fast?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Theek ho, ya 'theek' ho?",
+      "en": "Fine, or 'fine'?",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "'Theek' hoon. Do ghante. Aur aate waqt kulfi.",
+       "en": "'Fine'. Two hours. And bring kulfi on the way back.",
+       "acting": "whisper"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Mere saath rehna kya overtime lagta hai?",
+    "en": "Does being with me feel like overtime?",
+    "acting": "icy",
+    "slow": {
+     "say": "Overtime ka hisaab lag raha hai kya?",
+     "en": "Are you working out the overtime?",
+     "acting": "laughing"
+    },
+    "replies": [
+     {
+      "text": "Overtime wahan hai. Ghar toh tum ho.",
+      "en": "The overtime is over there. You are home.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Aww. Aur ghar kitne baje band hota hai, pata hai na?",
+       "en": "Aww. And you do know what time home closes, right?",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Overtime ke toh paise milte hain.",
+      "en": "Overtime at least is paid.",
+      "outcome": "hole",
+      "metres": 12,
+      "next": null,
+      "react": {
+       "say": "Ohhh. Toh yeh unpaid internship chal rahi thi?",
+       "en": "Ohhh. So this was an unpaid internship?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Nahi! Wahan bhi tumhari yaad aayegi!",
+      "en": "No! I will miss you there too!",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n3",
+      "react": {
+       "say": "Yaad aayegi. Achha.",
+       "en": "You will miss me. I see.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Nahi! Tumhare saath toh roz holiday lagta hai!",
+      "en": "No! With you every day feels like a holiday!",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Holiday mein log ghar se nikal jaate hain. Samajh gayi.",
+       "en": "On a holiday people leave the house. I understand.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": "Cab kab book hui? Mere 'jao' bolne se kitne minute pehle?",
+    "en": "When was the cab booked? How many minutes before I said 'go'?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Bas... kal raat.",
+      "en": "Just... last night.",
+      "outcome": "hole",
+      "metres": 14,
+      "next": null,
+      "react": {
+       "say": "Kal raat? Jab maine poocha tha, 'kal movie chalein?'",
+       "en": "Last night? When I asked you, 'shall we see a film tomorrow?'",
+       "acting": "tearful"
+      }
+     },
+     {
+      "text": "Usme do seat hain. Chappal pehno.",
+      "en": "It has two seats. Put your slippers on.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Main bhi? Paanch minute do. Mere wale paanch, ghadi wale nahi.",
+       "en": "Me too? Give me five minutes. My five, not the clock's five.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Meri nahi hai, padosi ki hogi!",
+      "en": "It is not mine, it must be the neighbour's!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "Achha? Toh driver neeche se TUMHARA naam kyun chilla raha hai?",
+       "en": "Oh? Then why is the driver shouting YOUR name from downstairs?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Abhi! Tumne bola, maine book ki!",
+      "en": "Just now! You said it, I booked it!",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "'Neeche khadi hai.' Do second mein? Cab thi ya helicopter?",
+       "en": "'It is downstairs.' In two seconds? Was it a cab or a helicopter?",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2c": {
+    "say": "Das saal ki dosti do second mein cancel. Mera number kab aayega?",
+    "en": "Ten years of friendship cancelled in two seconds. When will my turn come?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Matlab... postpone kiya hai.",
+      "en": "I mean... I postponed it.",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "'Plan cancel kar diya.' Ab postpone? Mujhe jhooth, doston ko nayi date?",
+       "en": "'I cancelled the plan.' Now postponed? A lie for me, a new date for them?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Toh unhe yahin bula lein? Pakode?",
+      "en": "Shall we call them here then? Pakodas?",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Yahan? Ghar dekha hai? Achha, jhaadu tum, pakode main.",
+       "en": "Here? Have you seen the house? Okay, you sweep, I fry.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Tumhara number kabhi nahi aayega, promise!",
+      "en": "Your turn will never come, I promise!",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Gym ko bhi yahi promise kiya tha. Teen din chala.",
+       "en": "You made the gym the same promise. It lasted three days.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Unko bola ki tum beemar ho.",
+      "en": "I told them that you are ill.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "Main BEEMAR? Ab sabke phone aayenge. Khaansna bhi padega?",
+       "en": "I am ILL? Now they will all call. Do I have to cough too?",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "Toh meri yaad aane ke liye mujhse door jaana padta hai?",
+    "en": "So you have to go away from me to miss me?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Isliye sirf do ghante. Zyada raha nahi jaata.",
+      "en": "That is why only two hours. I cannot stay away longer.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Do ghante. Timer laga diya. Main theek hoon. Is baar sach mein.",
+       "en": "Two hours. The timer is on. I am fine. This time for real.",
+       "acting": "whisper"
+      }
+     },
+     {
+      "text": "Haan, isliye jaldi nikalna chahiye.",
+      "en": "Yes, that is why I should leave soon.",
+      "outcome": "hole",
+      "metres": 13,
+      "next": null,
+      "react": {
+       "say": "Bilkul. Itni door jao ki BAHUT yaad aaun. Chaabi chhod jaana.",
+       "en": "Absolutely. Go so far that you miss me a LOT. Leave the keys.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Distance se pyaar badhta hai!",
+      "en": "Distance makes love grow!",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Sofa aur bed ke beech bhi distance hai. Aaj raat wahin badhao.",
+       "en": "There is distance between the sofa and the bed too. Grow it there tonight.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Nahi! Paas hoke bhi yaad aati hai!",
+      "en": "No! I miss you even when you are near!",
+      "outcome": "hole",
+      "metres": 7,
+      "next": null,
+      "react": {
+       "say": "Main SAAMNE hoon aur yaad aa rahi hai? Dikhna band ho gaya?",
+       "en": "I am RIGHT HERE and you miss me? Have I become invisible?",
+       "acting": "shout"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "do-baj-ke-chaudah",
+  "title": "Do Baj Ke Chaudah",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kal 'good night' ke baad turant neend aa gayi thi?",
+    "en": "Last night after 'good night', did you fall asleep at once?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Haan, phone rakha aur turant neend aa gayi!",
+      "en": "Yes, I put the phone down and fell asleep at once!",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "Wah. Itni gehri neend ki ungliyan chalti rahi?",
+       "en": "Wow. Such deep sleep that your fingers kept moving?",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Mujhe aa gayi, phone ko nahi aayi.",
+      "en": "I fell asleep, the phone did not.",
+      "outcome": "okay",
+      "metres": 0,
+      "next": "n2",
+      "react": {
+       "say": "Bechara phone. Akela jaag ke kisse baat kar raha tha?",
+       "en": "Poor phone. Who was it talking to, awake all alone?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Nahi, do ghante phone chalaya.",
+      "en": "No, I was on my phone for two hours.",
+      "outcome": "hole",
+      "metres": 6,
+      "next": "n2b",
+      "react": {
+       "say": "Mujhe 'bahut neend aa rahi hai' bol ke?",
+       "en": "After telling me 'I am so sleepy'?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Nahi. Tumhari purani photos nikal aayi thi.",
+      "en": "No. Your old photos came up.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Kaunsi wali? School wali nahi na? WOH DELETE KARO!",
+       "en": "Which ones? Not the school one? DELETE THAT!",
+       "acting": "laughing"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Toh raat ko do baj ke chaudah minute pe online kaun tha?",
+    "en": "So who was online at fourteen minutes past two last night?",
+    "acting": "icy",
+    "slow": {
+     "say": "Raat ko toh typing bahut fast thi.",
+     "en": "Last night your typing was very fast.",
+     "acting": "sweet"
+    },
+    "replies": [
+     {
+      "text": "Group mein ek joke bhejna tha.",
+      "en": "I had to send a joke to the group.",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "Do baje joke? Toh mera 'good night' bhi joke tha?",
+       "en": "A joke at two? So was my 'good night' a joke too?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Tumhe kaise pata? Matlab tum bhi online?",
+      "en": "How do you know? So you were online too?",
+      "outcome": "icy",
+      "metres": 0,
+      "next": "n3b",
+      "react": {
+       "say": "Haan. Main tumhara 'typing...' dekh rahi thi.",
+       "en": "Yes. I was watching your 'typing...'.",
+       "acting": "whisper"
+      }
+     },
+     {
+      "text": "Main. Tumhe message likha, phir mitaya.",
+      "en": "Me. I wrote you a message, then erased it.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Mitaya kyun? Main phone haath mein leke baithi thi.",
+       "en": "Why erase it? I was sitting there with the phone in my hand.",
+       "acting": "whisper"
+      }
+     },
+     {
+      "text": "Bas time dekhne ke liye phone khola tha!",
+      "en": "I only opened the phone to see the time!",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n3",
+      "react": {
+       "say": "Achha, time.",
+       "en": "I see, the time.",
+       "acting": "sweet"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": "Toh mujhse baat karke neend aati hai, aur phone se udd jaati hai?",
+    "en": "So talking to me makes you sleepy, and the phone wakes you up?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Tumhari awaaz mein sach mein neend hai.",
+      "en": "There really is sleep in your voice.",
+      "outcome": "hole",
+      "metres": 10,
+      "next": null,
+      "react": {
+       "say": "Achha? Main 'Mummy aa rahi hain' bolun, phir dekhte hain neend.",
+       "en": "Really? Let me say 'Mummy is coming', then we will see about sleep.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Haan. Tum dawai ho, phone beemari.",
+      "en": "Yes. You are the cure, the phone is the illness.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Dawai? Theek hai. Din mein do baar, khana khane ke baad call karna.",
+       "en": "The cure? Fine. Call twice a day, after meals.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Phone ki blue light hai. Science hai.",
+      "en": "It is the blue light. It is science.",
+      "outcome": "okay",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Theek hai. Aaj se main bhi blue bulb ke neeche baithungi.",
+       "en": "Fine. From today I will sit under a blue bulb too.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Nahi! Tumse baat karke sukoon milta hai!",
+      "en": "No! Talking to you gives me peace!",
+      "outcome": "hole",
+      "metres": 7,
+      "next": null,
+      "react": {
+       "say": "Sukoon se toh neend hi aati hai. Wahi toh main bol rahi hoon.",
+       "en": "Peace is exactly what puts people to sleep. That is what I am saying.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "'Bas time dekhne.' Chaalis minute lage? Har second alag se dekha?",
+    "en": "'Only to see the time.' It took forty minutes? Did you look at every second separately?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Raat ko time slow chalta hai.",
+      "en": "Time runs slowly at night.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Achha? Meri call pe toh do minute mein 'subah jaldi uthna hai'.",
+       "en": "Really? On my calls after two minutes it is 'I have to get up early'.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Sorry, mujhe neend nahi aa rahi thi.",
+      "en": "Sorry, I could not sleep.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Neend nahi aa rahi thi? Toh good night kisko bola, takiye ko?",
+       "en": "You could not sleep? So whom did you say good night to, the pillow?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Purane match ki highlights thi.",
+      "en": "It was highlights of an old match.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "PURANA match? Raat ke do baje result badalne wala tha kya?",
+       "en": "An OLD match? Was the result going to change at two in the morning?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Har second yahi socha: call karun?",
+      "en": "Every second I thought: shall I call?",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Toh karni thi na! Main bhi time hi dekh rahi thi.",
+       "en": "You should have! I was looking at the time too.",
+       "acting": "sweet"
+      }
+     }
+    ]
+   },
+   "n3b": {
+    "say": "Chaalis minute typing, aur message zero. Kya likh ke delete kiya?",
+    "en": "Forty minutes of typing and zero messages. What did you write and delete?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Woh message kisi aur ke liye tha.",
+      "en": "That message was for somebody else.",
+      "outcome": "hole",
+      "metres": 14,
+      "next": null,
+      "react": {
+       "say": "Kisi aur ka message, MERI chat mein? Main rough copy hoon?",
+       "en": "A message for somebody else, in MY chat? Am I the rough copy?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Arre kuch nahi, bas 'I love you' likha tha!",
+      "en": "Oh nothing, I only wrote 'I love you'!",
+      "outcome": "hole",
+      "metres": 10,
+      "next": null,
+      "react": {
+       "say": "'I love you' likh ke DELETE kiya? Spelling galat thi ya feeling?",
+       "en": "You wrote 'I love you' and DELETED it? Was the spelling wrong or the feeling?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "'Neend nahi aa rahi.' Socha tumhe sone dun.",
+      "en": "'I cannot sleep.' Then I thought, let you sleep.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Main tumhara typing dekh ke jaag rahi thi! Hum dono ka kuch nahi ho sakta.",
+       "en": "I was awake watching you type! There is no hope for the two of us.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Autocorrect se ladai chal rahi thi.",
+      "en": "I was fighting with autocorrect.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Usse chaalis minute ladai? Mujhse toh do minute mein 'jo tum bolo'.",
+       "en": "Forty minutes of fighting with that? With me it is 'whatever you say' after two.",
+       "acting": "laughing"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "red-ya-blue",
+  "title": "Red Ya Blue",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Cousin ki shaadi hai. Decoration poora blue hai. Red pehnun ya blue?",
+    "en": "It is my cousin's wedding. The decoration is all blue. Shall I wear red or blue?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Kaunsa decide ho chuka hai? Main haan bolun.",
+      "en": "Which one is already decided? I will say yes.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Red. Dekha, kitna aasaan tha? Ab haan bolo.",
+       "en": "Red. See how easy it was? Now say yes.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Tum pe toh sab kuch achha lagta hai!",
+      "en": "Everything looks good on you!",
+      "outcome": "okay",
+      "metres": 0,
+      "next": "n2b",
+      "react": {
+       "say": "Sab kuch? Parda bhi?",
+       "en": "Everything? Even the curtain?",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Kuch bhi pehen lo, late ho raha hai.",
+      "en": "Wear anything, we are late.",
+      "outcome": "hole",
+      "metres": 6,
+      "next": "n2b",
+      "react": {
+       "say": "Kuch bhi? Theek hai. 'Kuch bhi' mein toh parda bhi aata hai.",
+       "en": "Anything? Fine. 'Anything' includes the curtain too.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Red! Red bahut achha lagta hai!",
+      "en": "Red! Red looks very nice!",
+      "outcome": "hole",
+      "metres": 2,
+      "next": "n2",
+      "react": {
+       "say": "Red. Okay.",
+       "en": "Red. Okay.",
+       "acting": "sweet"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Aur blue mein kya problem hai?",
+    "en": "And what is wrong with blue?",
+    "acting": "icy",
+    "slow": {
+     "say": "Lagta hai list lambi hai. Kursi laun?",
+     "en": "Seems it is a long list. Shall I get a chair?",
+     "acting": "sweet"
+    },
+    "replies": [
+     {
+      "text": "Blue toh pichli teen shaadiyon mein pehna tha.",
+      "en": "You wore blue at the last three weddings.",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "Teen shaadiyon se problem thi? Aur bataya aaj, nikalte waqt?",
+       "en": "It bothered you for three weddings? And you tell me today, as we are leaving?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Blue mein photo achhi nahi aati.",
+      "en": "Blue does not come out well in photos.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "Humari pehli photo blue mein hai. Tumhare phone ka WALLPAPER hai.",
+       "en": "Our first photo is in blue. It is your phone's WALLPAPER.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Decoration blue hai. Photo mein dhoondhna padega.",
+      "en": "The decoration is blue. I would have to search for you in the photo.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Tumne meri baat SUNI thi? Poori? Ruko, aaj ki date likhti hoon.",
+       "en": "You LISTENED to me? To all of it? Wait, I am writing down today's date.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Kuch nahi! Blue bhi achha hai!",
+      "en": "Nothing! Blue is nice too!",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n3",
+      "react": {
+       "say": "Blue BHI.",
+       "en": "Blue is nice TOO.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": "Bolo, drawing room wala parda pehnun ya bedroom wala?",
+    "en": "Tell me, shall I wear the drawing room curtain or the bedroom one?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Arre nahi! Red pehno, red best hai!",
+      "en": "No no! Wear red, red is best!",
+      "outcome": "okay",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Ab opinion aa gaya? Parde ne aisa kya bol diya?",
+       "en": "Now you have an opinion? What did the curtain say to you?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Koi bhi. Main matching sofa cover mein.",
+      "en": "Either. I will match, in the sofa cover.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Haha! Aur cousin ko bolenge, poora drawing room aaya hai!",
+       "en": "Haha! And we tell my cousin the whole drawing room has come!",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Bedroom wala. Doosra dhulne gaya hai.",
+      "en": "The bedroom one. The other is in the wash.",
+      "outcome": "hole",
+      "metres": 12,
+      "next": null,
+      "react": {
+       "say": "PARDE ka schedule pata hai! Kal mera interview tha, yeh pata tha?",
+       "en": "You know the CURTAIN'S schedule! I had an interview yesterday, did you know that?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Parda mehnga hai, daag lag jaayega.",
+      "en": "The curtain is expensive, it will get stained.",
+      "outcome": "pillow",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Parde ki itni fikr? Mere kurte ka toh tumne pochha banaya tha!",
+       "en": "So worried about the curtain? You turned my kurta into a mop!",
+       "acting": "shout"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "'Red bahut achha.' 'Blue bhi achha.' Toh tumne choose kya kiya?",
+    "en": "'Red very nice.' 'Blue nice too.' So what exactly did you choose?",
+    "acting": "icy",
+    "replies": [
+     {
+      "text": "Red shaadi mein, blue reception mein.",
+      "en": "Red for the wedding, blue for the reception.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Reception! Yeh maine kyun nahi socha? Chalo, iron garam karo.",
+       "en": "The reception! Why did I not think of that? Go, heat up the iron.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Jo tumhe pasand ho, wahi best!",
+      "en": "Whatever you like is the best!",
+      "outcome": "hole",
+      "metres": 7,
+      "next": null,
+      "react": {
+       "say": "Mujhe pata hota toh poochti kyun? Isse zyada toh mirror bolta hai.",
+       "en": "If I knew, why would I ask? The mirror tells me more than you.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Jisme tum jaldi ready ho jao.",
+      "en": "Whichever gets you ready sooner.",
+      "outcome": "hole",
+      "metres": 10,
+      "next": null,
+      "react": {
+       "say": "Jaldi? Achha. Ab main baal bhi dobara banaungi. Shuru se.",
+       "en": "Sooner? I see. Now I will do my hair again too. From the start.",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Purple! Dono mix ho gaye, dono khush!",
+      "en": "Purple! Both mixed, both happy!",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "Purple? Haan, washing machine mein tumne wahi banaya tha.",
+       "en": "Purple? Yes, that is what you made in the washing machine.",
+       "acting": "icy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "kuch-nahi-chahiye",
+  "title": "Kuch Nahi Chahiye",
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Birthday pe mujhe kuch nahi chahiye. Sach mein. Kuch bhi nahi.",
+    "en": "I want nothing for my birthday. Really. Nothing at all.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Achha hua, salary bhi nahi aayi.",
+      "en": "Good, the salary has not come either.",
+      "outcome": "hole",
+      "metres": 7,
+      "next": "n2b",
+      "react": {
+       "say": "Achha HUA? Tumne toh chain ki saans bhi li.",
+       "en": "GOOD? You even gave a sigh of relief.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Okay baby, jaisa tum bolo!",
+      "en": "Okay baby, as you say!",
+      "outcome": "hole",
+      "metres": 3,
+      "next": "n2",
+      "react": {
+       "say": "Okay? Bas? Ek baar 'nahi nahi' bhi nahi?",
+       "en": "Okay? That is it? Not even one 'no no'?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Pichle saal bhi yahi bola tha tumne.",
+      "en": "You said the same last year.",
+      "outcome": "hole",
+      "metres": 5,
+      "next": "n2",
+      "react": {
+       "say": "Haan. Aur pichle saal tumne sach mein kuch nahi diya tha.",
+       "en": "Yes. And last year you really gave me nothing.",
+       "acting": "tearful"
+      }
+     },
+     {
+      "text": "'Kuch nahi' kis size mein chahiye?",
+      "en": "What size do you want the 'nothing' in?",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Medium. Black. Corner wali shop mein, doosri shelf pe.",
+       "en": "Medium. Black. In the corner shop, on the second shelf.",
+       "acting": "whisper"
+      }
+     }
+    ]
+   },
+   "n2": {
+    "say": "Toh birthday ki subah main uthungi. Phir kya hoga?",
+    "en": "So on my birthday morning I wake up. Then what happens?",
+    "acting": "sweet",
+    "slow": {
+     "say": "Bolo bolo. Main surprise hone ki practice kar rahi hoon.",
+     "en": "Go on. I am practising being surprised.",
+     "acting": "laughing"
+    },
+    "replies": [
+     {
+      "text": "Arre, tumne hi bola tha kuch nahi chahiye!",
+      "en": "You said yourself you want nothing!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "'Chahiye nahi' bola tha. 'Mat laana' kab bola?",
+       "en": "I said I do not WANT anything. When did I say 'do not BRING' anything?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Surprise hai! Abhi batana mana hai!",
+      "en": "It is a surprise! Not allowed to tell yet!",
+      "outcome": "hole",
+      "metres": 4,
+      "next": "n3",
+      "react": {
+       "say": "Surprise? Mere liye?",
+       "en": "A surprise? For me?",
+       "acting": "sweet"
+      }
+     },
+     {
+      "text": "Chai bed pe. Mera phone poora din off.",
+      "en": "Tea in bed. My phone off all day.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Phone off? TUMHARA? Itna mehnga gift? Cake bhi le aana.",
+       "en": "Phone off? YOURS? Such an expensive gift? Bring a cake too.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Phir... Monday hoga?",
+      "en": "Then... it will be Monday?",
+      "outcome": "hole",
+      "metres": 10,
+      "next": null,
+      "react": {
+       "say": "Monday? Isse zyada pyaar se toh mera bank 'happy birthday' bolta hai.",
+       "en": "Monday? Even my bank says 'happy birthday' with more love than that.",
+       "acting": "icy"
+      }
+     }
+    ]
+   },
+   "n2b": {
+    "say": "Waise salary kab aa rahi hai? Bas aise hi pooch rahi hoon.",
+    "en": "By the way, when is the salary coming? I am just asking.",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "Aa gayi thi. Headphones le liye.",
+      "en": "It had come. I bought headphones.",
+      "outcome": "hole",
+      "metres": 15,
+      "next": null,
+      "react": {
+       "say": "'Salary bhi nahi aayi.' Aayi thi. Bas mere birthday tak nahi pahunchi.",
+       "en": "'The salary has not come either.' It had. It just never reached my birthday.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Pyaar paise se nahi khareeda jaata!",
+      "en": "Love cannot be bought with money!",
+      "outcome": "okay",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Sahi. Cake khareeda jaata hai. Dukaan nau baje band hoti hai.",
+       "en": "True. Cake can. The shop shuts at nine.",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "Ek tareekh ko! Tab pakka gift!",
+      "en": "On the first! Then a gift for sure!",
+      "outcome": "icy",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Birthday bees ko hai. Matlab pyaar bhi next month?",
+       "en": "My birthday is on the twentieth. So love is also next month?",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Tab tak card banaun? Glitter hai.",
+      "en": "Shall I make a card till then? I have glitter.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Glitter do saal tak bistar se niklega. Banao. Bada wala.",
+       "en": "We will find glitter in the bed for two years. Make it. A big one.",
+       "acting": "laughing"
+      }
+     }
+    ]
+   },
+   "n3": {
+    "say": "Achha, bas ek hint do. Pehla letter?",
+    "en": "Okay, just one hint. The first letter?",
+    "acting": "sweet",
+    "replies": [
+     {
+      "text": "'K'. 'Kuch nahi', gift wrap mein.",
+      "en": "'K'. For 'kuch nahi', nothing, gift-wrapped.",
+      "outcome": "heart",
+      "metres": 0,
+      "next": null,
+      "react": {
+       "say": "Haha! Andar kuch toh hai na? Hai na?",
+       "en": "Haha! There is something inside, right? Right?",
+       "acting": "laughing"
+      }
+     },
+     {
+      "text": "'G' se! Bas, isse zyada nahi!",
+      "en": "It starts with 'G'! No more than that!",
+      "outcome": "hole",
+      "metres": 8,
+      "next": null,
+      "react": {
+       "say": "G? Gold? Goa? Ruko. Pichle hafte GEYSER kharab hua tha.",
+       "en": "G? Gold? Goa? Wait. Last week the GEYSER broke.",
+       "acting": "icy"
+      }
+     },
+     {
+      "text": "Hint yeh hai ki discount mein mila.",
+      "en": "The hint is that I got it at a discount.",
+      "outcome": "hole",
+      "metres": 11,
+      "next": null,
+      "react": {
+       "say": "DISCOUNT mein? 'Ek pe ek free' tha toh doosra kisko mila?",
+       "en": "At a DISCOUNT? If it was 'buy one get one free', who got the second?",
+       "acting": "shout"
+      }
+     },
+     {
+      "text": "Hint se surprise kharab ho jaayega!",
+      "en": "A hint would spoil the surprise!",
+      "outcome": "hole",
+      "metres": 9,
+      "next": null,
+      "react": {
+       "say": "'Abhi batana mana hai.' Kyunki abhi tak SOCHA nahi hai. Hai na?",
+       "en": "'Not allowed to tell yet.' Because you have not THOUGHT of it yet. Right?",
+       "acting": "whisper"
+      }
+     }
+    ]
+   }
+  }
+ }
+]

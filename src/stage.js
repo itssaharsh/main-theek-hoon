@@ -1,0 +1,150 @@
+// The room, Riya and the hole. Everything that is drawn; it knows nothing about questions.
+import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+
+const MOODS = ['sweet', 'laugh', 'ice', 'doubt', 'angry', 'hurt', 'wide']
+const V = (x, y, z) => new THREE.Vector3(x, y, z)
+const damp = THREE.MathUtils.damp, clamp = THREE.MathUtils.clamp
+
+export async function makeStage(canvas) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
+  renderer.toneMapping = THREE.NeutralToneMapping
+  const scene = new THREE.Scene()
+  scene.background = new THREE.Color('#0b0806')
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 40)
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
+  const [room, riya] = await Promise.all(['models/room.glb', 'models/riya.glb'].map(u => loader.loadAsync(u)))
+
+  room.scene.traverse(o => { if (o.isMesh) o.material.toneMapped = false })
+  scene.add(room.scene)
+  const slab = room.scene.getObjectByName('slab'), cushion = room.scene.getObjectByName('cushion'), fan = room.scene.getObjectByName('fan')
+  if (cushion) cushion.visible = false
+
+  // the lamp, the window and the light that comes back from the walls
+  const lamp = new THREE.DirectionalLight('#ffd0a0', 3.6); lamp.position.set(-1.5, 1.9, 1.7)
+  const moon = new THREE.DirectionalLight('#8fb0ff', 2.2); moon.position.set(1.7, 2, -1.6)
+  const back = new THREE.DirectionalLight('#ffa35c', 2.4); back.position.set(-1.4, 1.7, -1.7)
+  scene.add(lamp, moon, back, new THREE.HemisphereLight('#ffe6cc', '#7a4a32', 1.5))
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(scene, 0.03, 0.05, 40, { position: new THREE.Vector3(0, 1.4, 0.2) }).texture; scene.environmentIntensity = 1.6; pm.dispose()
+
+  const her = riya.scene, bone = {}, faces = []
+  scene.add(her)
+  her.traverse(o => {
+    if (o.isBone) bone[o.name] = o
+    if (o.isMesh) { o.frustumCulled = false; if (o.morphTargetDictionary) faces.push(o) }
+  })
+  const mixer = new THREE.AnimationMixer(her), poses = {}
+  for (const c of riya.animations) { const a = poses[c.name] = mixer.clipAction(c); a.play(); a.setEffectiveWeight(c.name === 'idle' ? 1 : 0) }
+  const weights = Object.fromEntries(Object.keys(poses).map(k => [k, k === 'idle' ? 1 : 0]))
+
+  // a soft shadow where she stands
+  const c2 = document.createElement('canvas'); c2.width = c2.height = 128
+  const g = c2.getContext('2d'), gr = g.createRadialGradient(64, 64, 6, 64, 64, 64); gr.addColorStop(0, 'rgba(20,8,2,.75)'); gr.addColorStop(1, 'rgba(20,8,2,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128)
+  const shade = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.5), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c2), transparent: true, depthWrite: false, toneMapped: false }))
+  shade.rotation.x = -Math.PI / 2; shade.position.y = 0.006; scene.add(shade)
+
+  // hearts, made once and thrown again and again
+  const sh = new THREE.Shape(); sh.moveTo(0, -0.5); sh.bezierCurveTo(-0.9, 0.05, -0.5, 0.75, 0, 0.35); sh.bezierCurveTo(0.5, 0.75, 0.9, 0.05, 0, -0.5)
+  const heart = new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelSize: 0.1, bevelThickness: 0.1, bevelSegments: 3, curveSegments: 10 })
+  const hearts = Array.from({ length: 16 }, () => { const m = new THREE.Mesh(heart, new THREE.MeshStandardMaterial({ color: '#e0383f', roughness: 0.35, emissive: '#7a0d14' })); m.visible = false; scene.add(m); return { m, t: 9 } })
+
+  const s = { pose: 'idle', mood: 'sweet', amount: 1, level: 0, depth: 0, sink: 0, shake: 0, away: 0, blink: 1, throwing: 0 }
+  const now = Object.fromEntries([...MOODS, 'open', 'ee', 'oo', 'blink'].map(k => [k, 0]))
+  const q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v = V(), w = V(), fwd = V()
+  const rest = {}; for (const n of ['head', 'eyeL', 'eyeR']) if (bone[n]) rest[n] = bone[n].getWorldQuaternion(new THREE.Quaternion()).invert()
+
+  function turn(b, world) { // turns a bone about the axes of the room
+    b.parent.getWorldQuaternion(q2)
+    b.quaternion.premultiply(q2.clone().invert().multiply(world).multiply(q2))
+    b.updateWorldMatrix(false, true)
+  }
+  function aim(b, target, share, most) { // turns a bone towards a point, a share of the way and never too far
+    b.getWorldQuaternion(q); q.multiply(rest[b.name]); fwd.set(0, 0, 1).applyQuaternion(q)
+    b.getWorldPosition(v); w.copy(target).sub(v).normalize()
+    q.setFromUnitVectors(fwd, w); const a = 2 * Math.acos(clamp(q.w, -1, 1))
+    turn(b, new THREE.Quaternion().slerp(q, a < 1e-4 ? 0 : Math.min(share, most / a)))
+  }
+
+  let wide = false
+  function size() {
+    const W = canvas.clientWidth, H = canvas.clientHeight
+    renderer.setSize(W, H, false); camera.aspect = W / H; wide = W > H
+    if (wide) camera.setViewOffset(W, H, W * 0.16, 0, W, H); else camera.setViewOffset(W, H, 0, H * 0.09, W, H)
+  }
+  addEventListener('resize', size); size()
+
+  const clock = new THREE.Clock(); let time = 0, nextBlink = 2, syl = 0, gx = 0, gy = 0, gazeAt = 0
+  const swing = { x: 0, v: 0, last: 0 }
+  function frame(dt) {
+    time += dt
+    // how deep: every metre counts at the start, the last ones less, so her face stays in sight
+    s.sink = damp(s.sink, 6.1 * (1 - Math.exp(-s.depth / 9)), s.depth > s.sink ? 3.2 : 2, dt)
+    s.shake = Math.max(0, s.shake - dt * 1.6)
+    const far = clamp(s.sink / 5, 0, 1), k = s.shake * s.shake * 0.05
+    camera.fov = THREE.MathUtils.lerp(wide ? 36 : 42, wide ? 25 : 27, far)
+    camera.position.set(Math.sin(time * 0.31) * 0.02 + Math.sin(time * 61) * k, 1.45 - s.sink + Math.sin(time * 0.43) * 0.012 + Math.sin(time * 53) * k, 2)
+    camera.lookAt(0, THREE.MathUtils.lerp(1.27, 1.12, far), her.position.z); camera.updateProjectionMatrix()
+    if (slab) { slab.position.y = -s.sink; slab.rotation.z = Math.sin(time * 40) * k * 0.6 }
+    if (fan) fan.rotation.y -= dt * 2.4
+
+    her.position.z = damp(her.position.z, s.sink > 1 ? 0.27 : 0, 3, dt); shade.position.z = her.position.z
+    const pose = s.throwing > 0.45 ? 'wind' : s.throwing > 0 ? 'throw' : s.sink > 1.1 && ['idle', 'clasp', 'hips'].includes(s.pose) ? 'lean' : s.pose
+    s.throwing = Math.max(0, s.throwing - dt)
+    let sum = 0
+    for (const n in weights) { weights[n] = damp(weights[n], n === pose ? 1 : 0, s.throwing ? 14 : 5.5, dt); sum += weights[n] }
+    for (const n in weights) poses[n].setEffectiveWeight(weights[n] / sum)
+    mixer.update(dt)
+
+    // breath, weight from foot to foot, the nod of a word
+    const br = Math.sin(time * 1.7), sway = Math.sin(time * 0.55)
+    if (bone.spine2) turn(bone.spine2, q.setFromEuler(new THREE.Euler(br * 0.012, sway * 0.03, sway * 0.012)).clone())
+    if (time > gazeAt) { gazeAt = time + 1.2 + Math.random() * 2.6; const off = Math.random() < 0.3; gx = off ? (Math.random() - 0.5) * 0.5 : 0; gy = off ? Math.random() * 0.12 : 0 }
+    const eye = V(camera.position.x + gx + s.away, camera.position.y + gy, camera.position.z)
+    if (bone.neck && rest.head) { aim(bone.head, eye, 0.62, 0.7); turn(bone.head, q.setFromEuler(new THREE.Euler(s.level * 0.07 - 0.02, Math.sin(time * 0.8) * 0.03, Math.sin(time * 0.63) * 0.035 + (s.mood === 'doubt' ? 0.09 : 0))).clone()) }
+    for (const n of ['eyeL', 'eyeR']) if (bone[n]) aim(bone[n], eye, 1, 0.42)
+
+    // the braid and the jhumkas follow late
+    bone.head?.getWorldPosition(v); const vel = (v.x - swing.last) / Math.max(dt, 1e-3); swing.last = v.x
+    swing.v += (-swing.x * 38 - swing.v * 4 - clamp(vel, -2, 2) * 9 + Math.sin(time * 1.1) * 0.25) * dt; swing.x += swing.v * dt
+    for (let i = 2; i < 6; i++) if (bone['braid' + i]) turn(bone['braid' + i], new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), clamp(swing.x * 0.35, -0.2, 0.2)))
+    for (const n of ['jhumkaL', 'jhumkaR']) if (bone[n]) turn(bone[n], new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), clamp(swing.x * 1.6 + s.level * 0.12 * Math.sin(time * 13), -0.6, 0.6)))
+
+    // face
+    if (time > nextBlink) { s.blink = 0; nextBlink = time + 2 + Math.random() * 3.5 }
+    s.blink = Math.min(1, s.blink + dt * 6.5)
+    const lid = Math.sin(Math.min(1, s.blink) * Math.PI), down = clamp((1.2 - camera.position.y) * 0.1, 0, 0.24)
+    if (s.level > 0.05) syl += dt * 9
+    const o = 0.5 + 0.5 * Math.sin(syl), e = 0.5 + 0.5 * Math.sin(syl * 0.63 + 1)
+    const want = { open: s.level * (0.45 + 0.55 * o), ee: s.level * 0.7 * e, oo: s.level * 0.8 * (1 - o) * (1 - e), blink: Math.max(lid, down) }
+    for (const m of MOODS) want[m] = m === s.mood ? s.amount * (m === 'laugh' ? 1 : 1 - s.level * 0.25) : 0
+    for (const n in now) now[n] = n === 'blink' ? want[n] : damp(now[n], want[n], MOODS.includes(n) ? 9 : 24, dt)
+    for (const f of faces) for (const n in now) { const i = f.morphTargetDictionary[n]; if (i !== undefined) f.morphTargetInfluences[i] = now[n] }
+
+    for (const h of hearts) if (h.t < 2.4) {
+      h.t += dt; const a = Math.max(0, h.t)
+      h.m.visible = h.t > 0 && h.t < 2.4
+      h.m.position.set(h.x + Math.sin(a * 3 + h.r) * 0.06, h.y + a * h.up, h.z); h.m.rotation.set(0.1, Math.sin(a * 2 + h.r) * 0.7, h.r * 0.12); h.m.scale.setScalar(h.s * Math.min(1, a * 6) * Math.min(1, (2.4 - a) * 2))
+    } else h.m.visible = false
+    if (fly) {
+      fly.t += dt; const a = fly.t / 0.42
+      cushion.visible = a > 0 && a < 1.9
+      if (a > 0 && a <= 1) { bone.handR.getWorldPosition(v); if (!fly.from) fly.from = v.clone(); cushion.position.lerpVectors(fly.from, w.copy(camera.position).add(V(0, -0.03, -0.32)), a); cushion.position.y += Math.sin(a * Math.PI) * 0.12; cushion.rotation.set(a * 7, a * 3, a * 2) }
+      else if (a > 1) { if (!fly.hit) { fly.hit = true; s.shake = 1; fly.done?.() } cushion.position.y -= dt * 2.6; cushion.rotation.x += dt * 2 }
+      if (a > 1.9) fly = null
+    }
+    renderer.render(scene, camera)
+  }
+  let fly = null
+
+  return {
+    s, frame, camera, scene, renderer, her, bone,
+    run() { renderer.setAnimationLoop(() => frame(Math.min(clock.getDelta(), 0.05))) },
+    look(mood, pose, amount = 1) { if (MOODS.includes(mood)) s.mood = mood; if (poses[pose]) s.pose = pose; s.amount = amount },
+    drop(depth) { s.depth = depth; s.shake = 1 },
+    rise() { s.depth = 0 },
+    hearts() { bone.head.getWorldPosition(v); for (const [i, h] of hearts.entries()) Object.assign(h, { t: -Math.random() * 0.5, x: v.x + (Math.random() - 0.5) * 0.9, y: v.y - 0.35 + Math.random() * 0.3, z: v.z + 0.12 + Math.random() * 0.4, up: 0.25 + Math.random() * 0.3, s: 0.05 + Math.random() * 0.06, r: i }) },
+    pillow(done) { if (!cushion) return done?.(); s.throwing = 0.85; fly = { t: -0.42, done } },
+  }
+}
