@@ -7,6 +7,7 @@
 <meta name="description" content="A talking game in Hinglish. Riya asks, you answer, and every wrong word digs the hole a little deeper.">
 <meta name="theme-color" content="#120b08">
 <link rel="preload" href="font/Modak-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffb52e'/%3E%3Cellipse cx='16' cy='19' rx='10' ry='6' fill='%23120b08'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-screen="door">
@@ -33,6 +34,7 @@
     <p id="line" class="line" aria-live="polite"></p>
     <p id="line-en" class="en"></p>
     <div id="replies" class="replies"></div>
+    <button id="mic" class="mic" hidden><span class="ring"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></span><span id="mic-text">ya bol ke jawaab do</span></button>
   </section>
 
   <section id="end" class="end" hidden>

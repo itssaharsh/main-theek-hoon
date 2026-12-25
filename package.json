@@ -8,12 +8,15 @@
   "scripts": {
     "data": "node scripts/import-cases.mjs",
     "build": "esbuild src/main.js --bundle --minify --format=esm --outfile=public/app.js",
-    "dev": "esbuild src/main.js --bundle --format=esm --outfile=public/app.js --servedir=public --serve=127.0.0.1:4791",
+    "dev": "npm run build && node --env-file-if-exists=.env scripts/dev.mjs",
     "test": "node --test test/*.test.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
     "playwright-core": "^1.66.1",
     "three": "^0.188.0"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.8"
   }
 }

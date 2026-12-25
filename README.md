@@ -15,14 +15,15 @@ Riya stands in her room at night and asks you things in Hinglish. You tap one of
 
 ```
 npm install
-npm run build
 npm test
-npx serve public
+npm run dev        # http://127.0.0.1:4791, plays without a key; speaking needs .env, see .env.example
 ```
 
 ## What it is made of
 
-- Riya's voice is Sarvam's latest TTS model (her clips are being recorded now; until then her lines are on the screen).
+- Riya's voice is Sarvam's latest TTS model. Her lines are recorded beforehand (`scripts/voice.mjs`, texts in `data/spoken.json`). When you answer out loud, she reads your own words back at the end, and that line is made on the spot.
+- Every question can be answered by tapping or by speaking. Sarvam's speech to text hears you, and a Sarvam chat model finds the reply that means the same; when nothing fits, she asks again.
+- The key stays on the server (`api/`), with a limit for each visitor and for the day.
 - The picture is three.js. `art/riya.py` builds Riya in Blender; `art/sounds.py` makes the small noises from nothing.
 - Riya is made from [Rain Rig](https://studio.blender.org/characters/rain/) (CC) Blender Foundation | studio.blender.org, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed her: kurta, long braid, jhumkas, bangles, bindi, new colours, a smaller skeleton, our own faces and poses.
 - Letters: Modak, Hind and Kalam (SIL Open Font License).

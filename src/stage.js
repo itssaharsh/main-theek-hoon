@@ -55,6 +55,7 @@ export async function makeStage(canvas) {
   const q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), v = V(), w = V(), fwd = V()
   const rest = {}; for (const n of ['head', 'eyeL', 'eyeR']) if (bone[n]) rest[n] = bone[n].getWorldQuaternion(new THREE.Quaternion()).invert()
 
+  const clean = Object.values(bone).map(b => [b, b.quaternion.clone()])
   function turn(b, world) { // turns a bone about the axes of the room
     b.parent.getWorldQuaternion(q2)
     b.quaternion.premultiply(q2.clone().invert().multiply(world).multiply(q2))
@@ -71,50 +72,59 @@ export async function makeStage(canvas) {
   function size() {
     const W = canvas.clientWidth, H = canvas.clientHeight
     renderer.setSize(W, H, false); camera.aspect = W / H; wide = W > H
-    if (wide) camera.setViewOffset(W, H, W * 0.16, 0, W, H); else camera.setViewOffset(W, H, 0, H * 0.09, W, H)
+    if (wide) camera.setViewOffset(W, H, W * 0.17, H * 0.1, W, H); else camera.setViewOffset(W, H, 0, H * 0.235, W, H)
   }
   addEventListener('resize', size); size()
 
   const clock = new THREE.Clock(); let time = 0, nextBlink = 2, syl = 0, gx = 0, gy = 0, gazeAt = 0
+  let look = null
   const swing = { x: 0, v: 0, last: 0 }
-  function frame(dt) {
+  function frame(dt, skip) {
     time += dt
     // how deep: every metre counts at the start, the last ones less, so her face stays in sight
     s.sink = damp(s.sink, 6.1 * (1 - Math.exp(-s.depth / 9)), s.depth > s.sink ? 3.2 : 2, dt)
     s.shake = Math.max(0, s.shake - dt * 1.6)
     const far = clamp(s.sink / 5, 0, 1), k = s.shake * s.shake * 0.05
-    camera.fov = THREE.MathUtils.lerp(wide ? 36 : 42, wide ? 25 : 27, far)
     camera.position.set(Math.sin(time * 0.31) * 0.02 + Math.sin(time * 61) * k, 1.45 - s.sink + Math.sin(time * 0.43) * 0.012 + Math.sin(time * 53) * k, 2)
-    camera.lookAt(0, THREE.MathUtils.lerp(1.27, 1.12, far), her.position.z); camera.updateProjectionMatrix()
+    // her head keeps its place in the picture; the further down, the narrower the lens, so her face stays readable
+    if (bone.head) { bone.head.getWorldPosition(v); v.y += 0.09 } else v.set(0, 1.5, 0)
+    if (!look) look = v.clone(); look.x = damp(look.x, v.x * 0.5, 4, dt); look.y = damp(look.y, v.y, 7, dt); look.z = damp(look.z, v.z, 7, dt)
+    camera.fov = 2 * THREE.MathUtils.RAD2DEG * Math.atan(THREE.MathUtils.lerp(wide ? 0.62 : 0.78, wide ? 0.8 : 0.92, far) / camera.position.distanceTo(look))
+    camera.lookAt(look); camera.updateProjectionMatrix()
     if (slab) { slab.position.y = -s.sink; slab.rotation.z = Math.sin(time * 40) * k * 0.6 }
     if (fan) fan.rotation.y -= dt * 2.4
 
-    her.position.z = damp(her.position.z, s.sink > 1 ? 0.27 : 0, 3, dt); shade.position.z = her.position.z
-    const pose = s.throwing > 0.45 ? 'wind' : s.throwing > 0 ? 'throw' : s.sink > 1.1 && ['idle', 'clasp', 'hips'].includes(s.pose) ? 'lean' : s.pose
+    // from inside the hole she kneels at the edge; the floor hides that the model only sinks
+    const kneel = THREE.MathUtils.smoothstep(s.sink, 1.5, 2.6)
+    her.position.set(0, -0.6 * kneel, damp(her.position.z, s.sink > 1 ? 0.24 : 0, 3, dt)); shade.position.z = her.position.z; shade.visible = kneel === 0
+    const pose = s.throwing > 0.45 ? 'wind' : s.throwing > 0 ? 'throw' : s.sink > 1.1 ? 'lean' : s.pose
     s.throwing = Math.max(0, s.throwing - dt)
     let sum = 0
     for (const n in weights) { weights[n] = damp(weights[n], n === pose ? 1 : 0, s.throwing ? 14 : 5.5, dt); sum += weights[n] }
     for (const n in weights) poses[n].setEffectiveWeight(weights[n] / sum)
+    for (const [b, r] of clean) b.quaternion.copy(r) // the mixer only writes what changed, so our own turns are taken back first
     mixer.update(dt)
+    for (const [b, r] of clean) r.copy(b.quaternion)
 
     // breath, weight from foot to foot, the nod of a word
     const br = Math.sin(time * 1.7), sway = Math.sin(time * 0.55)
     if (bone.spine2) turn(bone.spine2, q.setFromEuler(new THREE.Euler(br * 0.012, sway * 0.03, sway * 0.012)).clone())
     if (time > gazeAt) { gazeAt = time + 1.2 + Math.random() * 2.6; const off = Math.random() < 0.3; gx = off ? (Math.random() - 0.5) * 0.5 : 0; gy = off ? Math.random() * 0.12 : 0 }
     const eye = V(camera.position.x + gx + s.away, camera.position.y + gy, camera.position.z)
-    if (bone.neck && rest.head) { aim(bone.head, eye, 0.62, 0.7); turn(bone.head, q.setFromEuler(new THREE.Euler(s.level * 0.07 - 0.02, Math.sin(time * 0.8) * 0.03, Math.sin(time * 0.63) * 0.035 + (s.mood === 'doubt' ? 0.09 : 0))).clone()) }
+    if (bone.neck && rest.head) { aim(bone.head, eye, 0.62 + far * 0.3, 0.7 + far * 0.35); turn(bone.head, q.setFromEuler(new THREE.Euler(s.level * 0.07 - 0.02, Math.sin(time * 0.8) * 0.03, Math.sin(time * 0.63) * 0.035 + (s.mood === 'doubt' ? 0.09 : 0))).clone()) }
     for (const n of ['eyeL', 'eyeR']) if (bone[n]) aim(bone[n], eye, 1, 0.42)
 
     // the braid and the jhumkas follow late
     bone.head?.getWorldPosition(v); const vel = (v.x - swing.last) / Math.max(dt, 1e-3); swing.last = v.x
     swing.v += (-swing.x * 38 - swing.v * 4 - clamp(vel, -2, 2) * 9 + Math.sin(time * 1.1) * 0.25) * dt; swing.x += swing.v * dt
+    if (bone.braid2) turn(bone.braid2, new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), 0.3 * weights.lean / sum)) // clear of the sleeve
     for (let i = 2; i < 6; i++) if (bone['braid' + i]) turn(bone['braid' + i], new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), clamp(swing.x * 0.35, -0.2, 0.2)))
     for (const n of ['jhumkaL', 'jhumkaR']) if (bone[n]) turn(bone[n], new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), clamp(swing.x * 1.6 + s.level * 0.12 * Math.sin(time * 13), -0.6, 0.6)))
 
     // face
     if (time > nextBlink) { s.blink = 0; nextBlink = time + 2 + Math.random() * 3.5 }
     s.blink = Math.min(1, s.blink + dt * 6.5)
-    const lid = Math.sin(Math.min(1, s.blink) * Math.PI), down = clamp((1.2 - camera.position.y) * 0.1, 0, 0.24)
+    const lid = Math.sin(Math.min(1, s.blink) * Math.PI), down = clamp((1.2 - camera.position.y) * 0.05, 0, 0.12)
     if (s.level > 0.05) syl += dt * 9
     const o = 0.5 + 0.5 * Math.sin(syl), e = 0.5 + 0.5 * Math.sin(syl * 0.63 + 1)
     const want = { open: s.level * (0.45 + 0.55 * o), ee: s.level * 0.7 * e, oo: s.level * 0.8 * (1 - o) * (1 - e), blink: Math.max(lid, down) }
@@ -134,7 +144,7 @@ export async function makeStage(canvas) {
       else if (a > 1) { if (!fly.hit) { fly.hit = true; s.shake = 1; fly.done?.() } cushion.position.y -= dt * 2.6; cushion.rotation.x += dt * 2 }
       if (a > 1.9) fly = null
     }
-    renderer.render(scene, camera)
+    if (!skip) renderer.render(scene, camera)
   }
   let fly = null
 
