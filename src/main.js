@@ -38,7 +38,8 @@ function choose(round, q) { // shows the four replies, waits for one, and knows 
   const mic = $('mic'); mic.hidden = !canHear(); mic.disabled = false; mic.className = 'mic'; $('mic-text').textContent = 'ya bol ke jawaab do'
   return new Promise(done => {
     const over = new AbortController(); let slow = null, busy = false
-    if (q.slow) slow = setTimeout(() => say(round, q.key + '-slow', q.slow, ACT[q.slow.acting] || ['doubt', 'folded']), SLOW)
+    const ask = () => { if (!over.signal.aborted) { $('line').textContent = q.say; $('line-en').textContent = q.en || '' } }
+    if (q.slow) slow = setTimeout(() => say(round, q.key + '-slow', q.slow, ACT[q.slow.acting] || ['doubt', 'folded']).then(ask), SLOW)
     const take = (i, words) => {
       clearTimeout(slow); hush(); over.abort(); noise('pick', 0.5); mic.disabled = true
       const b = box.children[i]
@@ -70,7 +71,7 @@ function choose(round, q) { // shows the four replies, waits for one, and knows 
       if (heard?.pick != null) return take(order.indexOf(heard.pick), heard)
       const n = heard?.said ? 1 + again++ % 2 : 3 // she heard you but it was no answer, or she heard nothing
       await say({ id: 'again' }, String(n), AGAIN[n - 1], ['doubt', 'hips'])
-      if (!over.signal.aborted) { $('line').textContent = q.say; $('line-en').textContent = q.en || '' }
+      ask()
     }
   })
 }
@@ -156,6 +157,6 @@ stage = await makeStage($('room'))
 at %= rounds.length
 await load(clip(rounds[at], rounds[at].start || 'q1'))
 const loop = () => { stage.s.level = level(); requestAnimationFrame(loop) }; loop()
-stage.run(); document.body.classList.add('ready')
+const drawn = stage.run(); document.body.classList.add('ready'); await drawn
 $('enter').disabled = false; $('enter').textContent = 'Andar aao'
 if (new URLSearchParams(location.search).has('look')) window.stage = stage // for our own pictures

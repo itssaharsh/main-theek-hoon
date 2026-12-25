@@ -1,7 +1,7 @@
 // Plays rounds in a real browser and keeps pictures. node scripts/play.mjs <folder> <width> <height> <round number> <reply texts, by their start, "|" between them> [wav that is spoken instead of reply 1]
 import { chromium } from 'playwright-core'
 const [dir, w, h, nr, picks, wav] = process.argv.slice(2)
-const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(wav ? ['--use-file-for-fake-audio-capture=' + wav + '%noloop'] : [])] })
+const b = await chromium.launch({ executablePath: process.env.CHROME, args: [...(process.env.GPU ? ['--use-angle=gl-egl'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(wav ? ['--use-file-for-fake-audio-capture=' + wav + '%noloop'] : [])] })
 const p = await (await b.newContext({ viewport: { width: +w, height: +h }, hasTouch: true, permissions: ['microphone'] })).newPage()
 p.on('console', m => { if (m.type() === 'error') console.log('PAGE', m.text(), m.location().url) }); p.on('pageerror', e => console.log('ERROR', e.message))
 p.on('crash', () => { console.log('CRASH'); process.exit(1) })

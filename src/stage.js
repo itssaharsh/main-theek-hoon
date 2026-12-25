@@ -9,7 +9,6 @@ const damp = THREE.MathUtils.damp, clamp = THREE.MathUtils.clamp
 
 export async function makeStage(canvas) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   renderer.toneMapping = THREE.NeutralToneMapping
   const scene = new THREE.Scene()
   scene.background = new THREE.Color('#0b0806')
@@ -19,8 +18,9 @@ export async function makeStage(canvas) {
 
   room.scene.traverse(o => { if (o.isMesh) o.material.toneMapped = false })
   scene.add(room.scene)
-  const slab = room.scene.getObjectByName('slab'), cushion = room.scene.getObjectByName('cushion'), fan = room.scene.getObjectByName('fan')
-  if (cushion) cushion.visible = false
+  const slab = room.scene.getObjectByName('slab'), fan = room.scene.getObjectByName('fan')
+  const cushion = room.scene.getObjectByName('cushion')?.clone() // the one on the bed stays; this one flies
+  if (cushion) { cushion.visible = false; scene.add(cushion) }
 
   // light from the room: a soft warm key in front, the table lamp behind her on the right, the window behind her on the left
   const lights = [['#ffdcb8', 3.4, -1.1, 2.3, 2.3], ['#ff9a4a', 4.2, 1.5, 1.35, -1.5], ['#86a9ff', 3.4, -1.6, 1.9, -1.5]].map(([c, i, x, y, z]) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); l.target.position.set(0, 1.2, 0); scene.add(l, l.target); return l })
@@ -78,7 +78,15 @@ export async function makeStage(canvas) {
     }
     if (wide) small = 1
   }
-  addEventListener('resize', size); size()
+  addEventListener('resize', size)
+
+  // five ways to draw the same picture, from a new phone down to a computer without a graphics chip
+  const TIERS = [{ dpr: 2, shadow: true, gap: 14 }, { dpr: 1.5, shadow: true, gap: 14 }, { dpr: 1.15, shadow: false, gap: 14 }, { dpr: 0.8, shadow: false, gap: 33 }, { dpr: 0.4, shadow: false, gap: 100 }]
+  let tier = -1
+  function setTier(n) { n = Math.min(n, TIERS.length - 1); if (n === tier) return; tier = n; renderer.setPixelRatio(Math.min(devicePixelRatio, TIERS[n].dpr)); key.castShadow = TIERS[n].shadow; size() }
+  const chip = renderer.getContext().getExtension('WEBGL_debug_renderer_info'), name = chip ? renderer.getContext().getParameter(chip.UNMASKED_RENDERER_WEBGL) : ''
+  const best = /swiftshader|llvmpipe|software|basic render/i.test(name) ? 4 : navigator.deviceMemory < 4 ? 1 : 0
+  setTier(4) // the light way first; run() finds out how much more this device can do
 
   const clock = new THREE.Clock(); let time = 0, nextBlink = 2, syl = 0, gx = 0, gy = 0, gazeAt = 0
   let look = null
@@ -154,7 +162,32 @@ export async function makeStage(canvas) {
 
   return {
     s, frame, camera, scene, renderer, her, bone,
-    run() { renderer.setAnimationLoop(() => frame(Math.min(clock.getDelta(), 0.05))) },
+    get tier() { return tier }, set tier(n) { setTier(n) },
+    run() { // At most one or two pictures wait to be finished, so a tap never stands behind a queue of them. The time between pictures picks the way to draw.
+      const gl = renderer.getContext(), sent = []; let last = 0, due = 0, skip = 3, seen = [], asked = true, ready
+      const settled = new Promise(ok => { ready = ok; setTimeout(ok, 6000) })
+      const judge = gap => {
+        if (skip-- > 0) return // the first pictures of a way are slow for everybody
+        const sum = seen.push(gap) && seen.reduce((a, b) => a + b)
+        if (!asked) ready()
+        if (asked ? seen.length < 7 && sum < 2500 : seen.length < 5 || sum < 700) return
+        const usual = seen.sort((a, b) => a - b)[seen.length >> 1]; seen = [] // the middle one: a single hiccup says nothing
+        const next = asked ? (usual > 110 ? 4 : usual > 60 ? 3 : usual > 38 ? 2 : best) : usual > Math.max(40, TIERS[tier].gap * 1.4) ? tier + (usual > 120 ? 4 : usual > 60 ? 2 : 1) : tier
+        asked = false; if (Math.min(next, 4) !== tier) { skip = 3; setTier(next) }
+      }
+      renderer.setAnimationLoop(() => {
+        const now = performance.now()
+        while (sent.length && (gl.getSyncParameter(sent[0].sync, gl.SYNC_STATUS) === gl.SIGNALED || now - sent[0].at > 2000)) {
+          const { sync, at } = sent.shift(); gl.deleteSync(sync)
+          if (tier === 4 && !asked) due = Math.max(due, at + (now - at) * 2.5) // no graphics chip: leave the processor free in between
+        }
+        if (sent.length > (tier > 3 && !asked ? 0 : 1) || now < due) return
+        judge(now - last)
+        last = now; due = asked ? 0 : now + TIERS[tier].gap - 4
+        frame(Math.min(clock.getDelta(), 0.1)); sent.push({ at: now, sync: gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0) }); gl.flush()
+      })
+      return settled
+    },
     look(mood, pose, amount = 1) { if (MOODS.includes(mood)) s.mood = mood; if (poses[pose]) s.pose = pose; s.amount = amount },
     drop(depth) { s.depth = depth; s.shake = 1 },
     rise() { s.depth = 0 },
