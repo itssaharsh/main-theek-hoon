@@ -27,7 +27,7 @@ export function answer(round, state, pick, said) {
 
   if (round.nodes) {
     if (reply.next) next.at = reply.next
-    else next.end = { won: reply.outcome !== 'hole', finisher: list.at(-1) }
+    else next.end = { won: ['heart', 'okay'].includes(reply.outcome), finisher: list.at(-1) }
   } else if (Object.entries(round.way).every(([step, p]) => list[step - 1]?.pick === p - 1)) {
     next.end = { won: true, finisher: list.at(-1), line: round.won, key: 'won' }
   } else if (state.at + 1 < round.steps.length) {

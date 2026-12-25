@@ -81,7 +81,7 @@ P={
  'hips':lambda: figure(-3,0,0,0,L=side_,R_=side_),
  'chin':lambda: figure(1,0,2,4,R_=A((.045,-.205,1.235),(.55,-.2,-1),(-.25,.30,.9),(-.2,.9,-.3),.75,.12,.25),L=A((-.055,-.19,1.02),(.8,-.1,-.8),(-.95,.1,.1),(0,.6,.8),.3)),
  'point':lambda: figure(7,0,-4,0,R_=A((.10,-.37,1.19),(.8,.1,-.7),(-.12,-1,-.06),(-.25,0,-1),1.0,0,.6),L=side_),
- 'lean':lambda: figure(34,0,-26,0,L=A((.13,-.33,.80),(.9,.4,0),(-.1,-.35,-.95),(0,.9,-.3),.25),R_=A((.13,-.33,.80),(.9,.4,0),(-.1,-.35,-.95),(0,.9,-.3),.25)),
+ 'lean':lambda: figure(62,0,-34,0,L=A((.19,-.30,.68),(.9,.5,.2),(.12,-1,-.15),(0,.1,-1),.12),R_=A((.19,-.30,.68),(.9,.5,.2),(.12,-1,-.15),(0,.1,-1),.12)), # over the edge of the hole, hands on the floor
  'wind':lambda: figure(-8,-5,4,0,R_=A((.25,.08,1.42),(.9,.3,-.4),(.2,.35,.9),(0,-1,.2),.35),L=A((.18,-.27,1.12),(.8,.1,-.7),(.1,-1,.1),(0,0,-1),.3)),
  'throw':lambda: figure(16,5,-6,0,R_=A((.03,-.38,1.14),(.8,.1,-.6),(-.1,-.95,-.3),(0,-.2,-1),.1),L=A((.21,.04,.88),(.6,.8,0),(.1,.1,-1),(-1,0,0),.3)),
 }
@@ -154,6 +154,7 @@ def bake(o): # colours of materials that are made of nodes
 def cols(o): a=np.empty(len(o.data.loops)*4,'f'); o.data.color_attributes['Col'].data.foreach_get('color_srgb',a); return a.reshape(-1,4)
 def recol(o,f): c=cols(o); c[:,:3]=f(c[:,:3]); o.data.color_attributes['Col'].data.foreach_set('color_srgb',np.clip(c,0,1).ravel())
 skin(X['head']); skin(X['body_nomask'])
+for n in ('head','body_nomask'): recol(X[n],lambda c: c*np.array((1.22,1.13,1.04)))
 for n in ('eyes','gums_lower','gums_upper','tongue','hair_main','hair_strand','jeans'): bake(X[n])
 def brown(c): k=c[:,2]>c[:,0]+.04; g=c[k].mean(1); c[k]=np.stack([g*.80,g*.46,g*.25],1); return c
 recol(X['eyes'],brown)
@@ -227,6 +228,11 @@ for step in range(16):
         for i in range(len(c)):
             if i not in rim: m[i]=c[i]*.45+.55*np.mean([c[j] for j in nb[i]],0)
     c=m
+belly=np.where(torso&(t[:,1]<0)&(np.abs(t[:,0])<.07)&(t[:,2]>.93)&(t[:,2]<1.12))[0] # no navel in the cloth
+for _ in range(40):
+    m=c.copy()
+    for i in belly: m[i]=np.mean([c[j] for j in nb[i]],0)
+    c=m
 hem=min(RL,key=lambda l:t[l][:,2].mean()+np.abs(t[l][:,0].mean())*9); necks=min(RL,key=lambda l:-t[l][:,2].mean()+np.abs(t[l][:,0].mean())*9); cuffs=[l for l in RL if l is not hem and l is not necks]
 R0=len(hem); v=[p for p in c]; V0=len(v); STEPS=9; LEN=.375
 for j in range(1,STEPS+1):
@@ -240,7 +246,7 @@ for j in range(STEPS):
         q=(at(j,k),at(j,k+1),at(j+1,k+1),at(j+1,k)); mid=np.mean([v[i] for i in q],0)
         if j>=6 and abs(mid[1]-cy)<SLIT: continue
         f.append(q[::-1] if turnsign>0 else q)
-v=np.array(v); MAIN=np.array((.86,.52,.12)); TRIM=np.array((.48,.09,.14)); arms=np.concatenate([np.abs(t[:,0]),np.zeros(STEPS*R0)])>.15
+v=np.array(v); MAIN=np.array((.84,.60,.20)); TRIM=np.array((.48,.09,.14)); arms=np.concatenate([np.abs(t[:,0]),np.zeros(STEPS*R0)])>.15
 th=np.arctan2(v[:,1]-cy,v[:,0]); uv=np.stack([np.where(arms,(v[:,1]+.4*np.abs(v[:,0]))*10,th/(2*math.pi)*9),v[:,2]*10],1)
 K=mesh('kurta',v,f,MAIN*np.ones((len(v),1)),uv=uv); WT={'kurta':[WB[i] for i in used]+[{'hips':1.}]*(STEPS*R0)}
 def pipe(pts,r,closed=True,flat=1.,n=6): # a sewn edge
@@ -366,7 +372,7 @@ im=bpy.data.images.new('buti',256,256); px=np.ones((256,256,4),'f'); yy,xx=np.mg
 flower=np.zeros((256,256))
 for cx,cy2 in ((64,64),(192,192)):
     d=np.hypot(xx-cx,yy-cy2); a=np.arctan2(yy-cy2,xx-cx); flower=np.maximum(flower,np.clip((13+7*np.cos(5*a)-d)/2,0,1)*(d>4)); flower=np.maximum(flower,np.clip((3.2-d)/1.5,0,1)*.0)
-px[...,0]=weave*(1-flower)+flower*1.0; px[...,1]=weave*(1-flower)+flower*1.35; px[...,2]=weave*(1-flower)+flower*3.2; px=np.clip(px,0,1); px[...,3]=1
+px[...,0]=weave*(1-flower)+flower*.60; px[...,1]=weave*(1-flower)+flower*.20; px[...,2]=weave*(1-flower)+flower*.75; px=np.clip(px,0,1); px[...,3]=1
 im.pixels.foreach_set(px.ravel().astype('f')); im.pack()
 def material(n,rough,metal=0,tex=None):
     m=bpy.data.materials.new(n); m.use_nodes=True; nt=m.node_tree; b=nt.nodes['Principled BSDF']; c=nt.nodes.new('ShaderNodeVertexColor'); c.layer_name='Col'; b.inputs['Roughness'].default_value=rough; b.inputs['Metallic'].default_value=metal

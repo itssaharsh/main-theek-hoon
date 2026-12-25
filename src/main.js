@@ -130,11 +130,13 @@ async function close(round) {
   }
   await wait(500)
   show('talk', false); show('end'); show('list', false); show('list-tab', false); show('depth', false)
-  $('end-depth').textContent = won ? '' : state.depth; $('end-unit').textContent = won ? '' : 'metre neeche'
+  const deep = !won && state.depth
+  $('end-depth').textContent = deep || ''; $('end-unit').textContent = deep ? 'metre neeche' : ''
   $('end-quotes').replaceChildren(...(won ? [slip(finisher, 'The line that saved you')] : [...(quote && quote !== finisher ? [slip(quote, 'You said this first')] : []), slip(finisher, 'The line that finished you')]))
   const words = round.after || (won ? { say: 'Theek hai. Is baar.', en: 'Fine. This time.' } : { say: 'Neeche theek ho?', en: 'All right down there?' })
+  if (won) stage.rise()
   $('end-line').textContent = words.say; $('end-en').textContent = words.en
-  stage.look('sweet', 'clasp'); speak(clip(round, 'after'), words.say)
+  stage.look('sweet', 'clasp'); speak(round.after ? clip(round, 'after') : 'voice/again/' + (won ? 'won' : 'lost') + '.mp3', words.say)
 }
 
 const warm = round => { // the next clips are fetched while she talks
@@ -142,7 +144,7 @@ const warm = round => { // the next clips are fetched while she talks
     ? Object.entries(round.nodes).flatMap(([k, n]) => [k, ...n.replies.map((_, i) => k + '-' + (i + 1)), ...(n.slow ? [k + '-slow'] : [])])
     : [...round.steps.flatMap((s, i) => s.asks ? s.asks.map((_, j) => 'q' + (i + 1) + '-' + (j + 1)) : ['q' + (i + 1)]), ...round.closes.map((_, i) => 'close-' + (i + 1)), ...[1, 2, 3, 4].map(i => 'said-' + round.quote + '-' + i), 'won', 'after']
   for (const k of keys) load(clip(round, k))
-  for (const n of [1, 2, 3]) load('voice/again/' + n + '.mp3')
+  for (const n of [1, 2, 3, 'won', 'lost']) load('voice/again/' + n + '.mp3')
 }
 
 $('enter').onclick = () => { unlock(); noise('knock', 0.6); play(rounds[at]) }

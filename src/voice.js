@@ -10,6 +10,7 @@ function wake() {
   return ctx
 }
 export const unlock = () => wake().resume()
+document.addEventListener('visibilitychange', () => { if (ctx && !document.hidden) ctx.resume() })
 
 export function load(url) { // null when a clip is not there: the words on the screen carry the game
   if (!kept.has(url)) kept.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer() }).then(b => wake().decodeAudioData(b)).catch(() => null))
@@ -22,7 +23,11 @@ export async function speak(url, words) {
   const buffer = await load(url)
   if (!buffer) return new Promise(r => setTimeout(r, 500 + words.length * 45))
   const n = ctx.createBufferSource(); n.buffer = buffer; n.connect(meter); speaking = n; n.start()
-  return new Promise(r => { n.onended = () => { if (speaking === n) speaking = null; r() } })
+  return new Promise(r => {
+    const end = () => { clearTimeout(late); if (speaking === n) speaking = null; r() }
+    const late = setTimeout(end, buffer.duration * 1000 + 900) // a phone may put the sound to sleep in the middle; the round goes on
+    n.onended = end
+  })
 }
 export function hush() { try { speaking?.stop() } catch {} speaking = null }
 

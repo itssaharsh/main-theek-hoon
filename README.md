@@ -26,6 +26,7 @@ npm run dev        # http://127.0.0.1:4791, plays without a key; speaking needs 
 - The key stays on the server (`api/`), with a limit for each visitor and for the day.
 - The picture is three.js. `art/riya.py` builds Riya in Blender; `art/sounds.py` makes the small noises from nothing.
 - Riya is made from [Rain Rig](https://studio.blender.org/characters/rain/) (CC) Blender Foundation | studio.blender.org, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed her: kurta, long braid, jhumkas, bangles, bindi, new colours, a smaller skeleton, our own faces and poses.
+- The room is built and lit in Blender and baked into its pictures. Seven models and eight surfaces in it come from [Poly Haven](https://polyhaven.com/license) (CC0); the rest is ours.
 - Letters: Modak, Hind and Kalam (SIL Open Font License).
 
 Made for Sarvam's Year-End Hackathon 2026. The idea and the kind of question are Saharsh's; an AI coding agent wrote most of the code.

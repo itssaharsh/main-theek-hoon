@@ -22,18 +22,18 @@ export async function makeStage(canvas) {
   const slab = room.scene.getObjectByName('slab'), cushion = room.scene.getObjectByName('cushion'), fan = room.scene.getObjectByName('fan')
   if (cushion) cushion.visible = false
 
-  // the lamp, the window and the light that comes back from the walls
-  const lamp = new THREE.DirectionalLight('#ffd0a0', 3.6); lamp.position.set(-1.5, 1.9, 1.7)
-  const moon = new THREE.DirectionalLight('#8fb0ff', 2.2); moon.position.set(1.7, 2, -1.6)
-  const back = new THREE.DirectionalLight('#ffa35c', 2.4); back.position.set(-1.4, 1.7, -1.7)
-  scene.add(lamp, moon, back, new THREE.HemisphereLight('#ffe6cc', '#7a4a32', 1.5))
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(scene, 0.03, 0.05, 40, { position: new THREE.Vector3(0, 1.4, 0.2) }).texture; scene.environmentIntensity = 1.6; pm.dispose()
+  // light from the room: a soft warm key in front, the table lamp behind her on the right, the window behind her on the left
+  const lights = [['#ffdcb8', 3.4, -1.1, 2.3, 2.3], ['#ff9a4a', 4.2, 1.5, 1.35, -1.5], ['#86a9ff', 3.4, -1.6, 1.9, -1.5]].map(([c, i, x, y, z]) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); l.target.position.set(0, 1.2, 0); scene.add(l, l.target); return l })
+  const key = lights[0]; key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 5; key.shadow.bias = -0.0006; key.shadow.normalBias = 0.012
+  Object.assign(key.shadow.camera, { left: -0.8, right: 0.8, top: 0.8, bottom: -0.9, near: 0.5, far: 6 }); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  scene.add(new THREE.HemisphereLight('#ffe9d0', '#6a4636', 0.55))
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(scene, 0.03, 0.05, 40, { position: new THREE.Vector3(0, 1.4, 0.2) }).texture; scene.environmentIntensity = 0.85; pm.dispose()
 
   const her = riya.scene, bone = {}, faces = []
   scene.add(her)
   her.traverse(o => {
     if (o.isBone) bone[o.name] = o
-    if (o.isMesh) { o.frustumCulled = false; if (o.morphTargetDictionary) faces.push(o) }
+    if (o.isMesh) { o.frustumCulled = false; o.castShadow = o.receiveShadow = true; if (o.morphTargetDictionary) faces.push(o) }
   })
   const mixer = new THREE.AnimationMixer(her), poses = {}
   for (const c of riya.animations) { const a = poses[c.name] = mixer.clipAction(c); a.play(); a.setEffectiveWeight(c.name === 'idle' ? 1 : 0) }
@@ -68,11 +68,15 @@ export async function makeStage(canvas) {
     turn(b, new THREE.Quaternion().slerp(q, a < 1e-4 ? 0 : Math.min(share, most / a)))
   }
 
-  let wide = false
+  let wide = false, small = 1 // small: how much further away she is drawn, so that the words never cover her face
   function size() {
     const W = canvas.clientWidth, H = canvas.clientHeight
     renderer.setSize(W, H, false); camera.aspect = W / H; wide = W > H
-    if (wide) camera.setViewOffset(W, H, W * 0.17, H * 0.1, W, H); else camera.setViewOffset(W, H, 0, H * 0.235, W, H)
+    if (wide) camera.setViewOffset(W, H, W * 0.17, H * 0.1, W, H); else {
+      const free = clamp(H - 440, 190, H * 0.475); small = H * 0.475 / free // the space above the words
+      camera.setViewOffset(W, H, 0, H / 2 - 40 - free * 0.46, W, H)
+    }
+    if (wide) small = 1
   }
   addEventListener('resize', size); size()
 
@@ -89,7 +93,7 @@ export async function makeStage(canvas) {
     // her head keeps its place in the picture; the further down, the narrower the lens, so her face stays readable
     if (bone.head) { bone.head.getWorldPosition(v); v.y += 0.09 } else v.set(0, 1.5, 0)
     if (!look) look = v.clone(); look.x = damp(look.x, v.x * 0.5, 4, dt); look.y = damp(look.y, v.y, 7, dt); look.z = damp(look.z, v.z, 7, dt)
-    camera.fov = 2 * THREE.MathUtils.RAD2DEG * Math.atan(THREE.MathUtils.lerp(wide ? 0.62 : 0.78, wide ? 0.8 : 0.92, far) / camera.position.distanceTo(look))
+    camera.fov = 2 * THREE.MathUtils.RAD2DEG * Math.atan(small * THREE.MathUtils.lerp(wide ? 0.62 : 0.78, wide ? 0.8 : 0.92, far) / camera.position.distanceTo(look))
     camera.lookAt(look); camera.updateProjectionMatrix()
     if (slab) { slab.position.y = -s.sink; slab.rotation.z = Math.sin(time * 40) * k * 0.6 }
     if (fan) fan.rotation.y -= dt * 2.4
@@ -128,7 +132,7 @@ export async function makeStage(canvas) {
     if (s.level > 0.05) syl += dt * 9
     const o = 0.5 + 0.5 * Math.sin(syl), e = 0.5 + 0.5 * Math.sin(syl * 0.63 + 1)
     const want = { open: s.level * (0.45 + 0.55 * o), ee: s.level * 0.7 * e, oo: s.level * 0.8 * (1 - o) * (1 - e), blink: Math.max(lid, down) }
-    for (const m of MOODS) want[m] = m === s.mood ? s.amount * (m === 'laugh' ? 1 : 1 - s.level * 0.25) : 0
+    for (const m of MOODS) want[m] = m === s.mood ? s.amount * (m === 'ice' ? 1 - 0.55 * far : 1) * (m === 'laugh' ? 1 : 1 - s.level * 0.25) : 0
     for (const n in now) now[n] = n === 'blink' ? want[n] : damp(now[n], want[n], MOODS.includes(n) ? 9 : 24, dt)
     for (const f of faces) for (const n in now) { const i = f.morphTargetDictionary[n]; if (i !== undefined) f.morphTargetInfluences[i] = now[n] }
 
