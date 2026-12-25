@@ -33,6 +33,7 @@ header>*{pointer-events:auto}
 
 /* the house, cut open: sky above, earth below the street */
 .house{overflow:hidden;background:var(--night)}
+.house:has(.door:not([hidden])){overflow-y:auto;scrollbar-width:none} /* on the first screen you look for a floor yourself */
 .house:has(.door[hidden])::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:92px;background:linear-gradient(#0b1020f2 30%,#0b102000);pointer-events:none}
 .world{transition:translate 1.5s cubic-bezier(.45,.05,.2,1);background:radial-gradient(1.5px 1.5px at 12% 9%,#fff,#0000),radial-gradient(1.5px 1.5px at 82% 5%,#ffe9c4,#0000),radial-gradient(1px 1px at 64% 12%,#fff,#0000),radial-gradient(1px 1px at 91% 16%,#fff,#0000),radial-gradient(1px 1px at 5% 19%,#ffe9c4,#0000),linear-gradient(#0a1024,#1b2145 34%,#3d2b52 52%,#6a3a3f 64%)}
 .sky{height:clamp(270px,41vh,400px);display:grid;align-content:end;justify-items:center;padding-bottom:14px}
@@ -63,7 +64,7 @@ ol li{display:grid;grid-template-columns:46px min(100vw - 66px,600px);justify-co
 ol li:nth-child(n+6),.deep{background:#2a1710 url(floors/earth.webp) 0 0/340px}
 ol li:nth-child(6){box-shadow:0 5px 0 #6d675f inset,0 9px 0 #3b3632 inset}
 .deep{height:46vh;box-shadow:0 60px 90px #0008 inset}
-.door{position:absolute;inset:auto 0 0;padding:120px var(--gap) max(18px,env(safe-area-inset-bottom));display:grid;justify-items:center;text-align:center;background:linear-gradient(#0b102000,#0b1020e6 38%,#0b1020f7);pointer-events:none}
+.door{position:fixed;inset:auto 0 0;padding:120px var(--gap) max(18px,env(safe-area-inset-bottom));display:grid;justify-items:center;text-align:center;background:linear-gradient(#0b102000,#0b1020e6 38%,#0b1020f7);pointer-events:none}
 .door>*{pointer-events:auto;max-width:440px}
 .lead{font-size:21px;font-weight:600;line-height:1.22;text-wrap:balance}
 .who{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:600}

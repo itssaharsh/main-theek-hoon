@@ -44,6 +44,7 @@ function hearts(n, broke) {
   if (broke) $('hearts').children[n].classList.add('broke')
 }
 function lookAt(floor, title) { // slides the house so that this floor stands in the middle; with the title the house stands at its top
+  if (!title) $('house').scrollTop = 0
   const li = $('floors').children[floor], y = li.offsetTop + li.offsetHeight / 2 - innerHeight * 0.46
   $('world').style.translate = '0 ' + (title ? 0 : -Math.max(0, Math.min(y, $('world').offsetHeight - innerHeight))) + 'px'
   ;[...$('floors').children].forEach((x, i) => { x.className = title ? (i <= kept.reached ? 'open' : 'dark') : i === floor ? 'now' : i < floor ? 'past' : 'dark'; x.children[1].disabled = !title || i > kept.reached })
@@ -178,17 +179,17 @@ function card(f, end) {
   $('end-house').replaceChildren(...[...$('floors').children].map((li, i) => { // the house, small: lit where you were
     const p = li.querySelector('img')?.cloneNode() || el('span'); p.loading = 'eager'; p.className = i === game.floor ? 'last' : li.dataset.heart ? 'lit' : ''; return p
   }))
-  $('end-where').textContent = won ? '' : W.reached(floorName(f)); $('end-hearts').textContent = game.hearts ? W.left(game.hearts) : W.none
+  $('end-where').textContent = won ? '' : W.reached(floorName(f).split(',')[0]); $('end-hearts').textContent = game.hearts ? W.left(game.hearts) : W.none
   $('end-quotes').replaceChildren(...(two ? [slip(end.quote, W.first)] : []), slip(end.finisher, won ? W.saved : W.doomed))
   $('share').onclick = async () => {
-    const text = won ? W.bragWon : W.brag(floorName(f), both(end.finisher)[0]), link = location.origin + location.pathname
+    const text = won ? W.bragWon : W.brag(floorName(f).split(',')[0], both(end.finisher)[0]), link = location.origin + location.pathname
     try { if (navigator.share) return await navigator.share({ text, url: link }); await navigator.clipboard.writeText(text + ' ' + link); $('share').textContent = W.copied } catch {}
   }
 }
 
 function home() { refresh = null; game = begin(0); who = kept.who; words(); hearts(HEARTS); show('door'); show('choose', kept.reached > 0); screen('house'); lookAt(0, true) }
 $('talk').onclick = e => { if (!e.target.closest('button')) hush() } // a tap on the picture skips the rest of a line
-$('enter').onclick = () => enter(0); $('again').onclick = () => enter(0); $('map').onclick = home
+$('enter').onclick = () => enter(0); $('again').onclick = () => enter(0); $('map').onclick = () => { const at = game.floor; home(); $('house').scrollTop = $('floors').children[at].offsetTop - innerHeight * 0.16 } // where you just were
 addEventListener('resize', () => { if (document.body.dataset.screen === 'house') lookAt(game.floor, !$('door').hidden) })
 
 home()
