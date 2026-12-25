@@ -80,6 +80,7 @@ test('a floor brings another round each time', () => {
 for (const t of talks) test(t.title + ': ends on every road', () => {
   const all = [...games(t)]
   assert.ok(all.every(g => g.list.length <= 6))
+  if (read('floors.json')[0].rounds[0] === t.id) assert.ok(all.every(g => g.list.length >= 2), 'the first round of all is not over after one tap')
   assert.ok(all.some(g => g.end.won) && all.some(g => !g.end.won))
 })
 

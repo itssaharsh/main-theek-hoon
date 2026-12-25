@@ -21,11 +21,11 @@
      {
       "text": "Pata nahi. Nazar tumse hati hi nahi.",
       "en": "No idea. My eyes never left you.",
-      "outcome": "heart",
-      "next": null,
+      "outcome": "okay",
+      "next": "n2c",
       "react": {
-       "say": "Nazar nahi hati? Isliye doodh roz ubal ke girta hai. Maaf kiya.",
-       "en": "Your eyes never leave me? So that is why the milk boils over every day. Forgiven."
+       "say": "Nazar nahi hati? Isliye doodh roz ubal ke girta hai.",
+       "en": "Your eyes never leave me? So that is why the milk boils over every day."
       }
      },
      {
@@ -234,6 +234,52 @@
       "react": {
        "say": "Mere hello pe? Achha. Toh phir se sun lo: hello.",
        "en": "At my hello? Okay. Then hear it again: hello."
+      }
+     }
+    ]
+   },
+   "n2c": {
+    "say": "Toh kal haircut ke baad maine poocha, 'kuch naya dikha?' Tumne kaha, 'wifi router?' Nazar kahan thi?",
+    "en": "So yesterday, after my haircut, I asked, 'notice anything new?' You said, 'wifi router?' Where were those eyes?",
+    "replies": [
+     {
+      "text": "Tum pe hi! Haircut bahut subtle tha.",
+      "en": "On you, of course! The haircut was very subtle.",
+      "outcome": "icy",
+      "next": null,
+      "react": {
+       "say": "Subtle? Baal kamar se kandhe tak aa gaye. Yeh nazar hai ya screensaver?",
+       "en": "Subtle? My hair went from my waist to my shoulders. Are those eyes or a screensaver?"
+      }
+     },
+     {
+      "text": "Router pe. Par router tumhare peeche hi tha.",
+      "en": "On the router. But the router was right behind you.",
+      "outcome": "icy",
+      "next": null,
+      "react": {
+       "say": "Achha, toh main router ke aage aa gayi thi. Sorry, signal rok diya.",
+       "en": "I see, so I got in front of the router. Sorry for blocking the signal."
+      }
+     },
+     {
+      "text": "Tumhari aankhon pe. Baalon tak pahunchi hi nahi.",
+      "en": "On your eyes. They never got as far as your hair.",
+      "outcome": "heart",
+      "next": null,
+      "react": {
+       "say": "Aankhon pe hi atak gayi? Theek hai, maaf kiya. Haircut ka bill tumhara.",
+       "en": "Stuck at my eyes? Fine, forgiven. The haircut bill is yours."
+      }
+     },
+     {
+      "text": "Kaunsa haircut?",
+      "en": "What haircut?",
+      "outcome": "shout",
+      "next": null,
+      "react": {
+       "say": "KAUNSA haircut! Nazar hati hi nahi thi, ya mili hi nahi thi?",
+       "en": "WHAT haircut! Did your eyes never leave me, or did they never find me?"
       }
      }
     ]

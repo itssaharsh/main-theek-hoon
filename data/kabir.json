@@ -32,6 +32,37 @@
   "n3-3": {
    "say": "Wah. Main sabse handsome nahi, main unopposed hoon. Jaise society ka secretary.",
    "en": "Wow. I am not the most handsome, I am unopposed. Like the housing society secretary."
+  },
+  "n2c": {
+   "say": "Toh kal daadhi hatane ke baad maine poocha, 'kuch naya dikha?' Tumne kaha, 'wifi router?' Nazar kahan thi?",
+   "en": "So yesterday, after I shaved off my beard, I asked, 'notice anything new?' You said, 'wifi router?' Where were those eyes?"
+  },
+  "r-n2c-1": {
+   "say": "Tum pe hi! Farak bahut subtle tha.",
+   "en": "On you, of course! The difference was very subtle."
+  },
+  "n2c-1": {
+   "say": "Subtle? Do saal ki daadhi gayi hai. Yeh nazar hai ya screensaver?",
+   "en": "Subtle? A two-year beard is gone. Are those eyes or a screensaver?"
+  },
+  "n2c-2": {
+   "say": "Achha, toh main router ke aage aa gaya tha. Sorry, signal rok diya."
+  },
+  "r-n2c-3": {
+   "say": "Tumhari aankhon pe. Daadhi tak pahunchi hi nahi.",
+   "en": "On your eyes. They never got as far as your beard."
+  },
+  "n2c-3": {
+   "say": "Aankhon pe hi atak gayi? Theek hai, maaf kiya. Naya razor tumhari taraf se.",
+   "en": "Stuck at my eyes? Fine, forgiven. The new razor is on you."
+  },
+  "r-n2c-4": {
+   "say": "Kaunsi daadhi?",
+   "en": "What beard?"
+  },
+  "n2c-4": {
+   "say": "KAUNSI daadhi! Nazar hati hi nahi thi, ya mili hi nahi thi?",
+   "en": "WHAT beard! Did your eyes never leave me, or did they never find me?"
   }
  },
  "s25": {
