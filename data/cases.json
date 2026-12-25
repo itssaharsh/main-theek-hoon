@@ -2089,8 +2089,6 @@
     ]
    },
    {
-    "say": "Achha. Toh chehre ki tareef sach thi, ya shakal wali baat?",
-    "en": "I see. So was the praise of my face true, or the thing about looks?",
     "asks": [
      {
       "when": {
@@ -2267,8 +2265,6 @@
     ]
    },
    {
-    "say": "Wah. Toh naye patte bhi aaye honge?",
-    "en": "Wow. Then there must be new leaves too?",
     "asks": [
      {
       "say": "Wah. Toh naye patte bhi aaye honge?",
@@ -2317,8 +2313,6 @@
     ]
    },
    {
-    "say": "Paani diya, naye patte aaye. Plastic mein patte kab se aate hain?",
-    "en": "You watered her, new leaves came. Since when does plastic grow leaves?",
     "asks": [
      {
       "say": "Paani diya, naye patte aaye. Plastic mein patte kab se aate hain?",
@@ -2479,8 +2473,6 @@
     ]
    },
    {
-    "say": "Toh 'jaayegi' kyun bola? Maine toh 'jaayega' bola tha.",
-    "en": "Then why did you say 'she will'? I said 'he will'.",
     "asks": [
      {
       "say": "Toh 'jaayegi' kyun bola? Maine toh 'jaayega' bola tha.",
@@ -2597,8 +2589,6 @@
     ]
    },
    {
-    "say": "Meri wali se kya farak hai? Mujhe bhi seekhna hai.",
-    "en": "What is the difference from mine? I want to learn too.",
     "asks": [
      {
       "say": "Meri wali se kya farak hai? Mujhe bhi seekhna hai.",
@@ -2647,8 +2637,6 @@
     ]
    },
    {
-    "say": "Meri dal mein kami nahi, Maa wali alag. Par pateela ek hi?",
-    "en": "Nothing missing in mine, Maa's is different. But it is one pot?",
     "asks": [
      {
       "say": "Meri dal mein kami nahi, Maa wali alag. Par pateela ek hi?",
@@ -2743,8 +2731,6 @@
     ]
    },
    {
-    "say": "Koi baat nahi. Ab toh network theek hai?",
-    "en": "No problem. The network is fine now?",
     "asks": [
      {
       "when": {
@@ -2820,8 +2806,6 @@
     ]
    },
    {
-    "say": "Society group zaroori hai. Kabhi mute mat karna, haan?",
-    "en": "The society group is important. Never mute it, okay?",
     "asks": [
      {
       "say": "Society group zaroori hai. Kabhi mute mat karna, haan?",
@@ -3000,8 +2984,6 @@
     ]
    },
    {
-    "say": "Toh do baje tumhara phone chhune wala koi nahi tha?",
-    "en": "So at two there was nobody who could touch your phone?",
     "asks": [
      {
       "say": "Toh do baje tumhara phone chhune wala koi nahi tha?",
@@ -3028,8 +3010,6 @@
     ]
    },
    {
-    "say": "Phone sirf tumse khulta hai. Toh 2:07 pe Mummy ki photo kisne like ki?",
-    "en": "Only you can open the phone. So who liked Mummy's photo at 2:07?",
     "asks": [
      {
       "say": "Phone sirf tumse khulta hai. Toh 2:07 pe Mummy ki photo kisne like ki?",
@@ -3195,8 +3175,6 @@
     ]
    },
    {
-    "say": "Tumne kaha 'perfect'. Toh dabbe wali chitthi mein kya likha tha?",
-    "en": "You said 'perfect'. So what did the note in the box say?",
     "asks": [
      {
       "say": "Tumne kaha 'perfect'. Toh dabbe wali chitthi mein kya likha tha?",
@@ -3335,8 +3313,6 @@
     ]
    },
    {
-    "say": "Tumne kaha bees. Nau gayi, do meri, ek tumhari. Baaki aath?",
-    "en": "You said twenty. Nine went, two mine, one yours. The other eight?",
     "asks": [
      {
       "say": "Tumne kaha bees. Nau gayi, do meri, ek tumhari. Baaki aath?",
@@ -3462,8 +3438,6 @@
     ]
    },
    {
-    "say": "Aur mera muffler? Itni thand mein bhi pehna nahi tumne.",
-    "en": "And my muffler? Even in this cold you haven't worn it.",
     "asks": [
      {
       "say": "Aur mera muffler? Itni thand mein bhi pehna nahi tumne.",
@@ -3490,8 +3464,6 @@
     ]
    },
    {
-    "say": "Tumne kaha 'wallet'. Bunty se bhi yahi poochha tha. Padhun?",
-    "en": "You said 'wallet'. I asked Bunty the same thing. Shall I read it?",
     "asks": [
      {
       "say": "Tumne kaha 'wallet'. Bunty se bhi yahi poochha tha. Padhun?",
@@ -3653,8 +3625,6 @@
     ]
    },
    {
-    "say": "Tumne kaha 'kabhi nahi'. Toh raat do baje Tanvi ki 2016 wali photo?",
-    "en": "You said 'never'. So, 2 AM, Tanvi's photo from 2016?",
     "asks": [
      {
       "when": {
@@ -3799,8 +3769,6 @@
     ]
    },
    {
-    "say": "Haan! Aur uske haath mein kya tha? Chitthi ya chaabi?",
-    "en": "Yes! And what was in her hand? The letter or the key?",
     "asks": [
      {
       "say": "Haan! Aur uske haath mein kya tha? Chitthi ya chaabi?",
@@ -3827,8 +3795,6 @@
     ]
    },
    {
-    "say": "Wah, tumhe sab yaad hai. Itna dhyan se kab dekha?",
-    "en": "Wow, you remember everything. When did you watch so closely?",
     "asks": [
      {
       "when": {
@@ -3864,8 +3830,6 @@
     ]
    },
    {
-    "say": "Tumne kaha 'koodi'. Train wala scene toh episode saat mein hai na?",
-    "en": "You said 'she jumped'. But the train scene is in episode seven, isn't it?",
     "asks": [
      {
       "say": "Tumne kaha 'koodi'. Train wala scene toh episode saat mein hai na?",

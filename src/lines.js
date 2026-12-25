@@ -11,4 +11,19 @@ export function clips(round) {
 }
 const words = l => ({ say: l.say, en: l.en })
 export const quote = r => ({ say: 'Tumne kaha tha: “' + r.text + '”', en: 'You said: “' + (r.en || r.text) + '”' })
-export const clip = (lang, id, key) => 'voice/' + (lang === 'en' ? 'en/' : '') + id + '/' + key + '.mp3'
+export const clip = (lang, id, key, who) => 'voice/' + (who === 'kabir' ? 'kabir/' : '') + (lang === 'en' ? 'en/' : '') + id + '/' + key + '.mp3'
+
+// The same round in Kabir's words: his forms, and yours when you speak to him. The questions, the trap and the way through stay the same.
+export function worded(round, forms) {
+  if (!forms) return round
+  const line = (key, l) => forms[key] ? { ...l, say: forms[key].say, en: forms[key].en || l.en } : l
+  const reply = (key, r) => forms[key] ? { ...r, text: forms[key].say, en: forms[key].en || r.en } : r
+  if (round.nodes) return { ...round, nodes: Object.fromEntries(Object.entries(round.nodes).map(([k, n]) => [k, {
+    ...line(k, n), ...(n.slow && { slow: line(k + '-slow', n.slow) }),
+    replies: n.replies.map((r, i) => ({ ...reply('r-' + k + '-' + (i + 1), r), react: line(k + '-' + (i + 1), r.react) })),
+  }])) }
+  return { ...round,
+    steps: round.steps.map((s, i) => ({ ...line('q' + (i + 1), s), ...(s.asks && { asks: s.asks.map((a, j) => line('q' + (i + 1) + '-' + (j + 1), a)) }), replies: s.replies.map((r, j) => reply('r' + (i + 1) + '-' + (j + 1), r)) })),
+    closes: round.closes.map((c, i) => line('close-' + (i + 1), c)), won: line('won', round.won), after: line('after', round.after),
+  }
+}

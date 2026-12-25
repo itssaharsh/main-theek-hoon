@@ -1,4 +1,4 @@
-// Turns the writers' files of cases and talks into the data the game plays. Usage: node scripts/import-cases.mjs <folder with the three files>
+// Turns the writers' files of cases and talks into the data the game plays. Usage: node scripts/import-cases.mjs <folder with the four files>
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const from = process.argv[2]
@@ -12,8 +12,7 @@ const cases = [...read('CASES-BANK.json'), ...read('MUMMY-BANK.json')].map(c => 
   return {
     id: c.id.toLowerCase(), title: c.title, quote: c.trap_laid_at, way: c.way,
     steps: c.steps.map((s, i) => ({
-      say: s.riya, en: s.en,
-      ...(c.asks?.[i + 1] && { asks: c.asks[i + 1].filter(a => !Object.entries(c.way).every(([n, p]) => a.when[n]?.every(x => x === p))).map(a => ({ ...when(a), ...line(a) })) }),
+      ...(c.asks?.[i + 1] ? { asks: c.asks[i + 1].filter(a => !Object.entries(c.way).every(([n, p]) => a.when[n]?.every(x => x === p))).map(a => ({ ...when(a), ...line(a) })) } : { say: s.riya, en: s.en }),
       ...(s.slow_line && { slow: { say: s.slow_line, en: s.slow_line_en } }),
       replies: s.replies.map(r => ({ text: r.text, en: r.en })),
     })),
@@ -31,4 +30,12 @@ const talks = [].concat(read('TREES.json')).flatMap(t => t.trees || t).map(t => 
 
 writeFileSync(new URL('../data/cases.json', import.meta.url), JSON.stringify(cases, null, 1) + '\n')
 writeFileSync(new URL('../data/talks.json', import.meta.url), JSON.stringify(talks, null, 1) + '\n')
+// Kabir plays the same rounds; here stands only what he words differently. What he says aloud keeps the pace of Riya's line.
+const forms = read('KABIR-FORMS.json'), hears = JSON.parse(readFileSync(new URL('../data/spoken.json', import.meta.url), 'utf8')), page = {}, aloud = {}
+for (const [id, lines] of Object.entries(forms)) for (const [k, { say, en, spoken }] of Object.entries(lines)) {
+  if (!k.startsWith('said')) (page[id] ??= {})[k] = { say, ...(en && { en }) }
+  if (spoken) (aloud[id] ??= {})[k] = [spoken, ...hears[id][k].slice(1)]
+}
+writeFileSync(new URL('../data/kabir.json', import.meta.url), JSON.stringify(page, null, 1) + '\n')
+writeFileSync(new URL('../data/spoken-kabir.json', import.meta.url), JSON.stringify(aloud, null, 1) + '\n')
 console.log(cases.length + ' cases, ' + talks.length + ' talks')

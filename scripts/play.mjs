@@ -7,6 +7,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--
 const p = await (await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: +(process.env.DPR || 1), hasTouch: +w < 800 })).newPage()
 p.on('pageerror', e => say('ERROR', e.message)); p.on('response', r => { if (r.status() >= 400) say(r.status(), r.url().split('/').slice(3).join('/')) })
 if (!process.env.REAL) await p.addInitScript(() => { const s = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function (...a) { this.playbackRate.value = 6; return s.apply(this, a) } }) // quicker than real time
+if (process.env.DPR) await p.addInitScript(() => { const s = setTimeout; window.setTimeout = (f, ms) => s(f, ms === 1900 ? 8000 : ms) }) // large pictures take longer to shoot, so the map stands still
 let n = 0; const shot = async name => p.screenshot({ path: out + '/' + String(n++).padStart(2, '0') + '-' + name + '.png' })
 await p.goto((process.env.AT || 'http://127.0.0.1:4791/') + '?open&lang=' + lang + (process.env.ROUND ? '&round=' + process.env.ROUND : '')); await p.waitForFunction(() => !document.querySelector('#enter').disabled); await p.waitForTimeout(600)
 await shot('door'); await p.evaluate(i => document.querySelectorAll('.room')[i].click(), floor - 1)
@@ -22,13 +23,13 @@ for (const how of plan) {
     step++; const want = round.way?.[step], node = round.nodes && Object.values(round.nodes).find(q => q.replies.every(r => texts.includes(r[key])))
     let i = node ? node.replies.findIndex(r => (how === 'w') === ['heart', 'okay'].includes(r.outcome)) : how === 'w' && want ? want - 1 : (want ? 0 : step % 4)
     const text = (node || round.steps[step - 1]).replies[Math.max(0, i)][key]
-    if (step < 3) await shot('ask'); say(round.id, '|', line, '|', text)
+    if (step < 3 || process.env.ALL) await shot('ask'); say(round.id, '|', line, '|', text)
     if (wav && step === 1) { await p.click('#mic'); await p.waitForSelector('.replies.done', { timeout: 25000 }); say('SPOKE', await p.textContent('.reply.picked')) } else await p.evaluate(t => [...document.querySelectorAll('.reply')].find(e => e.firstChild.textContent === t).click(), text)
     await p.waitForFunction(() => document.querySelector('.replies.done') || !document.querySelector('.reply'), null, { polling: 30 }); await p.waitForTimeout(50)
   }
   await p.waitForTimeout(1500); await shot('close'); say(how, (await p.textContent('#line')), '|', await p.getAttribute('#hearts', 'aria-label'), '|', await p.textContent('#down'))
   await p.click('#down'); await p.waitForTimeout(300)
   if (await p.isVisible('#end')) { await p.waitForTimeout(400); await shot('end'); say('END', (await p.innerText('#end')).replace(/\n+/g, ' / ')); break }
-  if (await p.isVisible('#house')) { await p.waitForTimeout(1750); await shot('map') }
+  if (await p.isVisible('#house')) { await p.waitForTimeout(process.env.DPR ? 2600 : 1750); await shot('map') }
 }
 await b.close()

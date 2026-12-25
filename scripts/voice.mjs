@@ -1,24 +1,26 @@
 // Records the lines into public/voice. Only lines that are new or were changed are sent.
-// node --env-file=.env scripts/voice.mjs hi|en [round ...]      needs SARVAM_API_KEY, TTS_MODEL, VOICE_RIYA and VOICE_MUMMY
+// node --env-file=.env scripts/voice.mjs hi|en riya|kabir [round ...]      needs SARVAM_API_KEY, TTS_MODEL, VOICE_RIYA, VOICE_KABIR and VOICE_MUMMY
 // Hinglish is spoken from data/spoken.json (Devanagari, so nothing is read as English). English is spoken from the round itself and takes its tag and pace from there.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { clips, clip } from '../src/lines.js'
+import { clips, clip, worded } from '../src/lines.js'
 
 const at = p => new URL('../' + p, import.meta.url).pathname, read = f => JSON.parse(readFileSync(at(f)))
-const { SARVAM_API_KEY, TTS_MODEL } = process.env, [lang, ...wanted] = process.argv.slice(2)
-const voice = id => process.env[/^m\d/.test(id) ? 'VOICE_MUMMY' : 'VOICE_RIYA']
-const spoken = read('data/spoken.json'), english = Object.fromEntries([...read('data/cases.json'), ...read('data/talks.json')].map(r => [r.id, Object.fromEntries(clips(r).map(c => [c.key, c.en]))]))
+const { SARVAM_API_KEY, TTS_MODEL } = process.env, [lang, who, ...wanted] = process.argv.slice(2), kabir = who === 'kabir'
+const voice = id => process.env[/^m\d/.test(id) ? 'VOICE_MUMMY' : kabir ? 'VOICE_KABIR' : 'VOICE_RIYA']
+const spoken = read('data/spoken.json'), forms = kabir ? read('data/kabir.json') : {}
+if (kabir) { for (const id in spoken) if (/^m\d/.test(id)) delete spoken[id]; else Object.assign(spoken[id], read('data/spoken-kabir.json')[id]) }
+const english = Object.fromEntries([...read('data/cases.json'), ...read('data/talks.json')].map(r => [r.id, Object.fromEntries(clips(worded(r, forms[r.id])).map(c => [c.key, c.en]))]))
 const madeFile = at('data/recorded.json'), made = existsSync(madeFile) ? JSON.parse(readFileSync(madeFile)) : {}
 const todo = Object.entries(spoken).filter(([r]) => !wanted.length || wanted.includes(r)).flatMap(([r, lines]) => Object.entries(lines).map(([k, [text, opt]]) => {
   const en = english[r]?.[k]
-  return { file: clip(lang, r, k), voice: voice(r), opt, text: lang !== 'en' ? text : en ? (/^(<\w+>|\[\w+\] ?)/.exec(text)?.[0] || '') + en.replace(/[“”]/g, "'") : '' }
+  return { file: clip(lang, r, k, who), voice: voice(r), opt, text: lang !== 'en' ? text : en ? (/^(<\w+>|\[\w+\] ?)/.exec(text)?.[0] || '') + en.replace(/[“”]/g, "'") : '' }
 })).filter(l => l.text && made[l.file] !== JSON.stringify([l.text, l.opt]))
 let chars = 0
 
-// silence at both ends goes, pauses inside are kept to half a second, every line is equally loud
-const TIDY = 'silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.45:stop_threshold=-45dB,afade=t=in:d=0.01,loudnorm=I=-17:TP=-1.5:LRA=11'
+// silence at both ends goes (a breath of it stays, or a soft first letter goes with it), pauses inside are kept to half a second, every line is equally loud
+const TIDY = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08:stop_periods=-1:stop_duration=0.45:stop_threshold=-45dB,afade=t=in:d=0.01,loudnorm=I=-17:TP=-1.5:LRA=11'
 
 await Promise.all([0, 1, 2, 3].map(async () => {
   for (let l; (l = todo.shift());) for (let turn = 1; ; turn++) {

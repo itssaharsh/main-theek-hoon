@@ -2,17 +2,19 @@
 import { readFileSync } from 'node:fs'
 import { hear, sort, seal } from '../lib/sarvam.js'
 import { spend, visitor } from '../lib/limits.js'
+import { worded } from '../src/lines.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
-const cases = read('cases.json'), talks = read('talks.json')
-function find(id, key) {
-  const talk = talks.find(t => t.id === id); if (talk) return Object.hasOwn(talk.nodes, key) ? talk.nodes[key] : null
-  const m = /^q(\d)(?:-(\d))?$/.exec(key), step = m && cases.find(c => c.id === id)?.steps[m[1] - 1]
+const rounds = [...read('cases.json'), ...read('talks.json')], kabir = read('kabir.json')
+function find(id, key, who) {
+  const found = rounds.find(r => r.id === id); if (!found) return null
+  const talk = worded(found, who === 'kabir' && kabir[id]); if (talk.nodes) return Object.hasOwn(talk.nodes, key) ? talk.nodes[key] : null
+  const m = /^q(\d)(?:-(\d))?$/.exec(key), step = m && talk.steps[m[1] - 1]
   return step ? { ...step, ...step.asks?.[m[2] - 1] } : null
 }
 
 export async function POST(req) {
-  const url = new URL(req.url), q = find(url.searchParams.get('round'), url.searchParams.get('q') || '')
+  const url = new URL(req.url), q = find(url.searchParams.get('round'), url.searchParams.get('q') || '', url.searchParams.get('who'))
   const type = (req.headers.get('content-type') || '').split(';')[0]
   if (!q || !/^audio\/(webm|mp4|ogg|wav)$/.test(type)) return new Response(null, { status: 400 })
   const audio = await req.arrayBuffer()

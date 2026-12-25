@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { start, question, answer } from '../src/engine.js'
 import { HEARTS, begin, after, pick } from '../src/house.js'
-import { clips } from '../src/lines.js'
+import { clips, worded } from '../src/lines.js'
 import { WORDS } from '../src/words.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
@@ -46,6 +46,20 @@ test('every floor has rounds, and each of them has every line in both languages'
     }
   }
   assert.deepEqual(Object.keys(WORDS.hi), Object.keys(WORDS.en))
+})
+
+test('Kabir asks the same rounds in his own forms, and every line of his is used', () => {
+  const forms = read('kabir.json'), aloud = read('spoken-kabir.json'), spoken = read('spoken.json')
+  for (const [id, own] of Object.entries(forms)) {
+    const his = worded([...cases, ...talks].find(r => r.id === id), own), text = JSON.stringify(his)
+    for (const [k, l] of Object.entries(own)) assert.ok(text.includes(JSON.stringify(l.say)), id + '/' + k)
+    assert.ok(!/\bRiya\b|Tanvi/.test(text), id)
+    for (const c of clips(his)) { // a line that is read otherwise is also spoken otherwise, and the other way round
+      const hers = clips([...cases, ...talks].find(r => r.id === id)).find(x => x.key === c.key)
+      assert.equal(c.say !== hers.say, Boolean(aloud[id]?.[c.key]), id + '/' + c.key)
+    }
+    for (const k in aloud[id]) assert.ok(spoken[id][k], id + '/' + k)
+  }
 })
 
 test('the house: a lost round costs a heart, both ways lead down', () => {
