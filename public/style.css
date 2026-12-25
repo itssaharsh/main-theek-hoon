@@ -33,7 +33,7 @@ header>*{pointer-events:auto}
 
 /* the house, cut open: sky above, earth below the street */
 .house{overflow:hidden;background:var(--night)}
-.house::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:92px;background:linear-gradient(#0b1020f2 30%,#0b102000);pointer-events:none}
+.house:has(.door[hidden])::before{content:"";position:absolute;z-index:2;inset:0 0 auto;height:92px;background:linear-gradient(#0b1020f2 30%,#0b102000);pointer-events:none}
 .world{transition:translate 1.5s cubic-bezier(.45,.05,.2,1);background:radial-gradient(1.5px 1.5px at 12% 9%,#fff,#0000),radial-gradient(1.5px 1.5px at 82% 5%,#ffe9c4,#0000),radial-gradient(1px 1px at 64% 12%,#fff,#0000),radial-gradient(1px 1px at 91% 16%,#fff,#0000),radial-gradient(1px 1px at 5% 19%,#ffe9c4,#0000),linear-gradient(#0a1024,#1b2145 34%,#3d2b52 52%,#6a3a3f 64%)}
 .sky{height:clamp(270px,41vh,400px);display:grid;align-content:end;justify-items:center;padding-bottom:14px}
 h1{font:400 clamp(70px,23vw,112px)/.76 Modak,serif;color:var(--marigold);text-shadow:0 3px 0 #a8431a,0 14px 30px #000a;letter-spacing:-.01em}
@@ -73,7 +73,8 @@ ol li:nth-child(6){box-shadow:0 5px 0 #6d675f inset,0 9px 0 #3b3632 inset}
 
 /* one floor: its picture, and on its dark lower part the words */
 .talk img,.end>img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.talk::after,.end::after{content:"";position:absolute;inset:0;background:linear-gradient(#120b0873,#120b0800 12%,#120b0800 26%,#120b08a8 42%,#120b08eb 58%,#120b08f7)}
+.talk::after{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#120b0899,#120b0800)}
+.panel::before{content:"";position:absolute;z-index:-1;inset:-84px -50vw 0;background:linear-gradient(#120b0800,#120b08b8 78px,#120b08e0 150px,#120b08f7 270px)} /* the dark ground comes up as far as the words do */
 .panel{position:absolute;z-index:1;inset:auto 0 0;max-width:460px;margin-inline:auto;padding:0 var(--gap) max(18px,env(safe-area-inset-bottom))}
 .line{font-size:23px;font-weight:600;line-height:1.22;text-wrap:balance;text-shadow:0 2px 14px #000}
 .talk .small{min-height:21px;text-shadow:0 1px 8px #000}
@@ -95,7 +96,8 @@ ol li:nth-child(6){box-shadow:0 5px 0 #6d675f inset,0 9px 0 #3b3632 inset}
 .lost,.kept{margin-top:8px;font-weight:600;font-size:18px;color:#ff8e86}
 .kept{color:#ffd27a}
 
-.end::after{background:linear-gradient(#120b0866,#120b0899 30%,#120b08f0 66%)}
+.end::after{content:"";position:absolute;inset:0;background:linear-gradient(#120b0866,#120b0899 30%,#120b08f0 66%)}
+.end .panel::before{display:none}
 .big{font:400 178px/.74 Modak,serif;color:var(--marigold);text-shadow:0 4px 0 #a8431a,0 20px 44px #000}
 .big.words{font-size:clamp(76px,24vw,112px);line-height:.8}
 .reach{display:flex;align-items:end;justify-content:space-between}
@@ -110,7 +112,8 @@ ol li:nth-child(6){box-shadow:0 5px 0 #6d675f inset,0 9px 0 #3b3632 inset}
 
 @media (orientation:landscape) and (min-width:820px){
  .sky{height:46vh}
- .talk::after,.end::after{background:linear-gradient(90deg,#120b0800 38%,#120b08d1 62%,#120b08f5)}
+ .panel::before{display:none}
+ .talk::after,.end::after{height:auto;inset:0;background:linear-gradient(90deg,#120b0800 38%,#120b08d1 62%,#120b08f5)}
  .panel{inset:0 6vw 0 auto;width:440px;padding:0;display:grid;align-content:center}
  .door{inset:0 0 0 auto;width:min(38vw,480px);padding:0 5vw 0 0;align-content:center;justify-items:start;text-align:left;background:none}
  .sky,ol li{padding-right:38vw}
