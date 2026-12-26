@@ -59,7 +59,7 @@ function words() { // everything the page itself says, in the chosen language
   W = WORDS[kept.lang]; document.documentElement.lang = kept.lang === 'en' ? 'en' : 'hi-Latn'
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === kept.lang)
   for (const b of document.querySelectorAll('[data-who]')) b.setAttribute('aria-pressed', b.dataset.who === kept.who)
-  for (const [id, w] of Object.entries({ lead: W.lead(kept.who === 'kabir' ? 'Kabir' : 'Riya'), who: W.who, rule: W.rule, choose: W.choose, enter: $('enter').disabled ? W.wait : W.start, 'mic-text': W.mic, again: W.again, share: W.share, map: W.map })) $(id).textContent = w
+  for (const [id, w] of Object.entries({ lead: W.lead(kept.who === 'kabir' ? 'Kabir' : 'Riya'), who: W.who, rule: W.rule, choose: W.choose, 'count-ask': W.countAsk, count: W.count, enter: $('enter').disabled ? W.wait : W.start, 'mic-text': W.mic, again: W.again, share: W.share, map: W.map })) $(id).textContent = w
   ;[...$('floors').children].forEach((li, i) => { li.querySelector('.name').textContent = floorName(floors[i]) })
   $('where').textContent = (game.floor + 1) + '. ' + floorName(floors[game.floor])
 }
@@ -67,6 +67,7 @@ function trail(floor, won) { // a whole or a broken heart stays on every floor y
   for (const li of $('floors').children) if (floor == null) delete li.dataset.heart
   if (floor != null) $('floors').children[floor].dataset.heart = won ? 'kept' : 'broke'
 }
+let whole = false // this game began on the roof
 let refresh = null // draws again what stands on the screen when the language changes in the middle of a round
 for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { kept.lang = b.dataset.lang; keep(); words(); refresh?.() }
 for (const b of document.querySelectorAll('[data-who]')) b.onclick = () => { who = kept.who = b.dataset.who; keep(); words(); first() }
@@ -153,7 +154,7 @@ async function play(r) {
 
 // ---- the way down
 async function enter(floor) {
-  unlock(); document.fonts.load('1em Kalam'); noise('knock', 0.6); game = begin(floor); trail()
+  unlock(); document.fonts.load('1em Kalam'); noise('knock', 0.6); game = begin(floor); whole = !floor; trail()
   while (!game.over) {
     const f = floors[game.floor]; who = f.who || kept.who
     const r = round(url.get('round')) || round(pick(f.rounds, kept.seen))
@@ -175,8 +176,13 @@ async function enter(floor) {
   }
 }
 
+function count() { // the marks say whether a second try goes further than the first; the page tells the player what is counted
+  if (!whole || ['open', 'round', 'lang'].some(k => url.has(k))) return // only whole games: tests and the open door are not counted
+  const now = [game.floor + 1, game.hearts]; kept.games = (kept.games || 0) + 1; kept.first ??= now; keep()
+  fetch('api/count', { method: 'POST', keepalive: true, body: JSON.stringify({ n: kept.games, first: kept.first, now }) }).catch(() => {})
+}
 function finish(f, end) {
-  refresh = () => card(f, end); walk(game.floor, () => { refresh(); screen('end') })
+  count(); refresh = () => card(f, end); walk(game.floor, () => { refresh(); screen('end') })
 }
 function card(f, end) {
   const won = game.over === 'forgiven', two = end.quote && end.quote.step !== end.finisher.step

@@ -32,6 +32,7 @@ Add `?open` to the address to open every floor.
 - The voices are Sarvam's latest TTS model. The lines are recorded beforehand (`scripts/voice.mjs`, texts in `data/spoken.json`). When you answer out loud, your own words are read back to you at the end, and that line is made on the spot.
 - Sarvam's speech to text hears you, and a Sarvam chat model finds the reply that means the same; when nothing fits, she asks again.
 - The key stays on the server (`api/`), with a limit for each visitor and for the day.
+- One number is counted: does the second try go further than the first? A finished game leaves which try it was on that device, the floors and the hearts of the first try and of this one, and the time it was saved (`lib/count.js`). No name, no voice, nothing that was said. `scripts/count.mjs` adds it up.
 - The rooms are built and lit in Blender with models and surfaces from [Poly Haven](https://polyhaven.com/license) (CC0). The page shows them as still pictures; there is no framework in it. `art/sounds.py` makes the small noises from nothing.
 - Letters: Modak, Hind and Kalam (SIL Open Font License).
 

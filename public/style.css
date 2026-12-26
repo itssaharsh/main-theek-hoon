@@ -72,6 +72,8 @@ ol li:nth-child(6){box-shadow:0 5px 0 #6d675f inset,0 9px 0 #3b3632 inset}
 .who span{margin-right:6px}
 .who button{min-height:46px;padding:2px 22px 0;border-radius:14px;font-weight:600;box-shadow:0 0 0 2px #ffe3b04d inset}
 .who [aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:var(--glow)}
+.counted{margin-top:9px;font-size:13px;line-height:1.35;color:#ecd5ae}
+.counted summary{list-style:none;cursor:pointer;padding:4px 10px;text-decoration:underline;text-underline-offset:3px}.counted summary::-webkit-details-marker{display:none}
 .small{color:#ecd5ae;font-size:15px;margin-top:5px;text-wrap:balance}
 .go{display:block;width:100%;min-height:58px;margin-top:16px;padding:8px 22px;border-radius:16px;background:linear-gradient(#ffc751,#f79d1a);color:var(--ink);font-weight:600;font-size:20px;box-shadow:0 1px 0 #fff9 inset,0 5px 0 #b0600c,0 16px 30px #0008;transition:translate .08s,box-shadow .08s}
 .go:active,.reply:active{translate:0 4px;box-shadow:0 1px 0 #fff9 inset,0 1px 0 #b0600c,0 6px 14px #0008}

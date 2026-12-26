@@ -5,6 +5,7 @@ import { start, question, answer } from '../src/engine.js'
 import { HEARTS, begin, after, pick } from '../src/house.js'
 import { clips, worded } from '../src/lines.js'
 import { WORDS } from '../src/words.js'
+import { mark, sum } from '../lib/count.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
 const cases = read('cases.json'), talks = read('talks.json')
@@ -89,4 +90,11 @@ test('spoken words are kept as they were said', () => {
   assert.equal(s.list[0].text, 'main kuch bhi bolta')
   assert.equal(question(c, s).say, c.steps[1].say)
   assert.throws(() => answer(c, s, 4))
+})
+
+test('a finished game leaves its numbers and nothing else', () => {
+  assert.equal(mark({ n: 2, first: [3, 0], now: [7, 1], name: 'x' }), 'games/2_3_0_7_1_')
+  for (const bad of [undefined, {}, { n: 0, first: [1, 0], now: [1, 0] }, { n: 1, first: [8, 0], now: [1, 0] }, { n: 1, first: [1, 4], now: [1, 0] }, { n: 1, first: [1, '../x'], now: [1, 0] }, { n: 1.5, first: [1, 0], now: [1, 0] }]) assert.equal(mark(bad), null)
+  const s = sum(['games/1_3_0_3_0_a', 'games/1_4_0_4_0_b', 'games/2_3_0_7_1_c', 'games/2_4_0_4_0_d'])
+  assert.deepEqual([s['first games'], s['second games'], s['second game went further'], s['the same'], s['less far'], s['forgiven by Mummy'], s['floor reached, first game'], s['floor reached, second game']], [2, 2, 1, 1, 0, 1, 3.5, 5.5])
 })
