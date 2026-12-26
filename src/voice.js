@@ -12,9 +12,7 @@ document.addEventListener('visibilitychange', () => { if (ctx && !document.hidde
 export const soon = (promise, ms = 2500) => Promise.race([promise, new Promise(r => setTimeout(r, ms))]) // nothing in the game waits without an end
 
 export function load(url) { // null when a clip is not there: the words on the screen carry the game; the next time it is asked for again
-  // a line without an English clip is heard in Hinglish, under the English words
-  const get = u => fetch(u, { signal: AbortSignal.timeout(20000) })
-  if (!kept.has(url)) kept.set(url, get(url).then(r => r.ok || !url.includes('/en/') ? r : get(url.replace('/en/', '/'))).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer() }).then(b => wake().decodeAudioData(b)).catch(() => { kept.delete(url); return null }))
+  if (!kept.has(url)) kept.set(url, fetch(url, { signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer() }).then(b => wake().decodeAudioData(b)).catch(() => { kept.delete(url); return null }))
   return kept.get(url)
 }
 export const only = urls => { for (const u of kept.keys()) if (!u.startsWith('sound/') && !urls.includes(u)) kept.delete(u) } // the lines of the last round are let go

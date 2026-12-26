@@ -32,7 +32,8 @@ if (url.has('open')) kept.reached = LOWEST // the link for judges: every floor i
 let W, game = begin(0), who = kept.who // who asks on this floor: riya, kabir or mummy
 const both = l => kept.lang === 'en' ? [l.en, ''] : [l.say ?? l.text ?? l.hi, l.en] // the big line and the small one under it
 const put = (id, l) => { const [a, b] = both(l); $(id).textContent = a; $(id + '-en').textContent = b }
-const voiceOf = (id, key, by = who) => clip(kept.lang, id, key, by)
+const ENGLISH = ['s5'] // the rounds that Riya has recorded in English too; elsewhere the English words are heard in Hinglish
+const voiceOf = (id, key, by = who) => clip(by === 'riya' && ENGLISH.includes(id) ? kept.lang : 'hi', id, key, by)
 const floorName = f => both(f)[0], shortName = f => kept.lang === 'en' ? f.en.split(',')[0] : f.se
 const SMALL = () => who === 'mummy' ? 'm0' : 'again', small = key => ({ ...smalls[SMALL()][key], ...(who === 'kabir' && smalls.kabir[key]) }) // the lines that belong to no round
 
@@ -253,7 +254,7 @@ function card(end, mummy) { // her last line stands large, what you said small u
   $('end-house').replaceChildren(...[...$('floors').children].map((li, i) => { // the house, small: lit where you were
     const p = li.querySelector('img')?.cloneNode() || el('span'); p.loading = 'eager'; p.className = i === game.floor ? 'last' : li.dataset.heart ? 'lit' : ''; return p
   }))
-  $('end-where').textContent = won ? '' : W.reached(shortName(f)); $('end-hearts').textContent = game.hearts ? W.left(game.hearts) : W.none
+  $('end-where').textContent = won ? '' : W.reached(shortName(f)); $('end-hearts').textContent = won ? W.left(game.hearts) : ''
   $('end-quotes').replaceChildren(...[end, mummy].filter(Boolean).map(e => { const b = slip(e.joke, about(e.about)); b.prepend(el('b', '', NAME[e.who])); return b }))
   $('again').textContent = won ? W.again : W.from(shortName(f)); $('again').onclick = () => won ? enter(0) : enter(game.floor, end.round)
   $('share').onclick = async () => {

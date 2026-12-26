@@ -11,7 +11,7 @@ if (process.env.DPR) await p.addInitScript(() => { const s = setTimeout; window.
 if (process.env.VIA) await p.goto(process.env.VIA) // a share link opens the door first
 let bytes = 0; const net = await p.context().newCDPSession(p); await net.send('Network.enable'); await net.send('Network.setCacheDisabled', { cacheDisabled: true }); net.on('Network.loadingFinished', e => { bytes += e.encodedDataLength })
 let n = 0; const shot = async name => p.screenshot({ path: out + '/' + String(n++).padStart(2, '0') + '-' + name + '.png' })
-await p.goto((process.env.AT || 'http://127.0.0.1:4791/') + (floor > 1 ? '?open&' : '?') + 'lang=' + lang + (process.env.ROUND ? '&round=' + process.env.ROUND : '')); await p.waitForFunction(() => !document.querySelector('#enter').disabled); await p.waitForTimeout(600); say((bytes / 1e6).toFixed(2) + ' MB until the door opens')
+await p.goto((process.env.AT || 'http://127.0.0.1:4791/') + (floor > 1 ? '?open&' : '?') + (process.env.DOOR ? 'door&' : '') + 'lang=' + lang + (process.env.ROUND ? '&round=' + process.env.ROUND : '')); await p.waitForFunction(() => !document.querySelector('#enter').disabled); await p.waitForTimeout(600); say((bytes / 1e6).toFixed(2) + ' MB until the door opens')
 await shot('door'); const press = async l => +w < 800 ? l.tap() : l.click()
 await press(+floor > 1 ? p.locator('.room').nth(floor - 1) : p.locator('#enter'))
 const lineIs = l => (lang === 'en' ? l.en : l.say)
@@ -32,6 +32,9 @@ for (const how of plan) {
   }
   await p.waitForTimeout(1500); await shot('close'); say(how, (await p.textContent('#line')), '|', await p.getAttribute('#hearts', 'aria-label'), '|', await p.textContent('#down'))
   await press(p.locator('#down')); await p.waitForTimeout(300)
+  await p.waitForFunction(() => document.querySelector('#hear') || !document.querySelector('#end').hidden || !document.querySelector('#house').hidden, null, { timeout: 60000 })
+  if (await p.isVisible('#hear')) { await shot('door'); say('DOOR', await p.textContent('#line'), '|', await p.innerText('#replies')); await press(p.locator('.reply').nth(process.env.STAY ? 1 : 0)); await p.waitForTimeout(500); await shot('door-after'); say('SHE', await p.textContent('#line'), '|', await p.getAttribute('#hearts', 'aria-label'))
+    await p.waitForFunction(() => !document.querySelector('#end').hidden || !document.querySelector('#house').hidden, null, { timeout: 60000 }) }
   if (await p.isVisible('#end')) { await p.waitForTimeout(400); await shot('end'); say('END', (await p.innerText('#end')).replace(/\n+/g, ' / '))
     if (!process.env.AGAIN) break
     await press(p.locator('#again')); await p.waitForSelector('.replies:not(.done) .reply', { timeout: 60000 }); await shot('again'); say('AGAIN', await p.textContent('#where'), '|', await p.getAttribute('#hearts', 'aria-label')); break }
