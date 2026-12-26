@@ -50,7 +50,7 @@ ol li{display:grid;grid-template-columns:46px min(100vw - 66px,600px);justify-co
 [data-heart=broke] .left{translate:-1.5px 1px;rotate:-14deg}[data-heart=broke] .right{translate:1.5px 2px;rotate:16deg}
 [data-heart=broke] path{opacity:.75}
 .room{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:#17100f;text-align:left}
-ol li:first-child .room{background:radial-gradient(58% 62% at 50% 60%,#a4565a99,#0000)} /* no walls on the roof: the night stands behind it */
+ol li:first-child .room{background:radial-gradient(50% 60% at 50% 60%,#a4565a99,#0000)} /* no walls on the roof: the night stands behind it */
 .room img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .9s .5s}
 .dark img{filter:brightness(.16) saturate(.55)}
 .past img{filter:brightness(.5) saturate(.75)}

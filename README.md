@@ -1,5 +1,9 @@
 # Main Theek Hoon
 
+**Play it: https://main-theek-hoon.vercel.app**
+
+![The roof, where the game starts](public/share.jpg)
+
 Her questions are easy. Your answers are not.
 
 A house with seven floors, and you start on the roof. On every floor Riya asks you something harmless, and she remembers what you said. The deeper you go, the trickier the questions. At the bottom, far below the street, it is two in the morning and Mummy is still awake.
