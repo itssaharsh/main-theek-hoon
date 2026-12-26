@@ -50,6 +50,11 @@ function lookAt(floor, title) { // slides the house so that this floor stands in
   ;[...$('floors').children].forEach((x, i) => { x.className = title ? (i <= kept.reached ? 'open' : 'dark') : i === floor ? 'now' : i < floor ? 'past' : 'dark'; x.children[1].disabled = !title || i > kept.reached })
 }
 function screen(name) { for (const s of ['house', 'talk', 'end']) show(s, s === name); document.body.dataset.screen = name }
+function walk(floor, change) { // you walk into this floor's room, or back out of it: its small picture and its large one are the same place
+  for (const [i, li] of [...$('floors').children].entries()) li.children[1].style.viewTransitionName = i === floor ? 'room' : ''
+  if (!document.startViewTransition || document.hidden) return void change()
+  return document.startViewTransition(change)
+}
 function words() { // everything the page itself says, in the chosen language
   W = WORDS[kept.lang]; document.documentElement.lang = kept.lang === 'en' ? 'en' : 'hi-Latn'
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === kept.lang)
@@ -155,7 +160,7 @@ async function enter(floor) {
     kept.seen[r.id] = (kept.seen[r.id] || 0) + 1; kept.reached = Math.max(kept.reached, game.floor); keep()
     $('wide').srcset = 'floors/' + f.id + '-wide.webp'; $('tall').src = 'floors/' + f.id + '-tall.webp'
     await Promise.race([$('tall').decode().catch(() => {}), wait(1500)]) // the room is lit when you come in
-    words(); hearts(game.hearts); screen('talk')
+    if ($('talk').hidden) await walk(game.floor, () => { words(); hearts(game.hearts); screen('talk') })?.updateCallbackDone
     const end = await play(r), was = game.floor
     trail(was, end.won); game = after(game, end.won, LOWEST); hearts(game.hearts, !end.won); noise(end.won ? 'hearts' : 'sting')
     if (game.floor !== was) new Image().src = $('tall').currentSrc.replace(f.id, floors[game.floor].id) // the next room is fetched while she has the last word
@@ -166,12 +171,12 @@ async function enter(floor) {
     if (r.after) say(r.id, 'after', r.after)
     await go; hush(); refresh = null
     if (game.over) return finish(f, end)
-    if (game.floor !== was) { lookAt(was); show('door', false); screen('house'); await wait(350); lookAt(game.floor); words(); noise('drop'); await wait(1900) }
+    if (game.floor !== was) { await walk(was, () => { lookAt(was); show('door', false); screen('house') })?.finished; lookAt(game.floor); words(); noise('drop'); await wait(1900) }
   }
 }
 
 function finish(f, end) {
-  refresh = () => card(f, end); refresh(); screen('end')
+  refresh = () => card(f, end); walk(game.floor, () => { refresh(); screen('end') })
 }
 function card(f, end) {
   const won = game.over === 'forgiven', two = end.quote && end.quote.step !== end.finisher.step

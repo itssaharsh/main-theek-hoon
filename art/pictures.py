@@ -3,7 +3,7 @@ import sys, os
 from PIL import Image
 src, out = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '../public/floors/')
 for f in sys.argv[2:] or sorted(os.listdir(src)):
-    for name, size, q in (('map', (840, 420), 74), ('tall', (780, 1688), 66), ('wide', (1600, 1000), 68)):
+    for name, size, q in (('map', (1040, 520), 72), ('tall', (780, 1688), 66), ('wide', (1600, 1000), 68)):
         p = f'{src}/{f}/{name}.png'
         if not os.path.exists(p): continue
         im = Image.open(p); im = im.convert('RGBA' if im.mode == 'RGBA' and im.getextrema()[3][0] < 255 else 'RGB')
