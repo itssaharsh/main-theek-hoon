@@ -6,6 +6,7 @@ import { HEARTS, begin, after, pick } from '../src/house.js'
 import { clips, worded } from '../src/lines.js'
 import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
+import { alike } from '../scripts/hear.mjs'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
 const cases = read('cases.json'), talks = read('talks.json')
@@ -97,4 +98,12 @@ test('a finished game leaves its numbers and nothing else', () => {
   for (const bad of [undefined, {}, { n: 0, first: [1, 0], now: [1, 0] }, { n: 1, first: [8, 0], now: [1, 0] }, { n: 1, first: [1, 4], now: [1, 0] }, { n: 1, first: [1, '../x'], now: [1, 0] }, { n: 1.5, first: [1, 0], now: [1, 0] }]) assert.equal(mark(bad), null)
   const s = sum(['games/1_3_0_3_0_a', 'games/1_4_0_4_0_b', 'games/2_3_0_7_1_c', 'games/2_4_0_4_0_d'])
   assert.deepEqual([s['first games'], s['second games'], s['second game went further'], s['the same'], s['less far'], s['forgiven by Mummy'], s['floor reached, first game'], s['floor reached, second game']], [2, 2, 1, 1, 0, 1, 3.5, 5.5])
+})
+
+test('the test bench knows the same line in other letters, and another line', () => {
+  assert.equal(alike('<happy>दस के दस मैं? [LAUGH] मज़ाक है।', '10 के 10 मैं? मजाक है'), 1)
+  assert.equal(alike('तन्वी की photo', 'Tanvi की photo'), 1)
+  assert.ok(alike('Subtle? बाल कमर से कंधे तक', 'रिमोट कहाँ है?') < 0.5)
+  const heard = read('heard.json'), made = Object.keys(read('recorded.json')).filter(f => !f.includes('/en/') || heard[f])
+  assert.deepEqual(made.filter(f => !heard[f]), [], 'every Hinglish line was sent back')
 })
