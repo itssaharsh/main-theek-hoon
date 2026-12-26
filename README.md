@@ -6,7 +6,9 @@ It is two in the morning. Your phone lights up in front of Mummy: 'Baad Mein', e
 
 Her questions are easy. Your answers are not.
 
-![The roof, where the game starts](public/share.jpg)
+[Hear Mummy, 18 seconds with sound](https://main-theek-hoon.vercel.app/mummy.mp4)
+
+<img src="docs/1.jpg" width="19%" alt="The first screen"> <img src="docs/2.jpg" width="19%" alt="The roof: she answers a reply"> <img src="docs/3.jpg" width="19%" alt="The kitchen: your own words come back"> <img src="docs/4.jpg" width="19%" alt="Mummy at two in the morning"> <img src="docs/5.jpg" width="19%" alt="The card at the end">
 
 A house with seven floors, cut open from the side, and you start on the roof. On every floor Riya, or Kabir if you prefer, asks you something harmless in Hinglish and remembers what you said. You do not talk her round. She catches you contradicting yourself. And whoever falls lands at the very bottom, far below the street, where Mummy is still awake.
 
