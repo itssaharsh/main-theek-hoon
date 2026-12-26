@@ -958,8 +958,8 @@
       "text": "Chhipkali. Deewar wali, jo girti hai.",
       "en": "Lizards. The wall kind, the ones that fall.",
       "react": {
-       "say": "Aur zameen wali se dosti hai?",
-       "en": "And the ones on the floor are your friends?"
+       "say": "Girti woh hai. Cheekh tumhari nikalti hai.",
+       "en": "It does the falling. The scream is yours."
       }
      },
      {
@@ -1211,8 +1211,8 @@
       "text": "Madhumakkhi. Meethi ho, par dank bhi hai.",
       "en": "A honeybee. Sweet, but with a sting.",
       "react": {
-       "say": "Dank abhi tumne dekha kahan hai.",
-       "en": "You have not seen the sting yet."
+       "say": "'Par' se pehle tak sab theek tha.",
+       "en": "Until the 'but', you were doing fine."
       }
      },
      {
@@ -2286,8 +2286,8 @@
       "text": "Khud se zyada khayal rakha.",
       "en": "I took better care of her than of myself.",
       "react": {
-       "say": "Khud toh das din se pizza pe ho.",
-       "en": "You have been living on pizza for ten days."
+       "say": "Khud se zyada? Matlab Shanti bhi pizza pe thi?",
+       "en": "Better than yourself? So Shanti was on pizza too?"
       }
      }
     ]
@@ -2631,8 +2631,8 @@
       "text": "Restaurant wale ro denge.",
       "en": "Restaurant cooks would cry.",
       "react": {
-       "say": "Yeh taareef hai ya police complaint?",
-       "en": "Is that praise or a police complaint?"
+       "say": "Ro denge? Khushi se, ya chakh ke?",
+       "en": "They will cry? From joy, or after tasting it?"
       }
      },
      {
@@ -3085,8 +3085,8 @@
       "text": "Mere paas. Kabhi kabhi haath mein hi.",
       "en": "With me. Sometimes right in my hand.",
       "react": {
-       "say": "Haath mera pakadna tha, phone ka nahi.",
-       "en": "It was my hand you were meant to hold, not the phone's."
+       "say": "Haath mein phone? Aur mera haath waiting pe?",
+       "en": "The phone in your hand? And my hand is on hold?"
       }
      }
     ]
@@ -3224,8 +3224,8 @@
       "text": "Zabardast. Ungliyan tak chaat li.",
       "en": "Superb. Licked my fingers clean.",
       "react": {
-       "say": "Ungliyan bhi? Phir dabba toh dhula hi hoga.",
-       "en": "Your fingers too? Then the dabba must be clean already."
+       "say": "Ungliyan? Maine toh chammach bhi rakha tha.",
+       "en": "Fingers? I had packed a spoon as well."
       }
      },
      {
@@ -4256,8 +4256,8 @@
       "text": "Sach bolun? Woh naam badalna padega.",
       "en": "Honestly? I will have to change that name.",
       "react": {
-       "say": "Aisa kya likha hai? Gaali toh nahi?",
-       "en": "What does it say? Not a swear word, I hope?"
+       "say": "Kyun? 'Mummy' likhna itna mushkil hai?",
+       "en": "Why? Is 'Mummy' that hard to type?"
       }
      },
      {
@@ -4335,8 +4335,8 @@
     ]
    },
    {
-    "say": "Tumhara phone chamak raha hai. 'Baad Mein', gyarah missed calls. Yeh 'Baad Mein' kaun hai?",
-    "en": "Your phone is lighting up. 'Later', eleven missed calls. Who is this 'Later'?",
+    "say": "Tumhara phone chamak raha hai. Naam aa raha hai, 'Baad Mein'. Gyarah missed calls. Yeh 'Baad Mein' kaun hai?",
+    "en": "Your phone is lighting up. The name says 'Later'. Eleven missed calls. Who is this 'Later'?",
     "replies": [
      {
       "text": "Office ka koi hai.",

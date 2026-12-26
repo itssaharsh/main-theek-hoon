@@ -29,12 +29,12 @@
    "en": "I said I am fine! Now I am not."
   },
   "not-right": {
-   "say": "Kuch nahi hua. Bas dekh rahi thi, sunte ho ya nahi.",
-   "en": "Nothing happened. I was only checking whether you listen."
+   "say": "Bas, pooch liya na. Ab sach mein theek hoon.",
+   "en": "You asked. That was all. Now I really am fine."
   },
   "not-wrong": {
-   "say": "Chalo phir? Wah. 'Theek hoon' bhi tumhe sach lagta hai.",
-   "en": "Off you go? Wow. You even believe 'I am fine'."
+   "say": "Wah. Meri baat maani bhi, toh jhooth wali.",
+   "en": "Wow. The one time you believe me, it is the lie."
   },
   "door-1": {
    "say": "Main theek hoon.",
@@ -59,9 +59,6 @@
   },
   "fine-right": {
    "say": "Dekha? Kabhi kabhi sach mein theek hota hoon."
-  },
-  "not-right": {
-   "say": "Kuch nahi hua. Bas dekh raha tha, sunti ho ya nahi."
   }
  },
  "m0": {
@@ -78,16 +75,16 @@
    "en": "Yes? I did not hear anything. Speak softly, but speak."
   },
   "fine-right": {
-   "say": "Theek hi hoon. Light band karke jaana.",
-   "en": "I really am fine. Switch off the light on your way."
+   "say": "Theek hi hoon. Light band karke jaana. Bill aata hai.",
+   "en": "I really am fine. Switch off the light when you go. There is a bill."
   },
   "fine-wrong": {
-   "say": "Theek hoon, beta! Ab neend udd gayi, toh kapde tay karo.",
-   "en": "I am fine, dear! Now that I am wide awake, come and fold the clothes."
+   "say": "Theek thi, beta. Ab neend udd gayi. Kapde tay karo.",
+   "en": "I was fine, dear. Now I am wide awake. Come, fold the clothes."
   },
   "not-right": {
-   "say": "Kuch nahi. Khaana kha ke jaana.",
-   "en": "It is nothing. Eat something before you go."
+   "say": "Poocha na, bas. Ab theek hoon. Khaana garam karun?",
+   "en": "You asked, that is enough. Now I am fine. Shall I heat the food?"
   },
   "not-wrong": {
    "say": "Jao, jao. Main yahin hoon. Andhere mein.",
