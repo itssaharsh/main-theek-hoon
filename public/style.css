@@ -134,5 +134,5 @@ header{view-transition-name:top}.panel{view-transition-name:words}
  .door{inset:0 0 0 auto;width:min(38vw,480px);padding:0 5vw 0 0;align-content:center;justify-items:start;text-align:left;background:none}
  .sky,ol li{padding-right:36vw}
 }
-@media (max-height:700px) and (orientation:portrait){.replies{gap:7px;min-height:240px}.reply{min-height:52px;padding-block:6px 4px}.line{font-size:20px}h1{font-size:64px}.sky{height:236px}.big{font-size:130px}.mini{width:58px}.door .lead{font-size:18px}}
+@media (max-height:700px) and (orientation:portrait){.house:has(.door:not([hidden])) li:first-child .name{visibility:hidden}.replies{gap:7px;min-height:240px}.reply{min-height:52px;padding-block:6px 4px}.line{font-size:20px}h1{font-size:64px}.sky{height:236px}.big{font-size:130px}.mini{width:58px}.door .lead{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
