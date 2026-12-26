@@ -117,6 +117,7 @@ header{view-transition-name:top}.panel{view-transition-name:words}
 .end .panel::before{display:none}
 .big{font:400 178px/.74 Modak,serif;color:var(--marigold);text-shadow:0 4px 0 #a8431a,0 20px 44px #000}
 .big.words{font-size:clamp(76px,24vw,112px);line-height:.8}
+.big.words:lang(en){font-size:clamp(52px,14.6vw,72px)}
 .reach{display:flex;align-items:end;justify-content:space-between}
 .mini{flex:none;width:92px;box-shadow:0 14px 40px #000c}
 .mini>*{display:block;width:100%;aspect-ratio:2/1;background:#17100f;filter:brightness(.13) saturate(.5)}
@@ -137,5 +138,5 @@ header{view-transition-name:top}.panel{view-transition-name:words}
  .sky,ol li{padding-right:36vw}
 }
 @media (max-height:780px){.end .quotes:has(blockquote+blockquote){margin-block:12px}.end .panel:has(blockquote+blockquote) .mini{display:none}} /* two last words need the room */
-@media (max-height:700px) and (orientation:portrait){.house:has(.door:not([hidden])) li:first-child .name{visibility:hidden}.replies{gap:7px;min-height:240px}.reply{min-height:52px;padding-block:6px 4px}.line{font-size:20px}h1{font-size:64px}.sky{height:236px}.big{font-size:130px}.mini{width:58px}.door .lead{font-size:18px}}
+@media (max-height:700px) and (orientation:portrait){.where{font-size:13px}.house:has(.door:not([hidden])) li:first-child .name{visibility:hidden}.replies{gap:7px;min-height:240px}.reply{min-height:52px;padding-block:6px 4px}.line{font-size:20px}h1{font-size:64px}.sky{height:236px}.big{font-size:130px}.mini{width:58px}.door .lead{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}}
