@@ -148,7 +148,7 @@ async function play(r) {
 
 // ---- the way down
 async function enter(floor) {
-  unlock(); noise('knock', 0.6); game = begin(floor); trail()
+  unlock(); document.fonts.load('1em Kalam'); noise('knock', 0.6); game = begin(floor); trail()
   while (!game.over) {
     const f = floors[game.floor]; who = f.who || kept.who
     const r = round(url.get('round')) || round(pick(f.rounds, kept.seen))
