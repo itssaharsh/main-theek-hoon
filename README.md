@@ -32,7 +32,7 @@ Add `?open` to the address to open every floor.
 ## What it is made of
 
 - The voices are Sarvam's latest TTS model. The lines are recorded beforehand (`scripts/voice.mjs`, texts in `data/spoken.json`). When you answer out loud, your own words are read back to you at the end, and that line is made on the spot.
-- **The voice has a test bench.** `scripts/hear.mjs` sends every recorded line back through Sarvam's speech to text and holds what was heard against what was written, by the consonants of each word. @@ recorded lines; @@ heard at 85% or more of the consonants, @@ identical by sound. Every line and what was heard: `data/heard.json`.
+- **The voice has a test bench.** `scripts/hear.mjs` sends every recorded line back through Sarvam's speech to text and holds what was heard against what was written, by the consonants of each word. 974 recorded lines; 968 heard at 85% or more of the consonants, 879 identical by sound. Every line and what was heard: `data/heard.json`.
 - Sarvam's speech to text hears you, and a Sarvam chat model finds the reply that means the same; when nothing fits, she asks again.
 - The key stays on the server (`api/`), with a limit for each visitor and a ceiling in rupees for the day (`lib/limits.js`).
 - One number is counted: of the players who tried again after falling, how many got through the floor that sank them? A finished game leaves which game it was on that device, the floor it began on, the floor it ended on, the hearts and the time; a second try leaves the floor and whether it was passed (`lib/count.js`). No name, no voice, nothing that was said. `scripts/count.mjs` adds it up.
