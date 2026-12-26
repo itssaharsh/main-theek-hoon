@@ -12,7 +12,7 @@ document.addEventListener('visibilitychange', () => { if (ctx && !document.hidde
 export const soon = (promise, ms = 2500) => Promise.race([promise, new Promise(r => setTimeout(r, ms))]) // nothing in the game waits without an end
 
 export function load(url) { // null when a clip is not there: the words on the screen carry the game; the next time it is asked for again
-  if (!kept.has(url)) kept.set(url, fetch(url, { signal: AbortSignal.timeout(20000) }).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer() }).then(b => wake().decodeAudioData(b)).catch(() => { kept.delete(url); return null }))
+  if (!kept.has(url)) kept.set(url, fetch(url, { signal: AbortSignal.timeout?.(20000) }).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer() }).then(b => wake().decodeAudioData(b)).catch(() => { kept.delete(url); return null }))
   return kept.get(url)
 }
 export const only = urls => { for (const u of kept.keys()) if (!u.startsWith('sound/') && !urls.includes(u)) kept.delete(u) } // the lines of the last round are let go
@@ -32,6 +32,6 @@ export async function speak(url, words) {
 }
 
 export async function noise(name, gain = 0.7) {
-  const buffer = await load('sound/' + name + '.mp3'); if (!buffer) return
+  const buffer = await soon(load('sound/' + name + '.mp3'), 400); if (!buffer) return // a late noise would belong to nothing
   const n = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = gain; n.buffer = buffer; n.connect(g).connect(out); n.start()
 }

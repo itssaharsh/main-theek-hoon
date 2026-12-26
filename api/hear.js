@@ -19,7 +19,9 @@ export async function POST(req) {
   if (!q || !/^audio\/(webm|mp4|ogg|wav)$/.test(type)) return new Response(null, { status: 400 })
   const audio = await req.arrayBuffer()
   if (audio.byteLength < 800 || audio.byteLength > 600_000) return new Response(null, { status: 413 })
-  const seconds = Math.min(9.5, audio.byteLength / 4000) // the page records 32 kbit a second and stops after nine seconds; hearing costs 0.82 paise a second, sorting 0.4
+  // hearing costs 0.82 paise a second, sorting 0.4. Counted as if it were packed as small as speech can be, 6 kbit a second; one request takes 30 seconds at most.
+  // shortcut: long silence packs smaller still and is counted too low; read the length from the file if anybody tries that
+  const seconds = Math.min(30, audio.byteLength / 750)
   if (!await spend('hear', [[visitor(req), 300], ['all', 1500]]) || !await afford(seconds * 0.82 + 0.4)) return new Response(null, { status: 429 })
   try {
     const said = (await hear(audio, type)).slice(0, 160)

@@ -8,7 +8,9 @@ export async function listen(how) {
 }
 async function record({ onLevel, signal, longest = 9000, quiet = 1100, patience = 6000 }) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } })
-  if (signal?.aborted) { stream.getTracks().forEach(t => t.stop()); return null } // a reply was tapped while the phone was asking for permission
+  try { return signal?.aborted ? null : await take(stream, onLevel, signal, longest, quiet, patience) } finally { stream.getTracks().forEach(t => t.stop()) } // aborted: a reply was tapped while the phone was asking for permission
+}
+async function take(stream, onLevel, signal, longest, quiet, patience) {
   const ctx = new AudioContext(), meter = ctx.createAnalyser(), bins = new Uint8Array(1024); meter.fftSize = 1024
   ctx.createMediaStreamSource(stream).connect(meter); ctx.resume()
   const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t))
@@ -25,6 +27,6 @@ async function record({ onLevel, signal, longest = 9000, quiet = 1100, patience 
     onLevel(Math.min(1, v * 6))
     if ((spoke && t - spoke > quiet) || (!spoke && t - t0 > patience) || t - t0 > longest) stop()
   }, 50)
-  await done; clearInterval(timer); stream.getTracks().forEach(t => t.stop()); ctx.close()
+  await done; clearInterval(timer); ctx.close()
   return spoke && !signal?.aborted ? new Blob(parts, { type: rec.mimeType.split(';')[0] }) : null
 }
