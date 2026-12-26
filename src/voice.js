@@ -10,7 +10,7 @@ export const unlock = () => wake().resume()
 document.addEventListener('visibilitychange', () => { if (ctx && !document.hidden) ctx.resume() })
 
 export function load(url) { // null when a clip is not there: the words on the screen carry the game
-  if (!kept.has(url)) kept.set(url, fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer() }).then(b => wake().decodeAudioData(b)).catch(() => null))
+  if (!kept.has(url)) kept.set(url, fetch(url).then(r => r.ok || !url.includes('/en/') ? r : fetch(url.replace('/en/', '/'))).then(r => { // a line without an English clip is heard in Hinglish, under the English words if (!r.ok) throw new Error(url); return r.arrayBuffer() }).then(b => wake().decodeAudioData(b)).catch(() => null))
   return kept.get(url)
 }
 

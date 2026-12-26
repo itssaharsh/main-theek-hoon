@@ -8,7 +8,7 @@ Her questions are easy. Your answers are not.
 
 A house with seven floors, and you start on the roof. On every floor Riya asks you something harmless, and she remembers what you said. The deeper you go, the trickier the questions. At the bottom, far below the street, it is two in the morning and Mummy is still awake.
 
-You have three hearts. Get through a round and your heart is safe; talk yourself into a corner and it breaks. Either way you go down one floor. Answer by tapping one of four replies or by saying it. Everything is there in Hinglish and in English.
+You have three hearts. Get through a round and your heart is safe; talk yourself into a corner and it breaks. Either way you go down one floor. Answer by tapping one of four replies or by saying it. Everything can be read in Hinglish and in English. The voices speak Hinglish; one cafe round speaks English too.
 
 ## How a round works
 
