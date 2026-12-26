@@ -1,0 +1,113 @@
+{
+ "again": {
+  "1": {
+   "say": "Haan haan. Par maine yeh nahi poocha tha.",
+   "en": "Yes, yes. But that is not what I asked."
+  },
+  "2": {
+   "say": "Baat mat ghumao. Jawaab do.",
+   "en": "Do not change the subject. Answer me."
+  },
+  "3": {
+   "say": "Kya? Zara zor se bolo.",
+   "en": "What? Speak up a little."
+  },
+  "won": {
+   "say": "Yaad rakhungi. Pyaar se.",
+   "en": "I will remember that. Fondly."
+  },
+  "lost": {
+   "say": "Yaad rahega mujhe.",
+   "en": "I will remember that."
+  },
+  "fine-right": {
+   "say": "Dekha? Kabhi kabhi sach mein theek hoti hoon.",
+   "en": "See? Sometimes I really am fine."
+  },
+  "fine-wrong": {
+   "say": "Maine kaha na theek hoon! Ab nahi hoon.",
+   "en": "I said I am fine! Now I am not."
+  },
+  "not-right": {
+   "say": "Kuch nahi hua. Bas dekh rahi thi, sunte ho ya nahi.",
+   "en": "Nothing happened. I was only checking whether you listen."
+  },
+  "not-wrong": {
+   "say": "Chalo phir? Wah. 'Theek hoon' bhi tumhe sach lagta hai.",
+   "en": "Off you go? Wow. You even believe 'I am fine'."
+  },
+  "door-1": {
+   "say": "Main theek hoon.",
+   "en": "I am fine."
+  },
+  "door-2": {
+   "say": "Main theek hoon.",
+   "en": "I am fine."
+  },
+  "door-3": {
+   "say": "Main theek hoon.",
+   "en": "I am fine."
+  },
+  "door-4": {
+   "say": "Main theek hoon.",
+   "en": "I am fine."
+  }
+ },
+ "kabir": {
+  "won": {
+   "say": "Yaad rakhunga. Pyaar se."
+  },
+  "fine-right": {
+   "say": "Dekha? Kabhi kabhi sach mein theek hota hoon."
+  },
+  "not-right": {
+   "say": "Kuch nahi hua. Bas dekh raha tha, sunti ho ya nahi."
+  }
+ },
+ "m0": {
+  "1": {
+   "say": "Yeh koi jawaab hua, beta? Phir se bolo.",
+   "en": "Was that an answer, dear? Say it again."
+  },
+  "2": {
+   "say": "Baat mat ghumao. Papa jaag jaayenge.",
+   "en": "Don't beat around the bush. Papa will wake up."
+  },
+  "3": {
+   "say": "Haan? Kuch sunai nahi diya. Dheere bolo, par bolo.",
+   "en": "Yes? I did not hear anything. Speak softly, but speak."
+  },
+  "fine-right": {
+   "say": "Theek hi hoon. Light band karke jaana.",
+   "en": "I really am fine. Switch off the light on your way."
+  },
+  "fine-wrong": {
+   "say": "Theek hoon, beta! Ab neend udd gayi, toh kapde tay karo.",
+   "en": "I am fine, dear! Now that I am wide awake, come and fold the clothes."
+  },
+  "not-right": {
+   "say": "Kuch nahi. Khaana kha ke jaana.",
+   "en": "It is nothing. Eat something before you go."
+  },
+  "not-wrong": {
+   "say": "Jao, jao. Main yahin hoon. Andhere mein.",
+   "en": "Go, go. I will be right here. In the dark."
+  },
+  "door-1": {
+   "say": "Main theek hoon.",
+   "en": "I am fine."
+  },
+  "door-2": {
+   "say": "Main theek hoon.",
+   "en": "I am fine."
+  },
+  "door-3": {
+   "say": "Main theek hoon.",
+   "en": "I am fine."
+  },
+  "door-4": {
+   "say": "Main theek hoon.",
+   "en": "I am fine."
+  }
+ }
+}

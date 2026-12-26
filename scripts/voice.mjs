@@ -19,8 +19,15 @@ const todo = Object.entries(spoken).filter(([r]) => !wanted.length || wanted.inc
 })).filter(l => l.text && made[l.file] !== JSON.stringify([l.text, l.opt]))
 let chars = 0
 
-// silence at both ends goes (a breath of it stays, or a soft first letter goes with it), pauses inside are kept to half a second, every line is equally loud
-const TIDY = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08:stop_periods=-1:stop_duration=0.45:stop_threshold=-45dB,afade=t=in:d=0.01,loudnorm=I=-17:TP=-1.5:LRA=11'
+// silence at both ends goes (a breath of it stays, or a soft first letter goes with it), pauses inside are kept to half a second
+const TIDY = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08:stop_periods=-1:stop_duration=0.45:stop_threshold=-45dB,afade=t=in:d=0.01'
+const LOUD = { '<whisper>': -22, '<shout>': -13.5 } // every line is equally loud, -17 LUFS; only a whisper is quieter and a shout louder
+const ffmpeg = (input, ...args) => { const f = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-y', '-i', '-', ...args], { input, maxBuffer: 1e8 }); if (f.status) throw new Error(String(f.stderr).slice(-300)); return f }
+function save(sound, text, out) {
+  const wav = ffmpeg(sound, '-af', TIDY, '-f', 'wav', '-').stdout
+  const now = +/I:\s+(-?[\d.]+) LUFS\s+Threshold/.exec(ffmpeg(wav, '-af', 'apad=pad_dur=1,ebur128', '-f', 'null', '-').stderr)[1]
+  ffmpeg(wav, '-af', 'volume=' + ((LOUD[/^<\w+>/.exec(text)?.[0]] ?? -17) - now) + 'dB,alimiter=limit=0.87:level=0', '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '56k', out)
+}
 
 await Promise.all([0, 1, 2, 3].map(async () => {
   for (let l; (l = todo.shift());) for (let turn = 1; ; turn++) {
@@ -31,8 +38,7 @@ await Promise.all([0, 1, 2, 3].map(async () => {
     }
     const wav = Buffer.from((await r.json()).audios[0], 'base64'), out = at('public/' + l.file); chars += [...l.text].length
     mkdirSync(dirname(out), { recursive: true })
-    const f = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', '-', '-af', TIDY, '-ar', '24000', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '56k', out], { input: wav })
-    if (f.status) { console.log(l.file, String(f.stderr)); break }
+    try { save(wav, l.text, out) } catch (e) { console.log(l.file, e.message); break }
     made[l.file] = JSON.stringify([l.text, l.opt]); break
   }
 }))

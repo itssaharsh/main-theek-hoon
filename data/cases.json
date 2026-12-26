@@ -46,8 +46,12 @@
       "en": "This one is out of my league."
      },
      {
-      "text": "Sach? Ki samosa khatam ho raha hai.",
-      "en": "Honestly? That the samosas were running out."
+      "text": "Sach bolun? Ki samosa khatam ho raha hai.",
+      "en": "Honestly? That the samosas were running out.",
+      "react": {
+       "say": "Toh woh pyaar bhari nazar samose ke liye thi?",
+       "en": "So that loving look was for the samosa?"
+      }
      }
     ]
    },
@@ -86,8 +90,8 @@
       "en": "Nothing. I trust you."
      },
      {
-      "text": "Pyaar se darwaza dikha dunga.",
-      "en": "I'd sweetly show them the door."
+      "text": "Pyaar se bahar ka raasta dikha dunga.",
+      "en": "I'd sweetly show them the way out."
      },
      {
       "text": "Chai pilaunga. Kabhi main bhi wahin tha.",
@@ -124,8 +128,8 @@
       3
      ]
     },
-    "say": "Pehle sawaal mein mere peeche tum the. Darwaza khud dhoondhoge ya dikhaun?",
-    "en": "In question one the person after me was you. Will you find the door, or shall I show you?"
+    "say": "Pehle sawaal mein mere peeche tum pade the. Bahar ka raasta khud dhoondhoge ya dikhaun?",
+    "en": "In question one the person chasing me was you. Will you find the way out, or shall I show you?"
    },
    {
     "say": "Pehle sawaal mein dating nahi, phir bhi mere peeche. Woh 'bechara' kaun tha?",
@@ -172,8 +176,8 @@
     ]
    },
    {
-    "say": "Raaste mein anjaan dekhte, toh kaunsa instrument bajane wala type lagta?",
-    "en": "If you saw me on the street as a stranger, what instrument would you guess?",
+    "say": "Main raaste mein anjaan milti, toh kaunsa instrument bajane wali lagti?",
+    "en": "If you met me on the street as a stranger, what instrument would you think I play?",
     "replies": [
      {
       "text": "Sitar. Chaal mein hi sur hai.",
@@ -189,13 +193,17 @@
      },
      {
       "text": "Triangle. Ek ting, aur sab chup.",
-      "en": "Triangle. One ting, and everyone is silent."
+      "en": "Triangle. One ting, and everyone is silent.",
+      "react": {
+       "say": "Ting. Ab chup.",
+       "en": "Ting. Now hush."
+      }
      }
     ]
    },
    {
-    "say": "Hehe. Achha, tumhe andar-bahar sabse zyada kaun jaanta hai?",
-    "en": "Hehe. Okay, who knows you inside out better than anyone?",
+    "say": "Hehe. Achha, tumhari rag-rag kaun jaanta hai?",
+    "en": "Hehe. Okay, who knows you through and through?",
     "replies": [
      {
       "text": "Tum. Isliye toh darr lagta hai.",
@@ -351,7 +359,11 @@
      },
      {
       "text": "Bill unko pakda dunga.",
-      "en": "I'd hand them the bill."
+      "en": "I'd hand them the bill.",
+      "react": {
+       "say": "Bill unko? Phir main dessert bhi lungi.",
+       "en": "The bill to them? Then I will have dessert too."
+      }
      },
      {
       "text": "Unki pasand achhi hai, kya karun.",
@@ -482,14 +494,13 @@
  {
   "id": "s4",
   "title": "Raat Bhar Neend Nahi Aayi",
-  "quote": 1,
   "way": {
    "4": 4
   },
   "steps": [
    {
-    "say": "'Raat bhar neend nahi aayi.' Cute message! Tumhe andar-bahar kaun jaanta hai?",
-    "en": "'Couldn't sleep all night.' Cute message! Who knows you inside out?",
+    "say": "'Raat bhar neend nahi aayi.' Cute message! Tumhari rag-rag kaun jaanta hai?",
+    "en": "'Couldn't sleep all night.' Cute message! Who knows you through and through?",
     "replies": [
      {
       "text": "Tum. Ek raat door, aur haal dekho.",
@@ -527,7 +538,11 @@
      },
      {
       "text": "Nahi. Mera charger tumhare paas hai.",
-      "en": "No. You have my charger."
+      "en": "No. You have my charger.",
+      "react": {
+       "say": "Achha. Toh hamara rishta Type C hai.",
+       "en": "I see. So ours is a Type-C relationship."
+      }
      }
     ]
    },
@@ -790,8 +805,8 @@
   },
   "steps": [
    {
-    "say": "Chalo ek quiz khelte hain. Roman Empire ke baare mein kitni baar sochte ho?",
-    "en": "Come, let's play a quiz. How often do you think about the Roman Empire?",
+    "say": "Kal lunch pe tumhara call nahi aaya. Koi baat nahi. Achha, ek quiz. Roman Empire ke baare mein kitni baar sochte ho?",
+    "en": "You did not call at lunch yesterday. Never mind. Now, a quiz. How often do you think about the Roman Empire?",
     "replies": [
      {
       "text": "Roz. Sadkein, nahar... kya log the!",
@@ -817,7 +832,11 @@
     "replies": [
      {
       "text": "'Kya penguin ke ghutne hote hain?'",
-      "en": "'Do penguins have knees?'"
+      "en": "'Do penguins have knees?'",
+      "react": {
+       "say": "Toh? Hote hain?",
+       "en": "And? Do they?"
+      }
      },
      {
       "text": "'Partner ke liye best surprise.' Sach!",
@@ -834,8 +853,8 @@
     ]
    },
    {
-    "say": "Hmm. Aur kaunsa gaana hamesha meri yaad dilata hai?",
-    "en": "Hmm. And which song always reminds you of me?",
+    "say": "Hmm. Aur kaunsa gaana sunke hamesha meri yaad aati hai?",
+    "en": "Hmm. And which song always makes you think of me?",
     "replies": [
      {
       "text": "Baarish wale purane gaane. Har ek.",
@@ -901,14 +920,13 @@
  {
   "id": "s12",
   "title": "Main Theek Hoon",
-  "quote": 1,
   "way": {
    "2": 4
   },
   "steps": [
    {
-    "say": "Kal match mein maza aaya hoga. Achha, meri sabse badi beige flag?",
-    "en": "You must have had fun at the match yesterday. So, what's my biggest beige flag?",
+    "say": "Kal maine kaha tha, 'main theek hoon'. Tum match dekhne chale gaye. Theek hai. Mera sabse bada beige flag kya hai?",
+    "en": "Yesterday I said, 'I am fine'. You went off to watch the match. Fine. What is my biggest beige flag?",
     "replies": [
      {
       "text": "Tum Hindi film bhi subtitles ke saath dekhti ho.",
@@ -938,7 +956,11 @@
      },
      {
       "text": "Chhipkali. Deewar wali, jo girti hai.",
-      "en": "Lizards. The wall kind, the ones that fall."
+      "en": "Lizards. The wall kind, the ones that fall.",
+      "react": {
+       "say": "Aur zameen wali se dosti hai?",
+       "en": "And the ones on the floor are your friends?"
+      }
      },
      {
       "text": "Kuch nahi. Main kisi se nahi darta.",
@@ -1018,14 +1040,13 @@
  {
   "id": "s13",
   "title": "Mummy Wali Baat",
-  "quote": 1,
   "way": {
    "3": 4
   },
   "steps": [
    {
-    "say": "Chalo khane ki baat karein. Bachpan mein favourite meetha kya tha?",
-    "en": "Let's talk about food. What was your favourite dessert as a child?",
+    "say": "Kal tumne kaha tha, meri dal mein 'mummy wali baat' nahi hai. Chhodo. Bachpan mein tumhara favourite meetha kya tha?",
+    "en": "Yesterday you said my dal lacks 'mummy's touch'. Never mind. What was your favourite sweet as a child?",
     "replies": [
      {
       "text": "Mummy ka gajar ka halwa. Aaj tak best.",
@@ -1037,7 +1058,11 @@
      },
      {
       "text": "Jo bhi fridge mein chhupa ke rakha hota.",
-      "en": "Whatever was kept hidden in the fridge."
+      "en": "Whatever was kept hidden in the fridge.",
+      "react": {
+       "say": "Toh woh chor tum the. Case band.",
+       "en": "So you were the thief. Case closed."
+      }
      },
      {
       "text": "Halwai ki garam jalebi, Sunday subah.",
@@ -1046,8 +1071,8 @@
     ]
    },
    {
-    "say": "Wah. Aur tum kaunsi dish ki cooking class le sakte ho?",
-    "en": "Lovely. And which dish could you teach a cooking class?",
+    "say": "Aur tum kaunsi dish doosron ko sikha sakte ho?",
+    "en": "And which dish could you teach other people?",
     "replies": [
      {
       "text": "Dal tadka. Mummy ka formula, do mirch.",
@@ -1171,8 +1196,8 @@
   },
   "steps": [
    {
-    "say": "Ek pyaara sa sawaal. Main keeda hoti, toh kaunsa keeda hoti?",
-    "en": "A cute little question. If I were a bug, which bug would I be?",
+    "say": "Kal tumne poocha tha, 'aur kitni der?' Yaad hai mujhe. Achha, main keeda hoti, toh kaunsa keeda hoti?",
+    "en": "Yesterday you asked me, 'how much longer?' I remember. So, if I were a bug, which bug would I be?",
     "replies": [
      {
       "text": "Titli! Rang-birangi, sabki nazar tum par.",
@@ -1184,7 +1209,11 @@
      },
      {
       "text": "Madhumakkhi. Meethi ho, par dank bhi hai.",
-      "en": "A honeybee. Sweet, but with a sting."
+      "en": "A honeybee. Sweet, but with a sting.",
+      "react": {
+       "say": "Dank abhi tumne dekha kahan hai.",
+       "en": "You have not seen the sting yet."
+      }
      },
      {
       "text": "Ladybug. Chhoti, laal, kismat wali.",
@@ -1193,8 +1222,8 @@
     ]
    },
    {
-    "say": "Aww. Achha, kal ke liye mera outfit tum chuno, toh kya?",
-    "en": "Aww. Now, if you chose my outfit for tomorrow, what would it be?",
+    "say": "Achha, kal ke liye mera outfit tum chuno, toh kya?",
+    "en": "Now, if you chose my outfit for tomorrow, what would it be?",
     "replies": [
      {
       "text": "Woh bhaari zari wala. Poori tayyari ke saath.",
@@ -1285,14 +1314,13 @@
  {
   "id": "s15",
   "title": "Happy Retirement Mug",
-  "quote": 2,
   "way": {
    "3": 4
   },
   "steps": [
    {
-    "say": "Aaj sirf meethe sawaal. Kaunsa phool tumhe meri yaad dilata hai?",
-    "en": "Only sweet questions today. Which flower reminds you of me?",
+    "say": "'Happy Retirement' wala mug achha hai. Ab sirf meethe sawaal. Kaunsa phool dekh ke meri yaad aati hai?",
+    "en": "The 'Happy Retirement' mug is nice. Now, only sweet questions. Which flower reminds you of me?",
     "replies": [
      {
       "text": "Gulab. Roz ek laaun, tab bhi kam.",
@@ -1313,8 +1341,8 @@
     ]
    },
    {
-    "say": "Haaye. Aur mujhe pet dena ho, toh kaunsa exotic jaanwar laoge?",
-    "en": "Oh my. And if you were giving me a pet, which exotic animal would you get?",
+    "say": "Haaye. Aur mujhe paaltu jaanwar dena ho, toh kaunsa exotic wala laoge?",
+    "en": "Oh my. And if you gave me a pet, which exotic animal would it be?",
     "replies": [
      {
       "text": "Panda! Seedha Cheen se mangwaunga.",
@@ -1322,7 +1350,11 @@
      },
      {
       "text": "Flamingo. Balcony mein ek taang pe khada.",
-      "en": "A flamingo. Standing on one leg on the balcony."
+      "en": "A flamingo. Standing on one leg on the balcony.",
+      "react": {
+       "say": "Ek taang pe toh main subah se khadi hoon.",
+       "en": "I am the one on one leg here. Since morning."
+      }
      },
      {
       "text": "Kachhua. Kam mehnat, sau saal ka saath.",
@@ -1335,8 +1367,8 @@
     ]
    },
    {
-    "say": "Wah. Aur mere naam ki chhutti banao, toh us din kya karenge?",
-    "en": "Wow. And if you made a holiday in my name, what would we do that day?",
+    "say": "Aur mere naam pe ek chhutti ho, toh us din kya karenge?",
+    "en": "And if there were a holiday in my name, what would we do that day?",
     "replies": [
      {
       "text": "Aatishbaazi! Poora mohalla tumhara naam lega.",
@@ -1412,7 +1444,11 @@
      },
      {
       "text": "Wahi haath ka card. Paisa pyaar nahi badalta.",
-      "en": "The same handmade card. Money doesn't change love."
+      "en": "The same handmade card. Money doesn't change love.",
+      "react": {
+       "say": "Paisa pyaar nahi badalta. Gift toh badal sakta hai.",
+       "en": "Money does not change love. It can change the gift."
+      }
      },
      {
       "text": "Jis cheez pe ungli rakho, wahi.",
@@ -1421,8 +1457,8 @@
     ]
    },
    {
-    "say": "Aww. Aur tumhe har baar, bina fail, kya khush karta hai?",
-    "en": "Aww. And what makes you happy every time, without fail?",
+    "say": "Aur kis baat se tum har baar khush ho jaate ho?",
+    "en": "And what makes you happy every single time?",
     "replies": [
      {
       "text": "Tumhe gift kholte dekhna. Har baar.",
@@ -1532,7 +1568,7 @@
  {
   "id": "s22",
   "title": "Soulmate Ki Vacancy",
-  "quote": 1,
+  "quote": 4,
   "way": {
    "4": 4
   },
@@ -1555,13 +1591,17 @@
      },
      {
       "text": "Jo mujhe sone de. Sunday ko khaaskar.",
-      "en": "Someone who lets me sleep. Especially on Sundays."
+      "en": "Someone who lets me sleep. Especially on Sundays.",
+      "react": {
+       "say": "Soulmate chahiye ya takiya?",
+       "en": "Do you want a soulmate or a pillow?"
+      }
      }
     ]
    },
    {
-    "say": "Sweet. Aur mujhme ek cheez badalni ho, toh?",
-    "en": "Sweet. And if you had to change one thing about me?",
+    "say": "Aur mujhme ek cheez badalni ho, toh?",
+    "en": "And if you had to change one thing about me?",
     "replies": [
      {
       "text": "Mera remote wapas kar do. Bas.",
@@ -1721,7 +1761,11 @@
      },
      {
       "text": "Lazy hoon, par jhootha nahi.",
-      "en": "Lazy, yes, but not a liar."
+      "en": "Lazy, yes, but not a liar.",
+      "react": {
+       "say": "Sahi hai. Jhooth mein mehnat lagti hai.",
+       "en": "Makes sense. Lying takes effort."
+      }
      },
      {
       "text": "Khuli kitaab. Kuch chhupa nahi.",
@@ -1853,13 +1897,13 @@
  {
   "id": "s24",
   "title": "Sukoon Aur Alarm",
-  "quote": 1,
+  "quote": 3,
   "way": {
    "3": 4
   },
   "steps": [
    {
-    "say": "Meri di hui best compliment kaunsi thi?",
+    "say": "Maine tumhari sabse achhi tareef kaunsi ki thi?",
     "en": "What is the best compliment I ever gave you?",
     "replies": [
      {
@@ -1872,7 +1916,11 @@
      },
      {
       "text": "'Mera superstar.' Chhipkali bhagayi thi tab.",
-      "en": "'My superstar.' The day I chased the lizard out."
+      "en": "'My superstar.' The day I chased the lizard out.",
+      "react": {
+       "say": "Chhipkali khud gayi thi. Tum kursi pe khade the.",
+       "en": "The lizard left by itself. You were standing on a chair."
+      }
      },
      {
       "text": "'Meri dhoop.' December ki subah kaha tha.",
@@ -1881,12 +1929,16 @@
     ]
    },
    {
-    "say": "Kitna pyaara. Aur tumhe bina fail kya khush karta hai?",
-    "en": "How lovely. And what makes you happy without fail?",
+    "say": "Aur woh kya hai, jisse tum har baar khush ho jaate ho?",
+    "en": "And what is it that makes you happy every single time?",
     "replies": [
      {
       "text": "Tumhari awaaz. Phone uthate hi din ban jaata hai.",
-      "en": "Your voice. The day is made the moment you pick up."
+      "en": "Your voice. The day is made the moment you pick up.",
+      "react": {
+       "say": "Isliye paanchwi ring pe uthate ho?",
+       "en": "Is that why you pick up at the fifth ring?"
+      }
      },
      {
       "text": "Darwaze pe tumhari 'main aa gayi'.",
@@ -1898,7 +1950,11 @@
      },
      {
       "text": "Subah tumhara 'good morning' message.",
-      "en": "Your 'good morning' message."
+      "en": "Your 'good morning' message.",
+      "react": {
+       "say": "Jiska reply good night ke saath aata hai.",
+       "en": "And your reply comes with good night."
+      }
      }
     ]
    },
@@ -1908,7 +1964,11 @@
     "replies": [
      {
       "text": "Alarm. Roz subah tumhi bajti ho.",
-      "en": "Alarm. You're the one who rings every morning."
+      "en": "Alarm. You're the one who rings every morning.",
+      "react": {
+       "say": "Aur tum roz snooze dabate ho.",
+       "en": "And every morning you press snooze."
+      }
      },
      {
       "text": "Jasoos. Tumse kuch chhupta hi nahi.",
@@ -1916,7 +1976,11 @@
      },
      {
       "text": "Boss. Aakhri faisla tumhara hi hota hai.",
-      "en": "Boss. The final decision is always yours."
+      "en": "Boss. The final decision is always yours.",
+      "react": {
+       "say": "Boss main, toh remote tumhare haath mein kyun?",
+       "en": "I am the boss? Then why is the remote in your hand?"
+      }
      },
      {
       "text": "Wahi jo tumne mujhe diya tha.",
@@ -1984,8 +2048,8 @@
    }
   ],
   "won": {
-   "say": "Chori ka naam. Par sahi pate pe lautaya.",
-   "en": "A stolen name. But returned to the right address."
+   "say": "Mera diya naam mujhe hi chipka diya? Chalo, maaf.",
+   "en": "You stuck the name I gave you back on me? Fine, forgiven."
   },
   "after": {
    "say": "Waise mere phone mein tum ab bhi 'Sukoon' ho. Main kya save hoon?",
@@ -2036,7 +2100,11 @@
      },
      {
       "text": "Tumhara 'paanch minute mein aayi'. Bas.",
-      "en": "Your 'coming in five minutes'. That's all."
+      "en": "Your 'coming in five minutes'. That's all.",
+      "react": {
+       "say": "Iske baare mein paanch minute mein baat karte hain.",
+       "en": "We will talk about that in five minutes."
+      }
      },
      {
       "text": "Chehra? Bilkul nahi. Museum mein rakhunga.",
@@ -2216,7 +2284,11 @@
      },
      {
       "text": "Khud se zyada khayal rakha.",
-      "en": "I took better care of her than of myself."
+      "en": "I took better care of her than of myself.",
+      "react": {
+       "say": "Khud toh das din se pizza pe ho.",
+       "en": "You have been living on pizza for ten days."
+      }
      }
     ]
    },
@@ -2357,7 +2429,7 @@
  {
   "id": "a2",
   "title": "Mask Wala Chor",
-  "quote": 1,
+  "quote": 4,
   "way": {
    "4": 4
   },
@@ -2372,7 +2444,11 @@
      },
      {
       "text": "Bilkul. Popcorn meri taraf se.",
-      "en": "Of course. Popcorn is on me."
+      "en": "Of course. Popcorn is on me.",
+      "react": {
+       "say": "Pichhli baar toh intro tak bhi nahi bacha tha.",
+       "en": "Last time it did not even last till the intro."
+      }
      },
      {
       "text": "Haan, tumhare bina dekhne mein mazaa nahi.",
@@ -2389,8 +2465,12 @@
     "en": "You didn't get any spoilers? At the office, on your phone?",
     "replies": [
      {
-      "text": "Nahi, spoiler dete hi kaan band.",
-      "en": "No, I shut my ears at the first spoiler."
+      "text": "Nahi, spoiler shuru hote hi kaan band.",
+      "en": "No, I shut my ears at the first spoiler.",
+      "react": {
+       "say": "Kaan band? Meri baaton pe bhi yahi hota hai.",
+       "en": "Ears shut? The same thing happens when I talk."
+      }
      },
      {
       "text": "Zero. Kasam se, kuch nahi pata.",
@@ -2420,7 +2500,11 @@
      },
      {
       "text": "Andaza bhi nahi. Writers bahut smart hain.",
-      "en": "Not even a guess. The writers are smart."
+      "en": "Not even a guess. The writers are smart.",
+      "react": {
+       "say": "Writers toh smart hain. Audience ka pata nahi.",
+       "en": "The writers are smart. I am not so sure about the audience."
+      }
      },
      {
       "text": "Guess nahi karna, seedha dekhna hai.",
@@ -2434,7 +2518,11 @@
     "replies": [
      {
       "text": "Nahi, itni jaldi nahi pakdi jaayegi.",
-      "en": "No, she won't be caught that soon."
+      "en": "No, she won't be caught that soon.",
+      "react": {
+       "say": "Tum chor ke vakeel ho kya?",
+       "en": "Are you the thief's lawyer?"
+      }
      },
      {
       "text": "Bhaag jaayegi, dekhna. Bahut tez hai.",
@@ -2468,7 +2556,11 @@
      },
      {
       "text": "Nahi yaar, wahi toh suspense hai.",
-      "en": "No, that is the whole suspense."
+      "en": "No, that is the whole suspense.",
+      "react": {
+       "say": "Tum 'yaar' tab bolte ho, jab kuch chhupate ho.",
+       "en": "You only say 'yaar' when you are hiding something."
+      }
      }
     ]
    },
@@ -2519,7 +2611,8 @@
   "title": "Ek Pateela, Do Taareef",
   "quote": 2,
   "way": {
-   "3": 4
+   "2": 4,
+   "5": 4
   },
   "steps": [
    {
@@ -2536,17 +2629,25 @@
      },
      {
       "text": "Restaurant wale ro denge.",
-      "en": "Restaurant cooks would cry."
+      "en": "Restaurant cooks would cry.",
+      "react": {
+       "say": "Yeh taareef hai ya police complaint?",
+       "en": "Is that praise or a police complaint?"
+      }
      },
      {
       "text": "Itni achhi ki photo leni thi.",
-      "en": "So good I wanted to take a photo."
+      "en": "So good I wanted to take a photo.",
+      "react": {
+       "say": "Tum toh chai ki bhi photo lete ho.",
+       "en": "You take photos of tea as well."
+      }
      }
     ]
    },
    {
-    "say": "Kuch kami? Namak, tadka, kuch bhi? Bura nahi lagega.",
-    "en": "Anything missing? Salt, tempering, anything? I won't mind.",
+    "say": "Kuch kami? Namak, tadka, kuch bhi? Achaar kal poora khatam ho gaya.",
+    "en": "Anything missing? Salt, tempering, anything? The pickle was all gone yesterday.",
     "replies": [
      {
       "text": "Kuch nahi. Recipe ko haath mat lagana.",
@@ -2554,47 +2655,55 @@
      },
      {
       "text": "Kami? Bas bowl chhota tha.",
-      "en": "Missing? Only the bowl was too small."
+      "en": "Missing? Only the bowl was too small.",
+      "react": {
+       "say": "Woh bowl nahi, balti thi.",
+       "en": "That was no bowl. That was a bucket."
+      }
      },
      {
       "text": "Namak perfect, tadka perfect, tum perfect.",
       "en": "Salt perfect, tempering perfect, you perfect."
      },
      {
-      "text": "Kami dhoondhne mein poori raat lagegi.",
-      "en": "Finding a flaw would take all night."
+      "text": "Namak? Woh shayad dabbe mein hi reh gaya tha.",
+      "en": "Salt? I think it stayed in the box."
      }
     ]
    },
    {
-    "say": "Good. Ab yeh chakho. Maa wali dal, kal wale pateele mein.",
-    "en": "Good. Now taste this. Maa's dal, in yesterday's pot.",
+    "say": "Good. Ab yeh chakho. Maa wali dal, kal wale pateele se.",
+    "en": "Good. Now taste this. Maa's dal, out of yesterday's pot.",
     "replies": [
      {
       "text": "Waah! Maa ke haath ka jaadu!",
-      "en": "Wow! The magic of Maa's hands!"
+      "en": "Wow! The magic of Maa's hands!",
+      "react": {
+       "say": "Haath Maa ka, gas ka bill mera.",
+       "en": "Her hands, my gas bill."
+      }
      },
      {
       "text": "Pehla chammach, aur bachpan yaad aa gaya.",
       "en": "One spoon, and my childhood came back."
      },
      {
-      "text": "Yeh hui na dal! Maa rocks.",
-      "en": "Now that is a dal! Maa rocks."
+      "text": "Yeh hui na dal! Maa toh Maa hai.",
+      "en": "Now that is a dal! Nobody like Maa.",
+      "react": {
+       "say": "Achha. Toh kal wali kya thi? Soup?",
+       "en": "I see. And what was yesterday's? Soup?"
+      }
      },
      {
-      "text": "Yeh toh kal wali tumhari hai. Namak kahan?",
-      "en": "This is yours from yesterday. Where is the salt?"
+      "text": "Hmm. Kuch jaani-pehchaani lag rahi hai.",
+      "en": "Hmm. It tastes rather familiar."
      }
     ]
    },
    {
-    "asks": [
-     {
-      "say": "Meri wali se kya farak hai? Mujhe bhi seekhna hai.",
-      "en": "How is it different from mine? I want to learn too."
-     }
-    ],
+    "say": "Meri wali se kya farak hai? Mujhe bhi seekhna hai.",
+    "en": "How is it different from mine? I want to learn too.",
     "replies": [
      {
       "text": "Isme namak zyada sahi hai.",
@@ -2606,41 +2715,36 @@
      },
      {
       "text": "Isme pyaar zyada hai... matlab, masala!",
-      "en": "This has more love... I mean, spice!"
+      "en": "This has more love... I mean, spice!",
+      "react": {
+       "say": "Pyaar? Toh meri wali mein kya tha, gussa?",
+       "en": "Love? So what was in mine, anger?"
+      }
      },
      {
       "text": "Experience, Riya. Tees saal ka experience.",
-      "en": "Experience, Riya. Thirty years of experience."
-     }
-    ]
-   },
-   {
-    "say": "Toh agli baar Maa jaisi banaun, ya meri hi theek?",
-    "en": "So next time shall I make it like Maa's, or is mine fine?",
-    "replies": [
-     {
-      "text": "Thodi Maa jaisi, thodi tumhari.",
-      "en": "A little like Maa's, a little like yours."
-     },
-     {
-      "text": "Tumhari best hai. Yeh bas zyada best.",
-      "en": "Yours is best. This is just more best."
-     },
-     {
-      "text": "Maa se recipe le lo, bas.",
-      "en": "Just get the recipe from Maa."
-     },
-     {
-      "text": "Dono banao. Judge main hoon.",
-      "en": "Make both. I will be the judge."
+      "en": "Experience, Riya. Thirty years of experience.",
+      "react": {
+       "say": "Matlab main fresher hoon.",
+       "en": "So I am the trainee here."
+      }
      }
     ]
    },
    {
     "asks": [
      {
-      "say": "Meri dal mein kami nahi, Maa wali alag. Par pateela ek hi?",
-      "en": "Nothing missing in my dal, and Maa's is different. But it's the same pot?"
+      "when": {
+       "2": [
+        4
+       ]
+      },
+      "say": "Kal namak kam tha, aur Maa wali alag. Toh pateela ek hi kyun hai?",
+      "en": "Yesterday the salt was missing, and Maa's is different. So why is there only one pot?"
+     },
+     {
+      "say": "Meri dal mein kami nahi, aur Maa wali alag. Toh pateela ek hi kyun hai?",
+      "en": "Nothing missing in my dal, and Maa's is different. So why is there only one pot?"
      }
     ],
     "replies": [
@@ -2649,24 +2753,42 @@
       "en": "Dal matures overnight!"
      },
      {
-      "text": "Isiliye dono itni achhi thi!",
-      "en": "That is why both were so good!"
+      "text": "Isiliye dono itni achhi hain!",
+      "en": "That is why both are so good!"
      },
      {
       "text": "Meri jeebh aaj chhutti pe hai.",
       "en": "My tongue is on leave today."
      },
      {
-      "text": "Tumhara dil nahi todna tha!",
-      "en": "I didn't want to break your heart!"
+      "text": "Dal toh ek hi hai. Namak dono din nahi tha.",
+      "en": "It is one and the same dal. No salt on either day."
      }
     ]
    }
   ],
   "closes": [
    {
-    "say": "Namak toh maine daala hi nahi tha. Na kal, na aaj.",
-    "en": "I never put any salt in. Not yesterday, not today."
+    "when": {
+     "5": [
+      4
+     ]
+    },
+    "say": "Abhi sab perfect tha. Ab namak yaad aaya? Do minute mein jeebh badal gayi?",
+    "en": "Just now everything was perfect. Now you remember the salt? Did your tongue change in two minutes?"
+   },
+   {
+    "when": {
+     "2": [
+      4
+     ]
+    },
+    "say": "Meri dal mein toh kami mil gayi. Maa ka naam aate hi jeebh so gayi?",
+    "en": "In my dal you found the fault. Then you heard 'Maa' and your tongue fell asleep?"
+   },
+   {
+    "say": "Dono din ek hi dal thi. Aur namak maine daala hi nahi tha.",
+    "en": "It was the same dal on both days. And I never put any salt in."
    }
   ],
   "won": {
@@ -2674,8 +2796,8 @@
    "en": "Finally! One tongue in this house tells the truth."
   },
   "after": {
-   "say": "Maa ne bhi ise 'perfect' bola tha. Chalo, namak lao.",
-   "en": "Maa called it 'perfect' too. Come, bring the salt."
+   "say": "Maa ne toh chakh ke ise 'perfect' bola tha. Chalo, namak lao.",
+   "en": "Maa tasted it and called it 'perfect'. Come, bring the salt."
   }
  },
  {
@@ -2797,7 +2919,11 @@
      },
      {
       "text": "Society wale. Good morning, shaam ko.",
-      "en": "The society people. 'Good morning', in the evening."
+      "en": "The society people. 'Good morning', in the evening.",
+      "react": {
+       "say": "Shaam ko? Tumhare hi rishtedaar lagte hain.",
+       "en": "In the evening? They must be your relatives."
+      }
      },
      {
       "text": "Society group. Par tumhara message kyun nahi baja?",
@@ -2957,7 +3083,11 @@
      },
      {
       "text": "Mere paas. Kabhi kabhi haath mein hi.",
-      "en": "With me. Sometimes right in my hand."
+      "en": "With me. Sometimes right in my hand.",
+      "react": {
+       "say": "Haath mera pakadna tha, phone ka nahi.",
+       "en": "It was my hand you were meant to hold, not the phone's."
+      }
      }
     ]
    },
@@ -3092,11 +3222,19 @@
     "replies": [
      {
       "text": "Zabardast. Ungliyan tak chaat li.",
-      "en": "Superb. Licked my fingers clean."
+      "en": "Superb. Licked my fingers clean.",
+      "react": {
+       "say": "Ungliyan bhi? Phir dabba toh dhula hi hoga.",
+       "en": "Your fingers too? Then the dabba must be clean already."
+      }
      },
      {
-      "text": "Accha tha. Bas thoda kam pada.",
-      "en": "It was good. Just a little too little."
+      "text": "Achha tha. Bas thoda kam pada.",
+      "en": "It was good. Just a little too little.",
+      "react": {
+       "say": "Kam? Dabba hai, buffet nahi.",
+       "en": "Too little? It is a dabba, not a buffet."
+      }
      },
      {
       "text": "Tumhare haath ka khaana. Kaisa hoga?",
@@ -3104,7 +3242,11 @@
      },
      {
       "text": "Itni bhookh thi, do minute mein saaf.",
-      "en": "I was so hungry, gone in two minutes."
+      "en": "I was so hungry, gone in two minutes.",
+      "react": {
+       "say": "Do minute? Dabba toh teen manzil ka hai.",
+       "en": "Two minutes? That dabba has three floors."
+      }
      }
     ]
    },
@@ -3126,7 +3268,11 @@
      },
      {
       "text": "Teekha hi toh perfect hota hai.",
-      "en": "Spicy is exactly what perfect is."
+      "en": "Spicy is exactly what perfect is.",
+      "react": {
+       "say": "Ek mirch pe tumne fire brigade bulayi thi.",
+       "en": "Over one chilli you called the fire brigade."
+      }
      }
     ]
    },
@@ -3144,7 +3290,11 @@
      },
      {
       "text": "Teeno khatam. Kadak hoti toh bachti na?",
-      "en": "All three gone. Hard ones would be left over, no?"
+      "en": "All three gone. Hard ones would be left over, no?",
+      "react": {
+       "say": "Teeno? Roti khayi ya attendance li?",
+       "en": "All three? Did you eat them or take attendance?"
+      }
      },
      {
       "text": "Roti pe dhyan nahi gaya. Sabzi mast thi.",
@@ -3158,7 +3308,11 @@
     "replies": [
      {
       "text": "Haan, ek jhatke mein khul gaya.",
-      "en": "Yes, it opened in one pull."
+      "en": "Yes, it opened in one pull.",
+      "react": {
+       "say": "Ek jhatke mein? Kal chips ka packet nahi khula.",
+       "en": "In one go? Yesterday a packet of chips beat you."
+      }
      },
      {
       "text": "Tight tha, par khol liya.",
@@ -3166,7 +3320,11 @@
      },
      {
       "text": "Office boy se khulwaya. Sach mein tight tha.",
-      "en": "Got the office boy to open it. Really tight."
+      "en": "Got the office boy to open it. Really tight.",
+      "react": {
+       "say": "Gym ki fees wapas maango.",
+       "en": "Ask the gym for your money back."
+      }
      },
      {
       "text": "Sach bolun? Aaj dabba khola hi nahi.",
@@ -3219,7 +3377,7 @@
  {
   "id": "b2",
   "title": "Baara Ya Bees",
-  "quote": 1,
+  "quote": 4,
   "way": {
    "4": 4
   },
@@ -3278,7 +3436,11 @@
      },
      {
       "text": "Ek akeli padi thi. Taras aa gaya.",
-      "en": "One was lying there alone. I felt sorry for it."
+      "en": "One was lying there alone. I felt sorry for it.",
+      "react": {
+       "say": "Bartan bhi akele pade hain. Unpe taras nahi aaya?",
+       "en": "The dishes are lying there alone too. No pity for them?"
+      }
      },
      {
       "text": "Ek hi thi. Socha tha tumse poochhun.",
@@ -3366,18 +3528,22 @@
  {
   "id": "b3",
   "title": "Ek Taraf Lamba",
-  "quote": 1,
+  "quote": 2,
   "way": {
    "2": 4
   },
   "steps": [
    {
-    "say": "Tumhara phone charging pe laga diya. Bunty ki party kaisi thi?",
-    "en": "I've put your phone on charge. How was Bunty's party?",
+    "say": "Cafe wale ne tumhara phone charge pe laga diya. Bunty ki party kaisi thi?",
+    "en": "The cafe man has put your phone on charge. How was Bunty's party?",
     "replies": [
      {
       "text": "Mast thi. Sab time pe aa gaye.",
-      "en": "Great. Everyone came on time."
+      "en": "Great. Everyone came on time.",
+      "react": {
+       "say": "Tumhare dost, time pe? Pakka Bunty ki party thi?",
+       "en": "Your friends, on time? Sure it was Bunty's party?"
+      }
      },
      {
       "text": "Theek thi. Cake pe sab toot pade.",
@@ -3385,7 +3551,11 @@
      },
      {
       "text": "Bunty khush tha. Thoda emotional bhi.",
-      "en": "Bunty was happy. A bit emotional too."
+      "en": "Bunty was happy. A bit emotional too.",
+      "react": {
+       "say": "Bunty toh shampoo ke ad pe bhi rota hai.",
+       "en": "Bunty cries at shampoo ads."
+      }
      },
      {
       "text": "Chhoti si thi. Das baje tak khatam.",
@@ -3398,7 +3568,7 @@
     "en": "Wait, let me send him a wish. What gift did you give?",
     "replies": [
      {
-      "text": "Wallet. Leather ka, accha wala.",
+      "text": "Wallet. Leather ka, achha wala.",
       "en": "A wallet. Leather, a good one."
      },
      {
@@ -3407,17 +3577,21 @@
      },
      {
       "text": "Wallet. Usne khud hint diya tha.",
-      "en": "A wallet. He had dropped a hint himself."
+      "en": "A wallet. He had dropped a hint himself.",
+      "react": {
+       "say": "Hint? Tumhe toh mere hint bhi nahi dikhte.",
+       "en": "A hint? You never even see mine."
+      }
      },
      {
-      "text": "Tumhara muffler. Usse accha mere paas kuch nahi.",
+      "text": "Tumhara muffler. Usse achha mere paas kuch nahi.",
       "en": "Your muffler. I own nothing better than that."
      }
     ]
    },
    {
-    "say": "Aww. Usko pasand aaya?",
-    "en": "Aww. Did he like it?",
+    "say": "Achha. Usko pasand aaya?",
+    "en": "I see. Did he like it?",
     "replies": [
      {
       "text": "Bahut. Bola roz use karega.",
@@ -3433,7 +3607,11 @@
      },
      {
       "text": "Theek thaak. Bunty zyada bolta nahi.",
-      "en": "So-so. Bunty doesn't say much."
+      "en": "So-so. Bunty doesn't say much.",
+      "react": {
+       "say": "Bunty toh wrong number se bhi ghanta bhar baat karta hai.",
+       "en": "Bunty talks for an hour to wrong numbers."
+      }
      }
     ]
    },
@@ -3447,7 +3625,11 @@
     "replies": [
      {
       "text": "Dry cleaner ke paas hai.",
-      "en": "It's at the dry cleaner's."
+      "en": "It's at the dry cleaner's.",
+      "react": {
+       "say": "Dry cleaner? Tumhe uska raasta bhi pata hai?",
+       "en": "Dry cleaner? Do you even know the way there?"
+      }
      },
      {
       "text": "Almari mein. Sambhal ke rakha hai.",
@@ -3459,7 +3641,11 @@
      },
      {
       "text": "Special hai. Roz thodi pehna jaata hai.",
-      "en": "It's special. Not for every day."
+      "en": "It's special. Not for every day.",
+      "react": {
+       "say": "Special toh main bhi hoon. Mujhe bhi almari mein rakhoge?",
+       "en": "I am special too. Will you keep me in a cupboard?"
+      }
      }
     ]
    },
@@ -3554,7 +3740,11 @@
      },
      {
       "text": "Late. Machhar sone nahi de rahe the.",
-      "en": "Late. The mosquitoes wouldn't let me sleep."
+      "en": "Late. The mosquitoes wouldn't let me sleep.",
+      "react": {
+       "say": "Is machhar ka koi naam hai?",
+       "en": "Does this mosquito have a name?"
+      }
      }
     ]
    },
@@ -3738,7 +3928,11 @@
      },
      {
       "text": "Nahi. Spoilers se nafrat hai mujhe.",
-      "en": "No. I hate spoilers."
+      "en": "No. I hate spoilers.",
+      "react": {
+       "say": "Nafrat? Pichhla spoiler toh tumne hi diya tha.",
+       "en": "You hate them? You gave the last spoiler yourself."
+      }
      },
      {
       "text": "Kuch nahi dekha. Tumhare bina mazaa nahi.",
@@ -3747,8 +3941,8 @@
     ]
    },
    {
-    "say": "Pehle recap do. Chhe mein Kavya train se koodi thi, phir?",
-    "en": "First a recap. In six Kavya jumped off the train, and then?",
+    "say": "Pehle recap do. Chhathe episode mein Kavya train se koodi thi, phir?",
+    "en": "First a recap. In episode six Kavya jumped off the train, and then?",
     "replies": [
      {
       "text": "Koodi, phir Inspector ne dhoondh liya.",
@@ -3937,7 +4131,11 @@
      },
      {
       "text": "Thoda sa. Pizza tha.",
-      "en": "A little. There was pizza."
+      "en": "A little. There was pizza.",
+      "react": {
+       "say": "Pizza? Yaani roti pe ketchup.",
+       "en": "Pizza? So, ketchup on a roti."
+      }
      }
     ]
    },
@@ -3964,7 +4162,7 @@
     ]
    },
    {
-    "say": "Us photo pe ek dil aaya. Ek pachpan pe. Kisne bheja?",
+    "say": "Us photo pe ek dil aaya. Ek baj ke pachpan pe. Kisne bheja?",
     "en": "That picture got a heart. At 1:55. Who sent it?",
     "replies": [
      {
@@ -4042,6 +4240,7 @@
   "title": "Baad Mein",
   "quote": 1,
   "way": {
+   "1": 2,
    "4": 4
   },
   "steps": [
@@ -4054,12 +4253,20 @@
       "en": "Mummy. With a heart."
      },
      {
-      "text": "Maa. Sabse upar, star laga ke.",
-      "en": "Maa. Right at the top, with a star."
+      "text": "Sach bolun? Woh naam badalna padega.",
+      "en": "Honestly? I will have to change that name.",
+      "react": {
+       "say": "Aisa kya likha hai? Gaali toh nahi?",
+       "en": "What does it say? Not a swear word, I hope?"
+      }
      },
      {
       "text": "Boss. Poori izzat se.",
-      "en": "Boss. With full respect."
+      "en": "Boss. With full respect.",
+      "react": {
+       "say": "Boss? Boss ka phone toh sab uthate hain.",
+       "en": "Boss? Everyone picks up when the boss calls."
+      }
      },
      {
       "text": "'Ghar'. Aap hi toh ghar ho.",
@@ -4068,12 +4275,16 @@
     ]
    },
    {
-    "say": "Haaye. Aur mera phone aaye, toh?",
-    "en": "Aww. And when I call you?",
+    "say": "Hmm. Aur mera phone aaye, toh?",
+    "en": "Hmm. And when I call you?",
     "replies": [
      {
       "text": "Pehli ring pe hello.",
-      "en": "Hello on the first ring."
+      "en": "Hello on the first ring.",
+      "react": {
+       "say": "Pehli ring? Yeh kis saal ki baat hai?",
+       "en": "The first ring? Which year was that?"
+      }
      },
      {
       "text": "Dil khush ho jaata hai.",
@@ -4085,7 +4296,11 @@
      },
      {
       "text": "Do minute mein call back.",
-      "en": "I call back in two minutes."
+      "en": "I call back in two minutes.",
+      "react": {
+       "say": "Tumhare do minute mein main do sabzi bana leti hoon.",
+       "en": "In your two minutes I can cook two dishes."
+      }
      }
     ]
    },
@@ -4095,7 +4310,11 @@
     "replies": [
      {
       "text": "Kuch nahi dikha, kasam se.",
-      "en": "I saw nothing, I swear."
+      "en": "I saw nothing, I swear.",
+      "react": {
+       "say": "Kasam mat khao. Khaana khao.",
+       "en": "Don't swear on anything. Eat something."
+      }
      },
      {
       "text": "Phone silent pe tha.",
@@ -4103,7 +4322,11 @@
      },
      {
       "text": "Shayad network gaya tha.",
-      "en": "Maybe the network was gone."
+      "en": "Maybe the network was gone.",
+      "react": {
+       "say": "Network gaya tha? Kuch kha ke gaya tha?",
+       "en": "The network went out? Did it eat before it left?"
+      }
      },
      {
       "text": "Dikha. Sorry, Mummy.",
@@ -4128,13 +4351,22 @@
       "en": "No idea. Some old number."
      },
      {
-      "text": "Aap. Par naam ab se 'Pehle'.",
+      "text": "Aap. Par ab se naam 'Pehle'.",
       "en": "You. But from now on the name is 'First'."
      }
     ]
    }
   ],
   "closes": [
+   {
+    "when": {
+     "4": [
+      4
+     ]
+    },
+    "say": "Sach bola, par 'baad mein'. Mummy hoon, beta. Pehla jawaab nahi bhoolti.",
+    "en": "You told the truth, but 'later'. I am your mother, dear. I do not forget the first answer."
+   },
    {
     "when": {
      "4": [
@@ -4147,29 +4379,11 @@
    {
     "when": {
      "1": [
-      1
-     ]
-    },
-    "say": "Dil shayad chhutti pe hai. Yahan toh 'Baad Mein' likha hai.",
-    "en": "The heart must be on leave. Here it says 'Later'."
-   },
-   {
-    "when": {
-     "1": [
       2
      ]
     },
-    "say": "Sabse upar? Haan. Missed calls mein sabse upar main hi hoon.",
-    "en": "Right at the top? Yes. At the top of your missed calls."
-   },
-   {
-    "when": {
-     "1": [
-      3
-     ]
-    },
-    "say": "Boss ko 'Baad Mein' bolte hain? Naukri bachi hai?",
-    "en": "People call the boss 'Later'? Do you still have a job?"
+    "say": "Sach shuru toh kiya tha. Baaki sach bhi 'Baad Mein'?",
+    "en": "You did begin with the truth. The rest of it 'Later' too?"
    },
    {
     "when": {
@@ -4181,7 +4395,25 @@
     "en": "An old number? Yes. The very first one I made you learn by heart."
    },
    {
-    "say": "Ghar ne gyarah baar bulaya. Aur ghar ko bola, 'Baad Mein'.",
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "Dil kahan hai? Yahan toh 'Baad Mein' likha hai.",
+    "en": "Where is the heart? Here it says 'Later'."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Boss ko 'Baad Mein' bolte hain? Naukri bachi hai?",
+    "en": "People call the boss 'Later'? Do you still have a job?"
+   },
+   {
+    "say": "Ghar ne gyarah baar bulaya. Aur tumne ghar ko bola, 'Baad Mein'.",
     "en": "Home called you eleven times. And you told home: 'Later'."
    }
   ],
@@ -4238,7 +4470,11 @@
      },
      {
       "text": "Bas chai-biscuit.",
-      "en": "Just tea and biscuits."
+      "en": "Just tea and biscuits.",
+      "react": {
+       "say": "Dost ka ghar tha ya railway platform?",
+       "en": "Was that a friend's house or a railway platform?"
+      }
      },
      {
       "text": "Pizza. Aadha mera.",
@@ -4390,7 +4626,11 @@
      },
      {
       "text": "Haan, par traffic bahut tha.",
-      "en": "Yes, but there was so much traffic."
+      "en": "Yes, but there was so much traffic.",
+      "react": {
+       "say": "Raat ke do baje? Traffic ka apna ghar nahi hai?",
+       "en": "At two at night? Does the traffic have no home of its own?"
+      }
      }
     ]
    },

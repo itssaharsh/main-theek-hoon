@@ -1,9 +1,9 @@
 [
- {"id":"chhat","hi":"Chhat","en":"The roof","mirchi":1,"rounds":["sabse-sundar","s25","b2","s1","s4","s3"]},
- {"id":"kamra","hi":"Kamra","en":"The bedroom","mirchi":1,"rounds":["s24","s22","a1","s21"]},
- {"id":"rasoi","hi":"Rasoi","en":"The kitchen","mirchi":2,"rounds":["s13","s14","s15"]},
- {"id":"tv","hi":"TV wala kamra","en":"The TV room","mirchi":2,"rounds":["a2","s2","s23","b5"]},
- {"id":"cafe","hi":"Cafe","en":"The cafe","mirchi":3,"rounds":["b3","s12","s11","s5"]},
- {"id":"thana","hi":"Thana","en":"The interrogation room","mirchi":3,"rounds":["b4","a3","a4","a5","b1"]},
- {"id":"mummy","hi":"Mummy, raat 2 baje","en":"Mummy, 2 AM","mirchi":4,"who":"mummy","rounds":["m2","m1","m3","m4"]}
+ {"id":"chhat","hi":"Chhat","se":"Chhat","en":"The roof","mirchi":1,"rounds":["sabse-sundar","s25","s1","s4","s3"]},
+ {"id":"kamra","hi":"Kamra","se":"Kamre","en":"The bedroom","mirchi":1,"rounds":["s24","s22","a1","s14","b5"]},
+ {"id":"rasoi","hi":"Rasoi","se":"Rasoi","en":"The kitchen","mirchi":2,"rounds":["a3","b2","s13","s15"]},
+ {"id":"tv","hi":"TV wala kamra","se":"TV wale kamre","en":"The TV room","mirchi":2,"rounds":["a2","s2","s23","s21"]},
+ {"id":"cafe","hi":"Cafe","se":"Cafe","en":"The cafe","mirchi":3,"rounds":["b3","s12","s11","s5","b4"]},
+ {"id":"thana","hi":"Thana","se":"Thane","en":"The interrogation room","mirchi":3,"rounds":["b1","a4","a5"]},
+ {"id":"mummy","hi":"Mummy, raat 2 baje","se":"Mummy","en":"Mummy, 2 AM","mirchi":4,"who":"mummy","rounds":["m2","m1","m3","m4"]}
 ]

@@ -1,10 +1,16 @@
 // The microphone: tap, speak; it stops by itself when you have been quiet for a moment.
+import { session } from './voice.js'
 export const canHear = () => Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder)
 
-export async function listen({ onLevel, signal, longest = 9000, quiet = 1100, patience = 6000 }) {
+export async function listen(how) {
+  session('play-and-record')
+  try { return await record(how) } finally { session('playback') }
+}
+async function record({ onLevel, signal, longest = 9000, quiet = 1100, patience = 6000 }) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } })
+  if (signal?.aborted) { stream.getTracks().forEach(t => t.stop()); return null } // a reply was tapped while the phone was asking for permission
   const ctx = new AudioContext(), meter = ctx.createAnalyser(), bins = new Uint8Array(1024); meter.fftSize = 1024
-  ctx.createMediaStreamSource(stream).connect(meter); await ctx.resume()
+  ctx.createMediaStreamSource(stream).connect(meter); ctx.resume()
   const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t))
   const rec = new MediaRecorder(stream, { ...(type && { mimeType: type }), audioBitsPerSecond: 32000 }), parts = []
   rec.ondataavailable = e => e.data.size && parts.push(e.data)

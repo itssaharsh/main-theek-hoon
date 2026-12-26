@@ -2,5 +2,5 @@
 import { list } from '@vercel/blob'
 import { sum } from '../lib/count.js'
 const names = []; let cursor
-do { const page = await list({ prefix: 'games/', cursor }); names.push(...page.blobs.map(b => b.pathname)); cursor = page.cursor } while (cursor)
+do { const page = await list({ cursor }); names.push(...page.blobs.map(b => b.pathname)); cursor = page.cursor } while (cursor)
 console.table(sum(names))

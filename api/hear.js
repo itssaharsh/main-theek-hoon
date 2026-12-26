@@ -1,7 +1,7 @@
 // The player answered out loud: what was said, and which of the four replies is meant.
 import { readFileSync } from 'node:fs'
 import { hear, sort, seal } from '../lib/sarvam.js'
-import { spend, visitor } from '../lib/limits.js'
+import { spend, visitor, afford } from '../lib/limits.js'
 import { worded } from '../src/lines.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
@@ -19,7 +19,8 @@ export async function POST(req) {
   if (!q || !/^audio\/(webm|mp4|ogg|wav)$/.test(type)) return new Response(null, { status: 400 })
   const audio = await req.arrayBuffer()
   if (audio.byteLength < 800 || audio.byteLength > 600_000) return new Response(null, { status: 413 })
-  if (!await spend('hear', [[visitor(req), 60], ['all', 400]])) return new Response(null, { status: 429 })
+  const seconds = Math.min(9.5, audio.byteLength / 4000) // the page records 32 kbit a second and stops after nine seconds; hearing costs 0.82 paise a second, sorting 0.4
+  if (!await spend('hear', [[visitor(req), 300], ['all', 1500]]) || !await afford(seconds * 0.82 + 0.4)) return new Response(null, { status: 429 })
   try {
     const said = (await hear(audio, type)).slice(0, 160)
     const pick = said ? await sort(q.say, q.replies, said) : null

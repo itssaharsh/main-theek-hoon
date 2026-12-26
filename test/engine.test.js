@@ -2,10 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { start, question, answer } from '../src/engine.js'
-import { HEARTS, begin, after, pick } from '../src/house.js'
+import { HEARTS, begin, after, strike, doors, pick } from '../src/house.js'
 import { clips, worded } from '../src/lines.js'
 import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
+import { spend, afford } from '../lib/limits.js'
 import { alike } from '../scripts/hear.mjs'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
@@ -15,7 +16,7 @@ const cases = read('cases.json'), talks = read('talks.json')
 function* games(round, state = start(round), keys = []) {
   if (state.end) { yield { ...state, keys }; return }
   const key = question(round, state).key
-  for (let i = 0; i < 4; i++) yield* games(round, answer(round, state, i).state, [...keys, key])
+  for (let i = 0; i < 4; i++) { const a = answer(round, state, i); yield* games(round, a.state, [...keys, key, ...(a.reply.react ? [key + '-' + (i + 1)] : [])]) }
 }
 
 test('there are cases to play', () => assert.ok(cases.length >= 3 && talks.length >= 1))
@@ -28,17 +29,18 @@ for (const c of cases) test(c.title + ': one way through, every other road close
     assert.ok(g.end.line.say, 'she has a last line')
     g.keys.forEach(k => asked.add(k))
     if (way) continue
-    assert.equal(g.end.quote.step, c.quote)
+    assert.equal(g.end.quote?.step, c.quote)
     closes.add(g.end.key)
   }
   assert.equal(closes.size, c.closes.length, 'every closing line can be reached')
-  assert.equal(asked.size, c.steps.reduce((n, s) => n + (s.asks?.length || 1), 0), 'every wording can be reached')
+  assert.equal(asked.size, c.steps.reduce((n, s) => n + (s.asks?.length || 1) + s.replies.filter(r => r.react).length, 0), 'every wording and every comeback can be reached')
   assert.ok(c.steps.every(s => s.replies.length === 4))
 })
 
 test('every floor has rounds, and each of them has every line in both languages', () => {
   const spoken = read('spoken.json'), floors = read('floors.json'), heard = new Set([...cases, ...talks].filter(r => spoken[r.id]).map(r => r.id))
-  assert.equal(floors.length, 7)
+  assert.equal(floors.length, 7); const all = floors.flatMap(f => f.rounds); assert.equal(new Set(all).size, all.length, 'a round lives on one floor only')
+  for (const f of floors) { const r = cases.find(c => c.id === f.rounds[0]); assert.ok(!r || r.steps.some(s => s.replies.some(x => x.react)), f.id + ': she reacts in the first game') }
   for (const id of floors.flatMap(f => f.rounds)) {
     const r = [...cases, ...talks].find(r => r.id === id); assert.ok(r && heard.has(id), id + ' has no recorded lines')
     assert.deepEqual(Object.keys(spoken[id]).sort(), clips(r).map(c => c.key).sort(), id)
@@ -74,6 +76,16 @@ test('the lowest floor: she asks again while there are hearts, and forgives when
   g = after(g, false, 6); assert.deepEqual(g, { floor: 6, hearts: 1, over: null })
   assert.equal(after(g, true, 6).over, 'forgiven'); assert.equal(after(g, false, 6).over, 'out'); assert.equal(HEARTS, 3)
 })
+test('at the door: a wrong guess costs a heart, the last one on the floor you were leaving', () => {
+  assert.deepEqual(strike({ floor: 3, hearts: 2, over: null }, 2), { floor: 3, hearts: 1, over: null })
+  assert.deepEqual(strike({ floor: 3, hearts: 1, over: null }, 2), { floor: 2, hearts: 0, over: 'out' })
+  assert.equal(strike({ floor: 6, hearts: 2, over: 'forgiven' }, 6).over, 'forgiven'); assert.deepEqual([...doors(0, 6)], [1, 3, 6])
+})
+test('the small lines are written and spoken for all three', () => {
+  const small = read('small.json'), spoken = read('spoken.json'), aloud = read('spoken-kabir.json').again
+  for (const id of ['again', 'm0']) { assert.deepEqual(Object.keys(small[id]).sort(), Object.keys(spoken[id]).sort()); for (const l of Object.values(small[id])) assert.ok(l.say && l.en) }
+  assert.deepEqual(Object.keys(aloud).filter(k => !k.startsWith('door')).sort(), Object.keys(small.kabir).sort())
+})
 test('a floor brings another round each time', () => {
   const seen = {}, got = []; for (let i = 0; i < 6; i++) { const r = pick(['a', 'b', 'c'], seen); got.push(r); seen[r] = (seen[r] || 0) + 1 }
   assert.equal(got.join(''), 'abcabc')
@@ -93,11 +105,18 @@ test('spoken words are kept as they were said', () => {
   assert.throws(() => answer(c, s, 4))
 })
 
-test('a finished game leaves its numbers and nothing else', () => {
-  assert.equal(mark({ n: 2, first: [3, 0], now: [7, 1], name: 'x' }), 'games/2_3_0_7_1_')
-  for (const bad of [undefined, {}, { n: 0, first: [1, 0], now: [1, 0] }, { n: 1, first: [8, 0], now: [1, 0] }, { n: 1, first: [1, 4], now: [1, 0] }, { n: 1, first: [1, '../x'], now: [1, 0] }, { n: 1.5, first: [1, 0], now: [1, 0] }]) assert.equal(mark(bad), null)
-  const s = sum(['games/1_3_0_3_0_a', 'games/1_4_0_4_0_b', 'games/2_3_0_7_1_c', 'games/2_4_0_4_0_d'])
-  assert.deepEqual([s['first games'], s['second games'], s['second game went further'], s['the same'], s['less far'], s['forgiven by Mummy'], s['floor reached, first game'], s['floor reached, second game']], [2, 2, 1, 1, 0, 1, 3.5, 5.5])
+test('a mark holds its numbers and nothing else', () => {
+  const id = '0b8f0a52-6a53-4f0e-9a43-1f2f4a0c9d11'
+  assert.equal(mark({ kind: 'games', is: [2, 1, 5, 0], id, name: 'x' }), 'games/2_1_5_0_' + id)
+  assert.equal(mark({ kind: 'again', is: [1, 5, 1], id }), 'again/1_5_1_' + id); assert.equal(mark({ kind: 'door', is: [3, 0, 1], id }), 'door/3_0_1_' + id)
+  for (const bad of [undefined, {}, { kind: 'games', is: [0, 1, 1, 0], id }, { kind: 'games', is: [1, 1, 8, 0], id }, { kind: 'games', is: [1, 1, 1], id }, { kind: 'games', is: [1, 1.5, 1, 0], id }, { kind: 'x', is: [1], id }, { kind: 'constructor', is: [], id }, { kind: 'again', is: [1, 1, 1], id: '../x' }]) assert.equal(mark(bad), null)
+  const s = sum(['games/1_1_3_0_a', 'games/1_1_4_0_b', 'games/2_3_7_1_c', 'again/1_3_1_d', 'again/1_4_0_e', 'again/2_4_1_f', 'door/1_0_1_g', 'door/3_1_0_h'])
+  assert.deepEqual([s['players who tried again after falling'], s['of them through the floor that sank them'], s['players who finished a game'], s['floor reached in the first game'], s['all finished games'], s['forgiven by Mummy'], s['guesses at the door'], s['of them heard right']], [2, 1, 2, 3.5, 3, 1, 2, 1])
+})
+test('the limits: so many for one visitor, and never more than 100 rupees a day', async () => {
+  for (const want of [true, true, false]) assert.equal(await spend('t', [['a', 2], ['all', 9]], 'day'), want)
+  assert.equal(await spend('t', [['b', 2], ['all', 9]], 'day'), true)
+  assert.deepEqual([await afford(6000), await afford(5000), await afford(3999.2), await afford(1)], [true, false, true, false])
 })
 
 test('the test bench knows the same line in other letters, and another line', () => {

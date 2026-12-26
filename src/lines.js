@@ -4,11 +4,13 @@ export function clips(round) {
   if (round.nodes) return Object.entries(round.nodes).flatMap(([k, n]) => [{ key: k, ...words(n) }, ...n.replies.map((r, i) => ({ key: k + '-' + (i + 1), ...words(r.react) })), ...(n.slow ? [{ key: k + '-slow', ...words(n.slow) }] : [])])
   return [
     ...round.steps.flatMap((s, i) => (s.asks || [s]).map((a, j) => ({ key: 'q' + (i + 1) + (s.asks ? '-' + (j + 1) : ''), ...words(a) }))),
-    ...round.steps[round.quote - 1].replies.map((r, i) => ({ key: 'said-' + round.quote + '-' + (i + 1), ...quote(r) })),
+    ...round.steps.flatMap((s, i) => s.replies.flatMap((r, j) => r.react ? [{ key: back(s, i, j), ...words(r.react) }] : [])),
+    ...(round.quote ? round.steps[round.quote - 1].replies.map((r, i) => ({ key: 'said-' + round.quote + '-' + (i + 1), ...quote(r) })) : []),
     ...round.closes.map((c, i) => ({ key: 'close-' + (i + 1), ...words(c) })),
     { key: 'won', ...words(round.won) }, { key: 'after', ...words(round.after) },
   ]
 }
+const back = (step, i, j) => 'q' + (i + 1) + (step.asks ? '-1' : '') + '-' + (j + 1) // her comeback to a reply; only questions with one wording have them
 const words = l => ({ say: l.say, en: l.en })
 export const quote = r => ({ say: 'Tumne kaha tha: “' + r.text + '”', en: 'You said: “' + (r.en || r.text) + '”' })
 export const clip = (lang, id, key, who) => 'voice/' + (who === 'kabir' ? 'kabir/' : '') + (lang === 'en' ? 'en/' : '') + id + '/' + key + '.mp3'
@@ -23,7 +25,7 @@ export function worded(round, forms) {
     replies: n.replies.map((r, i) => ({ ...reply('r-' + k + '-' + (i + 1), r), react: line(k + '-' + (i + 1), r.react) })),
   }])) }
   return { ...round,
-    steps: round.steps.map((s, i) => ({ ...line('q' + (i + 1), s), ...(s.asks && { asks: s.asks.map((a, j) => line('q' + (i + 1) + '-' + (j + 1), a)) }), replies: s.replies.map((r, j) => reply('r' + (i + 1) + '-' + (j + 1), r)) })),
+    steps: round.steps.map((s, i) => ({ ...line('q' + (i + 1), s), ...(s.asks && { asks: s.asks.map((a, j) => line('q' + (i + 1) + '-' + (j + 1), a)) }), replies: s.replies.map((r, j) => ({ ...reply('r' + (i + 1) + '-' + (j + 1), r), ...(r.react && { react: line(back(s, i, j), r.react) }) })) })),
     closes: round.closes.map((c, i) => line('close-' + (i + 1), c)), won: line('won', round.won), after: line('after', round.after),
   }
 }

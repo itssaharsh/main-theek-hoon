@@ -117,7 +117,7 @@
    "say": "Hasungi. Bechari ka koi chance nahi."
   },
   "r4-3": {
-   "say": "Pyaar se darwaza dikha dungi."
+   "say": "Pyaar se bahar ka raasta dikha dungi."
   },
   "r4-4": {
    "say": "Chai pilaungi. Kabhi main bhi wahin thi."
@@ -128,9 +128,6 @@
   "close-2": {
    "say": "Bharosa ki meri naa hogi? Pehle sawaal mein poochhne wali tum thi."
   },
-  "close-3": {
-   "say": "Pehle sawaal mein mere peeche tum thi. Darwaza khud dhoondhogi ya dikhaun?"
-  },
   "close-4": {
    "say": "Pehle sawaal mein dating nahi, phir bhi mere peeche. Woh 'bechari' kaun thi?"
   },
@@ -139,6 +136,9 @@
   },
   "after": {
    "say": "Relax. Us bechari ko maine haan bol diya tha."
+  },
+  "close-3": {
+   "say": "Pehle sawaal mein mere peeche tum padi thi. Bahar ka raasta khud dhoondhogi ya dikhaun?"
   }
  },
  "s4": {
@@ -186,6 +186,9 @@
   },
   "after": {
    "say": "Chalo, date pe. Jokes main sunaunga, tum bas hasna. Zor se."
+  },
+  "q2-3": {
+   "say": "Bill unko? Phir main dessert bhi lunga."
   }
  },
  "s24": {
@@ -209,6 +212,18 @@
   },
   "close-2": {
    "say": "Maine pyaar ka naam diya, tumne 'Alarm'. Kal subah paanch baje bajunga."
+  },
+  "q2": {
+   "say": "Aur woh kya hai, jisse tum har baar khush ho jaati ho?"
+  },
+  "q1-3": {
+   "say": "Chhipkali khud gayi thi. Tum kursi pe khadi thi."
+  },
+  "q2-1": {
+   "say": "Isliye paanchwi ring pe uthati ho?"
+  },
+  "q3-1": {
+   "say": "Aur tum roz snooze dabati ho."
   }
  },
  "s22": {
@@ -272,12 +287,12 @@
   },
   "close-2": {
    "say": "Lottery pe samundar kinare ghar. Arabpati bante hi mera birthday bhool gayi."
+  },
+  "q2": {
+   "say": "Aur kis baat se tum har baar khush ho jaati ho?"
   }
  },
  "s13": {
-  "q2": {
-   "say": "Wah. Aur tum kaunsi dish ki cooking class le sakti ho?"
-  },
   "r2-2": {
    "say": "Koi nahi. Kitchen ke ustaad toh tum ho."
   },
@@ -286,12 +301,15 @@
   },
   "after": {
    "say": "Aaj khana tum banaogi. Class shuru. Aur 'baat' meri wali honi chahiye."
+  },
+  "q2": {
+   "say": "Aur tum kaunsi dish doosron ko sikha sakti ho?"
+  },
+  "q1-3": {
+   "say": "Toh woh chor tum thi. Case band."
   }
  },
  "s14": {
-  "q1": {
-   "say": "Ek pyaara sa sawaal. Main keeda hota, toh kaunsa keeda hota?"
-  },
   "r1-3": {
    "say": "Madhumakkhi. Meethe ho, par dank bhi hai."
   },
@@ -310,28 +328,34 @@
   },
   "close-4": {
    "say": "Udne wala pehle rengta hi hai. Kal usi waqt tumne poocha: 'aur kitni der?'"
+  },
+  "q1": {
+   "say": "Kal tumne poocha tha, 'aur kitni der?' Yaad hai mujhe. Achha, main keeda hota, toh kaunsa keeda hota?"
   }
  },
  "s15": {
-  "q2": {
-   "say": "Haaye. Aur mujhe pet dena ho, toh kaunsa exotic jaanwar laogi?"
-  },
   "r2-1": {
    "say": "Panda! Seedha Cheen se mangwaungi."
   },
   "won": {
    "say": "Dobara? Theek hai. Par mug main rakhunga. Retirement tak kaam aayega."
+  },
+  "q2": {
+   "say": "Haaye. Aur mujhe paaltu jaanwar dena ho, toh kaunsa exotic wala laogi?"
+  },
+  "q2-2": {
+   "say": "Ek taang pe toh main subah se khada hoon."
   }
  },
  "a2": {
   "r2-3": {
    "say": "Nahi, main bhi tumhare jitni hi clueless."
+  },
+  "q5-4": {
+   "say": "Tum 'yaar' tab bolti ho, jab kuch chhupati ho."
   }
  },
  "s2": {
-  "q2": {
-   "say": "Raaste mein anjaan dekhti, toh kaunsa instrument bajane wala type lagta?"
-  },
   "r3-4": {
    "say": "Koi nahi. Main bahut gehri hoon."
   },
@@ -340,6 +364,9 @@
   },
   "close-2": {
    "say": "Pehchaan nahi paogi? Toh abhi tumhare saamne kaun baitha hai?"
+  },
+  "q2": {
+   "say": "Main raaste mein anjaan milta, toh kaunsa instrument bajane wala lagta?"
   }
  },
  "s23": {
@@ -380,6 +407,9 @@
  "b3": {
   "after": {
    "say": "Best gift ever, suna? Tumhare liye naya bununga. Dono taraf barabar."
+  },
+  "q4-1-4": {
+   "say": "Special toh main bhi hoon. Mujhe bhi almari mein rakhogi?"
   }
  },
  "s12": {
@@ -403,17 +433,20 @@
   },
   "close-2": {
    "say": "Gusse wala scene kal tha: 'main theek hoon'. Tum beech mein uth gayi."
+  },
+  "q1": {
+   "say": "Kal maine kaha tha, 'main theek hoon'. Tum match dekhne chali gayi. Theek hai. Mera sabse bada beige flag kya hai?"
   }
  },
  "s11": {
-  "q1": {
-   "say": "Chalo ek quiz khelte hain. Roman Empire ke baare mein kitni baar sochti ho?"
-  },
   "r3-3": {
    "say": "Jo tum khana banate waqt gungunate ho."
   },
   "won": {
    "say": "Toh kal sirf call bhooli thi, mujhe nahi? Chalo, maaf."
+  },
+  "q1": {
+   "say": "Kal lunch pe tumhara call nahi aaya. Koi baat nahi. Achha, ek quiz. Roman Empire ke baare mein kitni baar sochti ho?"
   }
  },
  "s5": {
@@ -487,6 +520,9 @@
   "r4-4": {
    "say": "Experience, Kabir. Tees saal ka experience.",
    "en": "Experience, Kabir. Thirty years of experience."
+  },
+  "q1-4": {
+   "say": "Tum toh chai ki bhi photo leti ho."
   }
  },
  "a4": {

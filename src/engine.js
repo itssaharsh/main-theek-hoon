@@ -32,7 +32,7 @@ export function answer(round, state, pick, said) {
     next.at = state.at + 1
   } else {
     const n = round.closes.findIndex(c => fits(c.when, list)) // the first that fits; the last one always does
-    next.end = { won: false, finisher: list.at(-1), quote: list[round.quote - 1], line: round.closes[n], key: 'close-' + (n + 1) }
+    next.end = { won: false, finisher: list.at(-1), quote: round.quote && list[round.quote - 1], line: round.closes[n], key: 'close-' + (n + 1) }
   }
   return { state: next, reply }
 }
