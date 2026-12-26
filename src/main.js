@@ -29,9 +29,10 @@ const keep = () => { try { localStorage.mth = JSON.stringify(kept) } catch {} }
 if (/^(hi|en)$/.test(url.get('lang'))) kept.lang = url.get('lang')
 if (url.has('open')) kept.reached = LOWEST // the link for judges: every floor is open
 
+const draw = (e, f) => { e.draw = f; f(); return e } // f writes e's text; it runs again when the language changes
 let W, game = begin(0), who = kept.who // who asks on this floor: riya, kabir or mummy
 const both = l => kept.lang === 'en' ? [l.en, ''] : [l.say ?? l.text ?? l.hi, l.en] // the big line and the small one under it
-const put = (id, l) => { const [a, b] = both(l); $(id).textContent = a; $(id + '-en').textContent = b }
+const put = (id, l) => draw($(id), () => { const [a, b] = both(l); $(id).textContent = a; $(id + '-en').textContent = b })
 const ENGLISH = ['s5'] // the rounds that Riya has recorded in English too; elsewhere the English words are heard in Hinglish
 const voiceOf = (id, key, by = who) => clip(by === 'riya' && ENGLISH.includes(id) ? kept.lang : 'hi', id, key, by)
 const floorName = f => both(f)[0], shortName = f => kept.lang === 'en' ? f.en.split(',')[0] : f.se
@@ -72,8 +73,8 @@ function trail(floor, won) { // a whole or a broken heart stays on every floor y
   for (const li of $('floors').children) if (floor == null) delete li.dataset.heart
   if (floor != null) $('floors').children[floor].dataset.heart = won ? 'kept' : 'broke'
 }
-let refresh = null // draws again what stands on the screen when the language changes in the middle of a round
-for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { kept.lang = b.dataset.lang; keep(); words(); refresh?.() }
+let refresh = null // draws the end card again when the language changes; everything in a round draws itself, see draw()
+for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { kept.lang = b.dataset.lang; keep(); words(); for (const e of document.querySelectorAll('#line, #replies *, #down')) e.draw?.(); refresh?.() }
 for (const b of document.querySelectorAll('[data-who]')) b.onclick = () => { if (playing) return; who = kept.who = b.dataset.who; keep(); words(); first() }
 
 // ---- one round
@@ -82,20 +83,18 @@ async function say(id, key, line) { put('line', line); await speak(voiceOf(id, k
 function choose(r, q, signal) { // shows the four replies, waits for one, and knows how long it took
   const box = $('replies'), order = [0, 1, 2, 3]; box.className = 'replies'
   for (let i = 3; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]] } // the way through must not have a fixed place
-  box.replaceChildren(...order.map((n, i) => { const b = el('button', 'reply'); b.style.setProperty('--i', i); b.append(el('span')); return b }))
-  const fill = () => order.forEach((n, i) => { box.children[i].firstChild.textContent = both(q.replies[n])[0] })
-  fill()
+  box.replaceChildren(...order.map((n, i) => { const b = el('button', 'reply'); b.style.setProperty('--i', i); b.append(el('span')); return draw(b, () => { b.firstChild.textContent = both(q.replies[n])[0] }) }))
   const mic = $('mic'); mic.hidden = deaf || !canHear(); mic.disabled = false; mic.className = 'mic'; $('mic-text').textContent = W.mic
   return new Promise(done => {
     const over = new AbortController(); let slow = null, busy = false
     const ask = () => { if (!over.signal.aborted) put('line', q) }
-    refresh = () => { fill(); ask() }; ask()
+    ask()
     signal?.addEventListener('abort', () => { clearTimeout(slow); over.abort() })
     if (q.slow) slow = setTimeout(() => say(r.id, q.key + '-slow', q.slow).then(ask), SLOW)
     const take = (i, heard) => {
-      clearTimeout(slow); hush(); over.abort(); noise('pick', 0.5); mic.disabled = true; refresh = null
+      clearTimeout(slow); hush(); over.abort(); noise('pick', 0.5); mic.disabled = true
       const b = box.children[i]
-      if (heard) b.firstChild.textContent = '“' + heard.said + '”'
+      if (heard) b.draw = null, b.firstChild.textContent = '“' + heard.said + '”'
       box.classList.add('done'); b.classList.add('picked'); for (const x of box.children) x.disabled = true
       done({ pick: order[i], ...heard })
     }
@@ -130,7 +129,7 @@ function choose(r, q, signal) { // shows the four replies, waits for one, and kn
 }
 let again = 0, deaf = false
 
-const slip = (l, note) => { const b = el('blockquote', '', both(l)[0]); b.append(el('small', '', note)); return b }
+const slip = (l, note) => { const b = el('blockquote'); return draw(b, () => b.replaceChildren(both(l)[0], el('small', '', note()))) }
 const about = l => W.said + ': “' + both(l)[0] + '”'
 
 async function play(r, signal) {
@@ -154,13 +153,13 @@ async function play(r, signal) {
   }
   const { won, quote: first, finisher, line, key } = state.end, slips = $('replies'), read = r.nodes ? own : !won && first; show('mic', false); slips.replaceChildren(); slips.className = 'quotes'
   if (read) {
-    slips.append(slip(read, W.question(read.step)))
+    slips.append(slip(read, () => W.question(read.step)))
     const l = quote(read)
     put('line', l); await live(speak(read.spoken ? await live(soon(quoted)) : voiceOf(r.id, 'said-' + read.step + '-' + (read.pick + 1)), both(l)[0]))
     if (r.nodes) { const k = won ? 'won' : 'lost'; await live(say(SMALL(), k, small(k))) } // the first round of all remembers what you said, won or lost
     await live(wait(350))
   }
-  if (read?.step !== finisher.step) slips.append(slip(finisher, won ? W.saved : W.question(finisher.step)))
+  if (read?.step !== finisher.step) slips.append(slip(finisher, () => won ? W.saved : W.question(finisher.step)))
   if (line) await live(say(r.id, key, joke = line))
   return { won, joke, about: first || finisher, who, round: r.id }
 }
@@ -172,7 +171,7 @@ async function room(floor, id) { // you come into this floor's room; the round t
   kept.seen[r.id] = (kept.seen[r.id] || 0) + 1; keep()
   $('wide').srcset = 'floors/' + f.id + '-wide.webp'; $('tall').src = 'floors/' + f.id + '-tall.webp'
   await Promise.race([$('tall').decode().catch(() => {}), wait(1500)]) // the room is lit when you come in
-  if ($('talk').hidden) await walk(floor, () => { words(); hearts(game.hearts); $('line').textContent = $('line-en').textContent = ''; $('replies').replaceChildren(); show('mic', false); show('down', false); screen('talk') })?.updateCallbackDone
+  if ($('talk').hidden) await walk(floor, () => { words(); hearts(game.hearts); $('line').draw = null; $('line').textContent = $('line-en').textContent = ''; $('replies').replaceChildren(); show('mic', false); show('down', false); screen('talk') })?.updateCallbackDone
   return r
 }
 function ready(floor, from) { // the next room and its first line are fetched while she has the last word
@@ -180,11 +179,11 @@ function ready(floor, from) { // the next room and its first line are fetched wh
   new Image().src = $('tall').currentSrc.replace(floors[from].id, floors[floor].id); load(voiceOf(id, round(id, by).start || 'q1', by))
 }
 async function turn(r, end, label) { // the button down; as long as you stay, she has one more thing to say
-  $('down').textContent = label; show('down')
+  draw($('down'), () => { $('down').textContent = W[label] }); show('down')
   const go = new Promise(ok => { $('down').onclick = ok })
   await Promise.race([go, wait(end.won ? 300 : 900)])
   if (r.after) say(r.id, 'after', r.after)
-  await go; hush(); refresh = null; show('down', false)
+  await go; hush(); show('down', false)
 }
 async function door() { // null when her line cannot be heard: nobody loses a heart to a slow line. When you leave she says one thing, always in the same words; only her voice tells how she means it
   const fine = Math.random() < 0.5, key = 'door-' + ((fine ? 1 : 3) + Math.floor(Math.random() * 2)), box = $('replies'), tell = () => say(SMALL(), key, small(key))
@@ -192,10 +191,8 @@ async function door() { // null when her line cannot be heard: nobody loses a he
   if (!await soon(load(voiceOf(SMALL(), key)))) return null
   await tell()
   const leave = await new Promise(done => {
-    box.replaceChildren(...['leave', 'stay', 'hear'].map((k, i) => { const b = el('button', i < 2 ? 'reply' : 'soft', W[k]); b.id = i < 2 ? '' : k; b.style.setProperty('--i', i); b.onclick = i < 2 ? () => done(!i) : tell; return b }))
-    refresh = () => { put('line', small(key)); ['leave', 'stay', 'hear'].forEach((k, i) => { box.children[i].textContent = W[k] }) }; refresh()
-  })
-  hush(); noise('pick', 0.5); refresh = null; for (const b of box.children) b.disabled = true
+    box.replaceChildren(...['leave', 'stay', 'hear'].map((k, i) => { const b = el('button', i < 2 ? 'reply' : 'soft'); draw(b, () => { b.textContent = W[k] }); b.id = i < 2 ? '' : k; b.style.setProperty('--i', i); b.onclick = i < 2 ? () => done(!i) : tell; return b }))  })
+  hush(); noise('pick', 0.5); for (const b of box.children) b.disabled = true
   box.classList.add('done'); box.children[leave ? 0 : 1].classList.add('picked')
   const right = leave === fine, k = (fine ? 'fine-' : 'not-') + (right ? 'right' : 'wrong'), said = leave ? 'leave' : 'stay'
   tally('door', [{ riya: 1, kabir: 2, mummy: 3 }[who], +fine, +right])
@@ -207,8 +204,8 @@ async function visit() { // the last heart is broken: you fall through the house
   $('world').classList.add('fall'); lookAt(LOWEST); for (const ms of [0, 550, 1050]) setTimeout(() => noise('drop', 0.5), ms)
   await wait(1900); $('world').classList.remove('fall')
   const r = await room(LOWEST, pick(floors[LOWEST].rounds, kept.seen)), off = new AbortController(); show('skip')
-  const end = await Promise.race([play(r, off.signal), new Promise(ok => { $('skip').onclick = () => { off.abort(); hush(); ok(null) } })]); show('skip', false); refresh = null
-  let last = end; if (end) { await turn(r, end, DOOR ? W.up : W.result); const d = DOOR && await door(); if (d) { last = d; await d.tell(); await wait(400) } }
+  const end = await Promise.race([play(r, off.signal), new Promise(ok => { $('skip').onclick = () => { off.abort(); hush(); ok(null) } })]); show('skip', false)
+  let last = end; if (end) { await turn(r, end, DOOR ? 'up' : 'result'); const d = DOOR && await door(); if (d) { last = d; await d.tell(); await wait(400) } }
   game = { ...game, floor }; return last
 }
 
@@ -224,8 +221,8 @@ async function descend(floor, lost) { // lost: the round that broke the last hea
     trail(was, end.won); game = after(game, end.won, LOWEST); hearts(game.hearts, !end.won); noise(end.won ? 'hearts' : 'sting')
     const falls = () => game.over === 'out' && was < LOWEST
     if (falls() || game.floor !== was) ready(falls() ? LOWEST : game.floor, was)
-    $('replies').append(el('p', end.won ? 'kept' : 'lost', end.won ? W.kept : W.lost))
-    await turn(r, end, falls() ? W.fall : game.over ? W.result : game.floor === was ? W.retry : W.down)
+    const p = el('p', end.won ? 'kept' : 'lost'); $('replies').append(draw(p, () => { p.textContent = end.won ? W.kept : W.lost }))
+    await turn(r, end, falls() ? 'fall' : game.over ? 'result' : game.floor === was ? 'retry' : 'down')
     if (says.has(was) && (game.over === 'forgiven' || game.floor !== was)) {
       const d = await door()
       if (d && !d.won) { game = strike(game, was); hearts(game.hearts, true); noise('sting'); if (game.over === 'out') { end = { ...d, round: r.id }; trail(was, false) } }
@@ -258,7 +255,7 @@ function card(end, mummy) { // her last line stands large, what you said small u
     const p = li.querySelector('img')?.cloneNode() || el('span'); p.loading = 'eager'; p.className = i === game.floor ? 'last' : li.dataset.heart ? 'lit' : ''; return p
   }))
   $('end-where').textContent = won ? '' : W.reached(shortName(f)); $('end-hearts').textContent = won ? W.left(game.hearts) : ''
-  $('end-quotes').replaceChildren(...[end, mummy].filter(Boolean).map(e => { const b = slip(e.joke, about(e.about)); b.prepend(el('b', '', NAME[e.who])); return b }))
+  $('end-quotes').replaceChildren(...[end, mummy].filter(Boolean).map(e => { const b = slip(e.joke, () => about(e.about)); b.prepend(el('b', '', NAME[e.who])); return b }))
   $('again').textContent = won ? W.again : W.from(shortName(f)); $('again').onclick = () => won ? enter(0) : enter(game.floor, end.round)
   $('share').onclick = async () => {
     const text = won ? W.bragWon : W.brag(NAME[end.who], both(end.joke)[0], shortName(f)), link = location.origin + location.pathname
