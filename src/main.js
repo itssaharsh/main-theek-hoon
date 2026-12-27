@@ -161,10 +161,10 @@ async function play(r, signal) {
       quoted = fetch('api/quote', { method: 'POST', body: JSON.stringify({ said, seal, who, lang: kept.lang }) }).then(x => x.ok ? x.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null)
     }
     await live(wait(420))
-    if (a.reply.react) await live(say(r.id, q.key + '-' + (pick + 1), joke = a.reply.react))
+    if (a.reply.react) { if (a.reply.outcome !== 'heart') pose(2); await live(say(r.id, q.key + '-' + (pick + 1), joke = a.reply.react)) }
     else if (!state.end) { noise('tick', 0.6); await live(wait(300)) }
   }
-  const { won, quote: first, finisher, line, key } = state.end, slips = $('replies'), read = r.nodes ? own : !won && first; show('mic', false); slips.replaceChildren(); slips.className = 'quotes'
+  const { won, quote: first, finisher, line, key } = state.end, slips = $('replies'), read = r.nodes ? own : !won && first; show('mic', false); slips.replaceChildren(); slips.className = 'quotes'; if (!won) pose(2)
   if (read) {
     slips.append(slip(read, () => W.question(read.step)))
     const l = quote(read)
@@ -192,7 +192,7 @@ async function duel(heard, r, signal, live) {
       await live(say(SMALL(), k, l)); return { won, joke: pair || l, about, who, round: r.id }
     }
     const t = round(heard.trap), l = x ? filled(t.line, x, y) : { say: rest(t.line), en: rest({ say: t.line.en }) }, q = { ...t.nodes.n1, key: 'n1' }
-    used.push(t.id); for (const c of clips(t)) load(voiceOf(t.id, c.key))
+    pose(2); used.push(t.id); for (const c of clips(t)) load(voiceOf(t.id, c.key))
     put('line', l); if (own) await live(speak(own, x.say)); if (rest(t.line)) await live(speak(voiceOf(t.id, 'line'), rest(t.line)))
     await live(say(t.id, 'n1', q))
     heard = await live(choose(t, q, signal, n + 1 === DEPTH()))
@@ -212,15 +212,19 @@ async function room(floor, id) { // you come into this floor's room; the round t
   kept.seen[r.id] = (kept.seen[r.id] || 0) + 1; keep(); await light(floor)
   return r
 }
+// Somebody stands in the room, always still. 1: with the back to you, 2: turned round, 0: gone, only the room. A floor without such pictures ("figure" in floors.json) shows its room.
+const side = () => $('tall').currentSrc.includes('-wide') ? '-wide.webp' : '-tall.webp', shot = (floor, n, by = who) => 'floors/' + floors[floor].id + (n && floors[floor].figure?.includes(by) ? '-' + by + '-' + n : '')
+function pose(n, floor = game.floor) { const s = shot(floor, n); if ($('tall').getAttribute('src') !== s + '-tall.webp') { $('wide').srcset = s + '-wide.webp'; $('tall').src = s + '-tall.webp' } }
+let ahead = [] // the next pictures of this room wait ready, so that the cut has no gap
 async function light(floor) {
-  const f = floors[floor]
-  $('wide').srcset = 'floors/' + f.id + '-wide.webp'; $('tall').src = 'floors/' + f.id + '-tall.webp'
+  pose(1, floor)
   await Promise.race([$('tall').decode().catch(() => {}), wait(1500)]) // the room is lit when you come in
+  ahead = [2, 0].map(n => { const i = new Image(); i.src = shot(floor, n) + side(); i.decode().catch(() => {}); return i })
   if ($('talk').hidden) await walk(floor, () => { words(); hearts(game.hearts); $('line').draw = null; $('line').textContent = $('line-en').textContent = ''; $('replies').replaceChildren(); show('mic', false); show('down', false); screen('talk') })?.updateCallbackDone
 }
 function ready(floor, from) { // the next room and its first line are fetched while she has the last word
   const id = pick(floors[floor].rounds, kept.seen), by = asks(floor)
-  new Image().src = $('tall').currentSrc.replace(floors[from].id, floors[floor].id); load(voiceOf(id, round(id, by).start || 'q1', by))
+  new Image().src = shot(floor, 1, by) + side(); load(voiceOf(id, round(id, by).start || 'q1', by))
 }
 async function turn(r, end, label) { // the button down; as long as you stay, she has one more thing to say
   draw($('down'), () => { $('down').textContent = W[label] }); show('down')
@@ -262,7 +266,7 @@ async function descend(floor, lost) { // lost: the round that broke the last hea
     const was = game.floor, r = await room(was, lost); kept.reached = Math.max(kept.reached, was); keep()
     let end = await play(r)
     if (lost) tally('again', [was + 1, +end.won]); lost = null
-    trail(was, end.won); game = after(game, end.won, LOWEST); hearts(game.hearts, !end.won); noise(end.won ? 'hearts' : 'sting')
+    pose(end.won ? 1 : 0); trail(was, end.won); game = after(game, end.won, LOWEST); hearts(game.hearts, !end.won); noise(end.won ? 'hearts' : 'sting')
     const falls = () => game.over === 'out' && was < LOWEST
     if (falls() || game.floor !== was) ready(falls() ? LOWEST : game.floor, was)
     const p = el('p', end.won ? 'kept' : 'lost'); $('replies').append(draw(p, () => { p.textContent = end.won ? W.kept : W.lost }))
@@ -293,7 +297,7 @@ function send() { // sent twice is counted once, see api/count.js
 
 function card(end, mummy) { // her last line stands large, what you said small under it; then Mummy's
   const won = game.over === 'forgiven', f = floors[game.floor]
-  $('end-picture').src = 'floors/' + f.id + ($('tall').currentSrc.includes('-wide') ? '-wide' : '-tall') + '.webp'; $('end-big').textContent = won ? W.forgiven : game.floor + 1; $('end-big').className = won ? 'big words' : 'big'
+  $('end-picture').src = shot(game.floor, 0) + side(); $('end-big').textContent = won ? W.forgiven : game.floor + 1; $('end-big').className = won ? 'big words' : 'big'
   $('end-house').replaceChildren(...[...$('floors').children].map((li, i) => { // the house, small: lit where you were
     const p = li.querySelector('img')?.cloneNode() || el('span'); p.loading = 'eager'; p.className = i === game.floor ? 'last' : li.dataset.heart ? 'lit' : ''; return p
   }))
