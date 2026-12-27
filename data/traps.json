@@ -2385,59 +2385,6 @@
   }
  },
  {
-  "id": "u-soch-ke",
-  "when": "a quick, short, odd or filmy answer",
-  "line": {
-   "say": "'{x}.' Soch ke bola, toh taiyaari thi. Bina soche bola, toh dhyaan kahin aur tha.",
-   "en": "'{x}.' If you thought first, it was rehearsed. If you did not, your mind was somewhere else."
-  },
-  "start": "n1",
-  "nodes": {
-   "n1": {
-    "say": "Dono mein se kya tha?",
-    "en": "Which of the two was it?",
-    "replies": [
-     {
-      "text": "Muh se nikla. Par dil se hoke aaya.",
-      "en": "It slipped out. But it came through the heart.",
-      "outcome": "heart",
-      "react": {
-       "say": "Dil ke raaste aaya? Tabhi thoda late tha. Maan liya.",
-       "en": "It came by way of the heart? That is why it was a little late. Accepted."
-      }
-     },
-     {
-      "text": "Soch ke.",
-      "en": "I thought first.",
-      "outcome": "hole",
-      "react": {
-       "say": "Soch ke? Sach ke liye toh sochna nahi padta.",
-       "en": "You thought first? The truth does not need any thinking."
-      }
-     },
-     {
-      "text": "Muh se nikal gaya.",
-      "en": "It just slipped out.",
-      "outcome": "hole",
-      "react": {
-       "say": "Achha. Toh jo andar reh gaya, woh kya hai?",
-       "en": "Oh. Then what is the part that stayed inside?"
-      }
-     },
-     {
-      "text": "Dono.",
-      "en": "Both.",
-      "outcome": "hole",
-      "react": {
-       "say": "Dono? Ek muh hai, do raaste kaise?",
-       "en": "Both? One mouth, so how two routes?"
-      }
-     }
-    ]
-   }
-  }
- },
- {
   "id": "u-meri-jagah",
   "when": "an excuse: work, traffic, the boss, somebody else is to blame; or a refusal, something she cannot like",
   "line": {

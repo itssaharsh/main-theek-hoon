@@ -1,8 +1,8 @@
 {
  "sabse-sundar": {
   "n1": {
-   "say": "Sach batao. Main duniya ka sabse handsome ladka hoon na?",
-   "en": "Tell me the truth. I am the most handsome guy in the world, right?"
+   "say": "Ek baat batao. Duniya ka sabse handsome ladka main hi hoon na?",
+   "en": "Tell me something. The most handsome guy in the world is me, right?"
   },
   "n2": {
    "say": "Toh tumne duniya ke saare ladke dekh liye hain?",
@@ -20,7 +20,8 @@
    "en": "Nice try. Now number two to nine. Are they Papa too?"
   },
   "n2b-3": {
-   "say": "Das ke das main? Toh number saat wala mujhse zyada cute kyun hai? Mazaak hai. Aao."
+   "say": "Das ke das main? Toh number saat wala mujhse zyada fit kyun hai? Mazaak hai. Aao.",
+   "en": "All ten are me? Then why is number seven fitter than me? Joking. Come here."
   },
   "n2b-4": {
    "say": "SMILE yaad hai? Maine daadhi hatayi thi, tumne poocha tha, 'light change ki kya?'",
@@ -73,13 +74,22 @@
    "say": "Chehra? Bilkul nahi. Museum mein rakhungi."
   },
   "q4": {
-   "say": "Kitni samajhdaar. Aur kabhi sirf maze ke liye jhooth bola hai?"
+   "say": "Samajhdaar ho. Aur kabhi sirf maze ke liye jhooth bola hai?",
+   "en": "Sensible. And have you ever lied just for fun?"
   },
   "r4-4": {
    "say": "Bachpan mein. Ab sudhar gayi hoon."
   },
   "r5-1": {
    "say": "Tareef sach thi! Doosri baat wapas leti hoon."
+  },
+  "q1": {
+   "say": "Mere chehre mein sabse achha kya hai?",
+   "en": "What is the best part of my face?"
+  },
+  "q2": {
+   "say": "Achha. Aur mujhme ek cheez badal sako, toh?",
+   "en": "Okay. And if you could change one thing about me?"
   }
  },
  "b2": {
@@ -139,11 +149,16 @@
   },
   "close-3": {
    "say": "Pehle sawaal mein mere peeche tum padi thi. Bahar ka raasta khud dhoondhogi ya dikhaun?"
+  },
+  "q2": {
+   "say": "Achha jawaab hai. Aur pehli baar mujhe dekha tha, toh kya socha tha?",
+   "en": "Good answer. And what did you think when you first saw me?"
   }
  },
  "s4": {
   "q2": {
-   "say": "Aww. Aur main kahun, toh mujhe chhod dogi?"
+   "say": "Hmm. Aur main kahun, toh mujhe chhod dogi?",
+   "en": "Hmm. And if I asked you to, would you leave me?"
   },
   "r2-3": {
    "say": "Pehle poochhungi, khaana khaya tumne?"
@@ -154,6 +169,14 @@
   },
   "q4": {
    "say": "Toh kal raat neend mein kiska naam badbada rahi thi?"
+  },
+  "q1": {
+   "say": "'Raat bhar neend nahi aayi.' Achha message tha. Waise, tumhari rag-rag kaun jaanta hai?",
+   "en": "'Couldn't sleep all night.' Good message. By the way, who knows you through and through?"
+  },
+  "q3": {
+   "say": "Ek insaan batao jisse mujhe jealous hona chahiye. Aur kyun?",
+   "en": "Name one person I should be jealous of. And why?"
   }
  },
  "s3": {
@@ -228,7 +251,8 @@
  },
  "s22": {
   "q1": {
-   "say": "Batao na, soulmate mein kya dhoondhti ho?"
+   "say": "Ek baat batao. Soulmate mein kya dhoondhti ho?",
+   "en": "Tell me something. What do you look for in a soulmate?"
   },
   "q3": {
    "say": "Noted. Aur lottery lage toh mere birthday pe kya dogi?"
@@ -237,7 +261,8 @@
    "say": "Car! Main chalaungi, tum aaram se baithna."
   },
   "q4": {
-   "say": "So sweet. Aur khud ko kaise describe karogi?"
+   "say": "Dil bada hai tumhara. Aur khud ko kaise describe karogi?",
+   "en": "You have a big heart. And how would you describe yourself?"
   },
   "r4-1": {
    "say": "Simple si ladki. Zyada demand nahi karti.",
@@ -255,12 +280,24 @@
   },
   "close-3": {
    "say": "Dene wali? Mere birthday ka gift bhi tumne khud ko de diya."
+  },
+  "won": {
+   "say": "Wah. Ginti bilkul sahi. Itni imaandaari kaafi hai.",
+   "en": "Wow. The count is exactly right. That much honesty will do."
   }
  },
  "a1": {
   "r3-4": {
    "say": "Paani? Kabir, Shanti toh plastic hai.",
    "en": "Water? Kabir, Shanti is plastic."
+  },
+  "q3": {
+   "say": "Badhiya. Aur paani kitna diya?",
+   "en": "Good. And how much water did you give?"
+  },
+  "q5": {
+   "say": "Tumhara secret kya hai? Group mein daalna hai.",
+   "en": "What is your secret? It is going in the group."
   }
  },
  "s21": {
@@ -330,7 +367,12 @@
    "say": "Udne wala pehle rengta hi hai. Kal usi waqt tumne poocha: 'aur kitni der?'"
   },
   "q1": {
-   "say": "Kal tumne poocha tha, 'aur kitni der?' Yaad hai mujhe. Achha, main keeda hota, toh kaunsa keeda hota?"
+   "say": "Kal tumne poocha tha, 'aur kitni der?' Yaad hai mujhe. Achha, Instagram wala sawaal. Main keeda hota, toh kaunsa keeda hota?",
+   "en": "Yesterday you asked me, 'how much longer?' I remember. So, one from Instagram. If I were a bug, which bug would I be?"
+  },
+  "q2": {
+   "say": "Achha, kal main kya pehnu? Tum chuno.",
+   "en": "Okay, what should I wear tomorrow? You choose."
   }
  },
  "s15": {
@@ -341,10 +383,15 @@
    "say": "Dobara? Theek hai. Par mug main rakhunga. Retirement tak kaam aayega."
   },
   "q2": {
-   "say": "Haaye. Aur mujhe paaltu jaanwar dena ho, toh kaunsa exotic wala laogi?"
+   "say": "Achha. Aur mujhe paaltu jaanwar dena ho, toh kaunsa exotic wala laogi?",
+   "en": "Okay. And if you gave me a pet, which exotic animal would it be?"
   },
   "q2-2": {
    "say": "Ek taang pe toh main subah se khada hoon."
+  },
+  "q1": {
+   "say": "'Happy Retirement' wala mug achha hai. Ab aasaan sawaal. Kaunsa phool dekh ke meri yaad aati hai?",
+   "en": "The 'Happy Retirement' mug is nice. Now, easy questions. Which flower reminds you of me?"
   }
  },
  "a2": {
@@ -353,6 +400,10 @@
   },
   "q5-4": {
    "say": "Tum 'yaar' tab bolti ho, jab kuch chhupati ho."
+  },
+  "won": {
+   "say": "Arre yaar. Matlab sirf maine dekh liya?",
+   "en": "Oh man. So only I watched ahead?"
   }
  },
  "s2": {
@@ -367,6 +418,10 @@
   },
   "q2": {
    "say": "Main raaste mein anjaan milta, toh kaunsa instrument bajane wala lagta?"
+  },
+  "q3": {
+   "say": "Theek hai. Tumhari rag-rag kaun jaanta hai?",
+   "en": "All right. Who knows you through and through?"
   }
  },
  "s23": {
@@ -470,11 +525,20 @@
   },
   "close-6": {
    "say": "Toh tum bhi meri dost hoti. Circus mein tumhara role kya hai?"
+  },
+  "q4": {
+   "say": "Chalega. Achha, bachpan mein saath hote, toh hum dost hote?",
+   "en": "Fair enough. Okay, if we'd been kids together, would we have been friends?"
+  },
+  "won": {
+   "say": "Arre, meri line chura li. Welcome to the group.",
+   "en": "Hey, you stole my line. Welcome to the group."
   }
  },
  "b4": {
   "q2": {
-   "say": "Aww. Main toh kal gyarah baje so gaya. Tum kab soyi?"
+   "say": "Achha hai. Main toh kal gyarah baje so gaya. Tum kab soyi?",
+   "en": "Good. I was asleep by eleven last night. When did you sleep?"
   },
   "q3": {
    "say": "Main toh kabhi kabhi raat ko purani photos scroll karta hoon. Tum?"
@@ -538,6 +602,10 @@
   },
   "won": {
    "say": "Pata hai. Mummy ke phone ki ting se main bhi jaag gaya."
+  },
+  "q4": {
+   "say": "Kal raat neend theek se aayi?",
+   "en": "Did you sleep well last night?"
   }
  },
  "b1": {
@@ -907,6 +975,422 @@
   },
   "n1-4": {
    "say": "Phas gayi, aur maan bhi liya. Itni imaandari pe chhod diya."
+  }
+ },
+ "n9": {
+  "q1": {
+   "say": "Tumhari ghadi kitni halki hai na. Aaj kitne kadam chali tum?"
+  },
+  "close-2": {
+   "say": "Ghadi subah se mere haath mein hai. Das hazaar chala main, dukhe tumhare pair?"
+  },
+  "won": {
+   "say": "Arre, dekh liya? Achha, wapas nahi milegi. Mujhpe achhi lagti hai."
+  }
+ },
+ "n19": {
+  "r1-1": {
+   "say": "Kaise bhool sakti hoon?"
+  },
+  "r1-3": {
+   "say": "Roz yaad karti hoon."
+  },
+  "q2": {
+   "say": "Achha. Aur nibha bhi rahi ho?"
+  },
+  "q2-2": {
+   "say": "Mujhe? Mujhe lagta hai tum aaram se baithi ho."
+  },
+  "r2-3": {
+   "say": "Bilkul. Ek din bhi nahi bhooli."
+  },
+  "r2-4": {
+   "say": "Usi ke liye toh jeeti hoon."
+  },
+  "r3-1": {
+   "say": "Hamesha tumhare saath rahungi."
+  },
+  "r3-2": {
+   "say": "Tumse kabhi jhooth nahi bolungi."
+  },
+  "r3-3": {
+   "say": "Tumhe hamesha khush rakhungi."
+  },
+  "r3-4": {
+   "say": "Bhool gayi. Bolo, abhi poora karti hoon."
+  },
+  "close-1": {
+   "say": "'Kabhi jhooth nahi'? Vaada tha, yeh purana cooler neeche le jaogi. Tum usi pe baithi ho."
+  },
+  "close-2": {
+   "say": "Hawa aisi hi thi, cooler bhi yahi tha. Vaada tha, isko neeche le jaogi. Baithi ho uspe."
+  },
+  "close-3": {
+   "say": "Roz yaad karti ho? Vaada tha, yeh cooler neeche le jaogi. Roz isi pe baithti ho."
+  },
+  "close-4": {
+   "say": "Dil pe likha hai? Vaada tha, yeh cooler neeche le jaogi. Uspe bhi likha hai, dhool mein."
+  },
+  "close-5": {
+   "say": "Vaada tha, yeh purana cooler neeche le jaogi. Tum abhi usi pe baithi ho."
+  },
+  "won": {
+   "say": "Yeh cooler neeche le jaana tha. Ek saal se. Chalo, ek taraf main pakadta hoon."
+  }
+ },
+ "n13": {
+  "n1-1": {
+   "say": "Police? Pehle MUJHE phone nahi karogi? Main neeche doodh lene gaya tha."
+  },
+  "n1": {
+   "say": "Socho main ek din achanak gum ho jaun. Sabse pehle kya karogi?"
+  },
+  "r-n1-2": {
+   "say": "Tumhe phone karungi. Sau baar!"
+  },
+  "r-n1-3": {
+   "say": "Ro dungi. Sach mein."
+  },
+  "r-n1-4": {
+   "say": "Tumhara charger chhupa dungi. Khud aa jaoge."
+  },
+  "n1-4": {
+   "say": "Charger? Achha. Haan, ek ghante mein ghar pe hota."
+  },
+  "n2-slow": {
+   "say": "Yaad aa raha hai? Main tab tak chai pi leta hoon."
+  },
+  "r-n2-2": {
+   "say": "Kuch bhi pehno, achhe lagte ho.",
+   "en": "You look good in anything."
+  },
+  "n2-2": {
+   "say": "Poster pe 'kuch bhi' likhogi? Aadha sheher aa jaayega."
+  },
+  "r-n2-4": {
+   "say": "Kapde nahi pata. Hansi se pehchaan lungi."
+  },
+  "n2b": {
+   "say": "Police poochegi, 'aakhri baar dono ne kya baat ki thi?' Kya bologi?"
+  },
+  "n2b-2": {
+   "say": "SIR? Main gum hoon, aur tum police se privacy maang rahi ho?"
+  },
+  "n2b-4": {
+   "say": "Achha jawaab. Case band. Main mil gaya. Doodh bhi le aaya."
+  }
+ },
+ "n7": {
+  "r1-1": {
+   "say": "Haan. Socha tum thake hoge."
+  },
+  "q2-4": {
+   "say": "Mujhe? Main toh kone gadde ke neeche thoons deta hoon."
+  },
+  "after": {
+   "say": "Mummy khush hain. Bolin, 'kaam mein kitni doobi rehti hai.' Game ka kaunsa level tha?",
+   "en": "She's happy. She said, 'She's so deep in her work.' Which level of the game were you on?"
+  }
+ },
+ "n14": {
+  "n1": {
+   "say": "Sach batao. Main neend mein kharrate leta hoon?"
+  },
+  "n1-2": {
+   "say": "CUTE wale? Matlab leta hoon!"
+  },
+  "r-n1-3": {
+   "say": "Pata nahi. Main toh turant so jaati hoon."
+  },
+  "r-n1-4": {
+   "say": "Haan. Kharrate na aayein toh main jaag jaati hoon."
+  },
+  "n1-4": {
+   "say": "Jaag jaati ho? Check karne ke liye? Yeh kaafi romantic hai."
+  },
+  "r-n2-2": {
+   "say": "Tumhare liye laayi thi. Surprise!"
+  },
+  "r-n2-4": {
+   "say": "Mere. Ek hi lagati hoon. Doosra kaan tumhara."
+  },
+  "n2b": {
+   "say": "Theek hai. Awaaz nikaal ke dikhao. Kaise leta hoon?"
+  },
+  "n3-1": {
+   "say": "Mere sapne mein bhi tum bas 'karwat le lo' bolti ho?"
+  },
+  "r-n3-2": {
+   "say": "Machhar tha. Tumhe bacha rahi thi."
+  },
+  "n2-4": {
+   "say": "Ek hi? Taaki main bulaun toh suno? Achha. Good night."
+  }
+ },
+ "n20": {
+  "r1-2": {
+   "say": "Aur kaun? Neend mein bhi khayal rakhti hoon."
+  },
+  "r1-3": {
+   "say": "Haan. Do baje uthi, sirf isliye."
+  },
+  "q3": {
+   "say": "Itna khayal? Aur subah wapas kisne chalaya?"
+  },
+  "close-3": {
+   "say": "Do baje uthi? Light gayi thi. Bijli ghar tak gayi thi kya?"
+  },
+  "won": {
+   "say": "Haan, light gayi thi. Ek second ke liye mujhe bhi laga, tum thi."
+  },
+  "after": {
+   "say": "Waise subah kambal mere upar tha. Dono taraf se daba hua. Woh tum thi?"
+  },
+  "q2": {
+   "say": "Achha? Andhere mein switch mil gaya?"
+  }
+ },
+ "n3": {
+  "q1": {
+   "say": "Moti ke doctor ke chakkar mein thak gaya. Arre, cake khatam? Moti ne khaya na?"
+  },
+  "r1-4": {
+   "say": "Shayad. Main toh dekh hi nahi rahi thi."
+  },
+  "q2-3": {
+   "say": "Moti ne sorry bol diya? Tum abhi tak seekh rahi ho."
+  },
+  "close-4": {
+   "say": "Nahi daantunga. Moti kal tak doctor ke paas hai. Toh yeh 'chhota' kaun hai?"
+  },
+  "close-5": {
+   "say": "Dekhti kaise? Moti kal tak doctor ke paas hai. Cake wahan chal ke gaya?"
+  }
+ },
+ "n15": {
+  "n1-1": {
+   "say": "Haan haan. Khao. Main dekh raha hoon."
+  },
+  "n1-2": {
+   "say": "Maine bola na, nahi chahiye. Main jhooth bolta hoon?"
+  },
+  "r-n1-4": {
+   "say": "Toh chamach do kyun laaye ho?"
+  },
+  "n2": {
+   "say": "Kaisa hai? Bas pooch raha hoon. Shaam se usi ko dekh raha tha."
+  },
+  "r-n2-3": {
+   "say": "Kal chaar le aaungi. Pakka."
+  },
+  "n2-4": {
+   "say": "Mera chamach? Usko main samjhaunga. Kal. Khaane ke baad."
+  },
+  "r-n2b-2": {
+   "say": "Achha, main hi kha leti hoon."
+  },
+  "n2b-2": {
+   "say": "Do second. Bas do second aur mana leti."
+  },
+  "n2b-3": {
+   "say": "Toss? Aur tum jeet gayi toh sach mein khaogi?"
+  },
+  "n3-3": {
+   "say": "MAZAAK? Itni jaldi toh tum mera phone bhi nahi uthati."
+  }
+ },
+ "n1": {
+  "r1-4": {
+   "say": "Aadhi. Jaan boojh ke dheere padh rahi hoon."
+  },
+  "r2-1": {
+   "say": "Heroine. Thodi mere jaisi hai.",
+   "en": "The heroine. She's a bit like me."
+  },
+  "q2-1": {
+   "say": "Tumhare jaisi? Haan, thodi khatti toh hai."
+  },
+  "r3-1": {
+   "say": "Nahi! Do minute deewar dekhti rahi."
+  },
+  "close-5": {
+   "say": "Dheere padh rahi ho? Achaar ki kitaab hai. Tab tak aam ka season nikal jaayega."
+  },
+  "won": {
+   "say": "Achha. Tumhari nazar fridge tak jaati hai? Phir achaar bhi tum hi daalogi."
+  }
+ },
+ "n6": {
+  "q1": {
+   "say": "Kal Aunty ka phone do ghante chala. Tum bagal mein bore toh nahi hui?"
+  },
+  "r1-3": {
+   "say": "Main toh bas tumhe sun rahi thi."
+  },
+  "q2": {
+   "say": "Kitni achhi ho. Unke kiraayedaar ka kya hua, yaad hai?"
+  },
+  "r2-3": {
+   "say": "Yaad hai. Par Aunty jaisa nahi suna paungi."
+  },
+  "close-2": {
+   "say": "Aakhri over? Us waqt toh tum Aunty ki baat pe sar hila rahi thi."
+  },
+  "close-3": {
+   "say": "Bowling bhi dekhi? Mujhe laga Aunty ke liye sar hila rahi ho."
+  },
+  "won": {
+   "say": "Achha! Matlab sach mein sun rahi thi? Aunty kal phir phone karengi."
+  },
+  "after": {
+   "say": "Score mujhe bhi pata hai. Main bhi Aunty ko bas 'hmm, hmm' bol raha tha."
+  }
+ },
+ "n12": {
+  "r1-2": {
+   "say": "Haan. End mein tum kitna roye the."
+  },
+  "r2-3": {
+   "say": "Main toh tumhe dekh rahi thi."
+  },
+  "q3": {
+   "say": "Toh end bata do. Main bhool gaya."
+  },
+  "r3-2": {
+   "say": "Bataungi toh mazaa chala jaayega."
+  },
+  "close-1": {
+   "say": "Main roya tha? Yeh film aaj subah release hui hai. Kaun roya tha, bas naam batao."
+  },
+  "close-2": {
+   "say": "Yeh film aaj subah release hui hai. Popcorn kisne giraya tha? Main bas pooch raha hoon."
+  },
+  "after": {
+   "say": "Relax. Pata hai, tum pyaar se 'haan' bol deti ho. Popcorn main banata hoon."
+  }
+ },
+ "n16": {
+  "r-n1-2": {
+   "say": "Tum bolo na, kya khaoge?"
+  },
+  "n1-4": {
+   "say": "Dono? Toh tum kya khaogi? Achha, ek fry le lena."
+  },
+  "n2-3": {
+   "say": "Pasta. Ab poora menu padhogi? Yeh attendance hai kya?"
+  },
+  "n2b-1": {
+   "say": "Strong? Main do saal se chai leta hoon. Tumhare saamne."
+  },
+  "r-n3-4": {
+   "say": "Koi nahi. Main ghabra ke boli thi."
+  },
+  "n3-4": {
+   "say": "Menu se itna dar? Laao, main order karta hoon. Kuch bhi."
+  }
+ },
+ "n23": {
+  "q1": {
+   "say": "Arre! Mujhe laga main late hoon. Tum kab se baithi ho?"
+  },
+  "r1-2": {
+   "say": "Time pe aayi thi. Theek chaar baje."
+  },
+  "r2-4": {
+   "say": "Darwaza dekhti rahi."
+  },
+  "q3": {
+   "say": "Toh aaj sab meri taraf se. Kya logi?"
+  },
+  "r3-3": {
+   "say": "Kuch nahi. Tum aa gaye, bas."
+  },
+  "r3-4": {
+   "say": "Meri taraf se. Main bhi abhi aayi hoon."
+  },
+  "won": {
+   "say": "Pata hai. Main peeche wali table se dekh raha tha. Saans le lo, phir order karo."
+  },
+  "after": {
+   "say": "Tum bhaag ke aayi, woh achha laga. Sach mein. Ab coffee pilao."
+  },
+  "close-1": {
+   "say": "Theek chaar? Main peeche wali table pe tha. Tum do minute pehle bhaag ke aayi."
+  },
+  "close-2": {
+   "say": "Waiter dost hai? Main peeche wali table pe tha. Usne abhi poocha, 'inko kya chahiye?'"
+  },
+  "close-3": {
+   "say": "Pandrah minute? Main peeche wali table pe tha. Tumhari saans abhi tak phool rahi hai."
+  },
+  "close-4": {
+   "say": "Aadhe ghante se? Main peeche wali table pe tha. Kursi abhi tak garam bhi nahi hui."
+  }
+ },
+ "n4": {
+  "q2-2": {
+   "say": "Bahar ki duniya? Main bhi wahin rehta hoon."
+  },
+  "after": {
+   "say": "Mere 'paanch sau wale' joote yaad hain? Chalo, coffee main pilata hoon.",
+   "en": "Remember my 'five hundred rupee' shoes? Come on, coffee is on me."
+  },
+  "q1": {
+   "say": "Tumhare bag mein charger dhoondh raha tha. Yeh naye headphones? Kitne ke pade?"
+  }
+ },
+ "n24": {
+  "n1-slow": {
+   "say": "Bolo. Main sun raha hoon."
+  },
+  "r-n1-3": {
+   "say": "Sorry! Main batane hi wali thi."
+  },
+  "n2b-3": {
+   "say": "Yeh thana hai. Yahan sawaal main poochta hoon."
+  },
+  "n2b-4": {
+   "say": "Chehra? Main toh hansi rok raha tha. Mujhe kuch nahi pata."
+  },
+  "n3-1": {
+   "say": "Parcel? Kaunsa parcel? Main toh khaane ki baat kar raha tha."
+  },
+  "n3-3": {
+   "say": "Mujhe sirf itna pata hai ki tum bina pooche sorry bolti ho."
+  },
+  "n3-4": {
+   "say": "Achha. Toh yeh trick chalti hai. Kal phir karunga."
+  },
+  "n1-4": {
+   "say": "Password? Woh toh... nahi pata. Achha. Ek hi cheez nahi pata thi."
+  }
+ },
+ "n2": {
+  "r2-1": {
+   "say": "Aakhri wala. Wahan tum dheere bole."
+  },
+  "r2-3": {
+   "say": "Jahan tum hanse."
+  },
+  "close-2": {
+   "say": "Phone bag mein tha. Poora horn hi horn hai. Auto wale se mil ke jawaab dogi?"
+  },
+  "close-6": {
+   "say": "Soch ke reply dogi? Phone bag mein tha. Auto ke horn ka kya reply hota hai?"
+  },
+  "won": {
+   "say": "Suna tha! Sach mein suna tha. Ruko, ab asli wala bolta hoon."
+  },
+  "q2": {
+   "say": "Achha. Kaunsa hissa sabse achha laga?"
+  }
+ },
+ "n11": {
+  "r3-3": {
+   "say": "Kal se? Aaj thoda thaki hoon."
+  },
+  "won": {
+   "say": "'Jisne padha nahi, bartan uske.' Arre. Ek line se bach gayi tum."
   }
  }
 }
