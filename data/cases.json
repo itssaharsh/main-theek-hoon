@@ -4698,5 +4698,2053 @@
    "say": "Subah paani ke chheente milenge. Good night, beta.",
    "en": "In the morning there will be a splash of water. Good night, dear."
   }
+ },
+ {
+  "id": "n9",
+  "title": "Kadam Kisne Gine",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Tumhari ghadi kitni halki hai na. Aaj kitne kadam chale tum?",
+    "en": "Your watch is so light, isn't it. How many steps did you walk today?",
+    "replies": [
+     {
+      "text": "Das hazaar. Pair dukh rahe hain.",
+      "en": "Ten thousand. My feet hurt."
+     },
+     {
+      "text": "Aath hazaar. Park ke teen chakkar.",
+      "en": "Eight thousand. Three rounds of the park."
+     },
+     {
+      "text": "Gyarah hazaar! Naya record.",
+      "en": "Eleven thousand! A new record."
+     },
+     {
+      "text": "Zyada nahi. Bas chhe hazaar.",
+      "en": "Not a lot. Only six thousand."
+     }
+    ]
+   },
+   {
+    "say": "Wah! Ghadi ne badhai di?",
+    "en": "Wow! Did the watch congratulate you?",
+    "replies": [
+     {
+      "text": "Haan. Haath pe hi naachne lagi.",
+      "en": "Yes. It danced on my wrist."
+     },
+     {
+      "text": "Di. Maine bhi thank you bola.",
+      "en": "It did. I said thank you.",
+      "react": {
+       "say": "Ghadi ko thank you? Aur main roz chai banaun, toh 'hmm'?",
+       "en": "You thank the watch? And I make chai every day and get a 'hmm'?"
+      }
+     },
+     {
+      "text": "Screen pe taare nikal aaye.",
+      "en": "Stars came up on the screen."
+     },
+     {
+      "text": "Dhyan nahi diya. Saans phool rahi thi.",
+      "en": "I didn't notice. I was out of breath."
+     }
+    ]
+   },
+   {
+    "say": "Achha, time kya hua? Apni ghadi dekh ke batao.",
+    "en": "So what's the time? Look at your watch and tell me.",
+    "replies": [
+     {
+      "text": "Nau baje hain. Bhookh lagi?",
+      "en": "It's nine. Hungry?"
+     },
+     {
+      "text": "Tumhare saath time kaun dekhta hai?",
+      "en": "Who looks at the time when you're here?"
+     },
+     {
+      "text": "Ghadi charge pe hai, neeche.",
+      "en": "The watch is downstairs, charging."
+     },
+     {
+      "text": "Ghadi tumhare haath mein hai. Halki hai na?",
+      "en": "The watch is on your wrist. Light, isn't it?"
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      3
+     ]
+    },
+    "say": "Charge pe? Yeh dekho, subah se mere haath mein hai. Do sau kadam. Fridge tak.",
+    "en": "Charging? Look, it's been on my wrist since morning. Two hundred steps. To the fridge."
+   },
+   {
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "Ghadi subah se mere haath mein hai. Das hazaar chali main, dukhe tumhare pair?",
+    "en": "The watch has been on my wrist since morning. I walked ten thousand, and your feet hurt?"
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Ghadi subah se mere haath mein hai. Park usne sirf khidki se dekha hai.",
+    "en": "The watch has been on my wrist since morning. It has only seen the park from the window."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Record? Ghadi subah se mere haath mein hai. Toh badhai mujhe do.",
+    "en": "A record? The watch has been on my wrist since morning. So congratulate me."
+   },
+   {
+    "say": "Ghadi subah se mere haath mein hai. Chhe hazaar kisne gine, kabootar ne?",
+    "en": "The watch has been on my wrist since morning. Who counted six thousand, the pigeons?"
+   }
+  ],
+  "won": {
+   "say": "Uff, dekh liya? Achha, wapas nahi milegi. Mujhpe achhi lagti hai.",
+   "en": "Oh, you noticed? Well, you're not getting it back. It looks good on me."
+  },
+  "after": {
+   "say": "Chalo, chhat ke teen chakkar. Haath pakad ke. Woh bhi ginti mein aayenge.",
+   "en": "Come, three rounds of the roof. Holding hands. Those count too."
+  }
+ },
+ {
+  "id": "n19",
+  "title": "Pichle Saal Ka Vaada",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Pichle saal isi chhat pe tumne ek vaada kiya tha. Yaad hai na?",
+    "en": "Last year, on this very roof, you made me a promise. You remember, don't you?",
+    "replies": [
+     {
+      "text": "Kaise bhool sakta hoon?",
+      "en": "How could I forget?"
+     },
+     {
+      "text": "Haan. Us raat hawa bhi aisi hi thi.",
+      "en": "Yes. Even the breeze was like this that night."
+     },
+     {
+      "text": "Roz yaad karta hoon.",
+      "en": "I think of it every day."
+     },
+     {
+      "text": "Yaad hai. Dil pe likha hai.",
+      "en": "I do. It's written on my heart."
+     }
+    ]
+   },
+   {
+    "say": "Aww. Aur nibha bhi rahe ho?",
+    "en": "Aww. And are you keeping it?",
+    "replies": [
+     {
+      "text": "Koshish toh poori hai.",
+      "en": "I'm doing my best."
+     },
+     {
+      "text": "Tumhe kya lagta hai?",
+      "en": "What do you think?",
+      "react": {
+       "say": "Mujhe? Mujhe lagta hai tum aaram se baithe ho.",
+       "en": "Me? I think you're sitting very comfortably."
+      }
+     },
+     {
+      "text": "Bilkul. Ek din bhi nahi bhoola.",
+      "en": "Of course. I haven't missed a day."
+     },
+     {
+      "text": "Usi ke liye toh jeeta hoon.",
+      "en": "It's what I live for."
+     }
+    ]
+   },
+   {
+    "say": "Toh ek baar phir se bolo na. Wahi vaada.",
+    "en": "Then say it once more. That same promise.",
+    "replies": [
+     {
+      "text": "Hamesha tumhare saath rahunga.",
+      "en": "I'll always be with you."
+     },
+     {
+      "text": "Tumse kabhi jhooth nahi bolunga.",
+      "en": "I'll never lie to you."
+     },
+     {
+      "text": "Tumhe hamesha khush rakhunga.",
+      "en": "I'll always keep you happy."
+     },
+     {
+      "text": "Bhool gaya. Bolo, abhi poora karta hoon.",
+      "en": "I forgot. Tell me and I'll do it now."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      2
+     ]
+    },
+    "say": "'Kabhi jhooth nahi'? Vaada tha, yeh purana cooler neeche le jaoge. Tum usi pe baithe ho.",
+    "en": "'Never lie'? You promised to take this old cooler downstairs. You're sitting on it."
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Hawa aisi hi thi, cooler bhi yahi tha. Vaada tha, isko neeche le jaoge. Baithe ho uspe.",
+    "en": "Same breeze, and same cooler. You promised to take it downstairs. You're sitting on it."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Roz yaad karte ho? Vaada tha, yeh cooler neeche le jaoge. Roz isi pe baithte ho.",
+    "en": "You think of it every day? You promised to take this cooler downstairs. You sit on it every day."
+   },
+   {
+    "when": {
+     "1": [
+      4
+     ]
+    },
+    "say": "Dil pe likha hai? Vaada tha, yeh cooler neeche le jaoge. Uspe bhi likha hai, dhool mein.",
+    "en": "Written on your heart? You promised to take this cooler downstairs. It's written here too, in the dust."
+   },
+   {
+    "say": "Vaada tha, yeh purana cooler neeche le jaoge. Tum abhi usi pe baithe ho.",
+    "en": "You promised to take this old cooler downstairs. You're sitting on it right now."
+   }
+  ],
+  "won": {
+   "say": "Yeh cooler neeche le jaana tha. Ek saal se. Chalo, ek taraf main pakadti hoon.",
+   "en": "You were to take this cooler downstairs. A year ago. Come, I'll take one end."
+  },
+  "after": {
+   "say": "Waise jo vaada tumne abhi kiya, woh bhi achha hai. Woh bhi likh liya.",
+   "en": "By the way, the promise you just made is nice too. I've written that down as well."
+  }
+ },
+ {
+  "id": "n7",
+  "title": "Chaar Baje Kaun Aaya",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Arre wah, nayi chaadar! Kamra itna saaf! Tumne kiya?",
+    "en": "Oh wow, new sheets! And the room is so tidy! Did you do this?",
+    "replies": [
+     {
+      "text": "Haan. Socha tum thaki hogi.",
+      "en": "Yes. I thought you'd be tired."
+     },
+     {
+      "text": "Aur kaun? Do ghante lage.",
+      "en": "Who else? It took two hours."
+     },
+     {
+      "text": "Bas, thodi si safai kar di.",
+      "en": "Oh, I just tidied up a little."
+     },
+     {
+      "text": "Surprise! Sab maine kiya.",
+      "en": "Surprise! I did it all."
+     }
+    ]
+   },
+   {
+    "say": "Kone bhi ekdum seedhe, jaise meri Mummy karti hain! Kahan se seekha?",
+    "en": "Even the corners are dead straight, the way my mother does it! Where did you learn that?",
+    "replies": [
+     {
+      "text": "Hostel mein. Roz check hota tha.",
+      "en": "In the hostel. They checked every day."
+     },
+     {
+      "text": "Video dekh ke. Teen baar mein aaya.",
+      "en": "From a video. It took three tries."
+     },
+     {
+      "text": "Dil se karo, toh kone khud seedhe.",
+      "en": "Do it with love and corners go straight by themselves.",
+      "react": {
+       "say": "Toh geela towel bhi dil se uthaya karo.",
+       "en": "Then pick up the wet towel with love too."
+      }
+     },
+     {
+      "text": "Tumhe dekh dekh ke.",
+      "en": "By watching you.",
+      "react": {
+       "say": "Mujhe? Main toh kone gadde ke neeche thoons deti hoon.",
+       "en": "Me? I just stuff the corners under the mattress."
+      }
+     }
+    ]
+   },
+   {
+    "say": "Aur purani chaadar? Ab dikh nahi rahi.",
+    "en": "And the old sheet? I can't see it anywhere.",
+    "replies": [
+     {
+      "text": "Machine mein. Dhul rahi hai.",
+      "en": "In the machine. It's being washed."
+     },
+     {
+      "text": "Fold karke almari mein rakh di.",
+      "en": "I folded it and put it in the wardrobe."
+     },
+     {
+      "text": "Phenk di. Tumhe pasand nahi thi na?",
+      "en": "I threw it out. You never liked it, right?"
+     },
+     {
+      "text": "Ruko. Yeh tumne nahi kiya?",
+      "en": "Wait. This wasn't you?"
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      3
+     ]
+    },
+    "say": "Phenki nahi. Meri Mummy le gayi hain. Chaar baje. Tumne unhe 'hmm' bola tha.",
+    "en": "You didn't throw it out. My mother took it. At four. You said 'hmm' to her."
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Do ghante? Meri Mummy ko bees minute lage. Tumne unhe 'hmm' bola tha.",
+    "en": "Two hours? It took my mother twenty minutes. You said 'hmm' to her."
+   },
+   {
+    "when": {
+     "3": [
+      1
+     ]
+    },
+    "say": "Machine khaali hai. Chaadar meri Mummy le gayin. Chaar baje. Tumne unhe 'hmm' bola tha.",
+    "en": "The machine is empty. My mother took the sheet. At four. You said 'hmm' to her."
+   },
+   {
+    "say": "Purani chaadar meri Mummy le gayin. Chaar baje aayi thin. Tumne unhe 'hmm' bola tha.",
+    "en": "My mother took the old sheet. She was here at four. You said 'hmm' to her."
+   }
+  ],
+  "won": {
+   "say": "Nahi. Meri Mummy aayi thin. Unhone chai poochi, tumne 'hmm' bola tha.",
+   "en": "No. My mother was here. She offered you chai and you said 'hmm'."
+  },
+  "after": {
+   "say": "Mummy khush hain. Bolin, 'kaam mein kitna dooba rehta hai.' Game ka kaunsa level tha?",
+   "en": "She's happy. She said, 'He's so deep in his work.' Which level of the game were you on?"
+  }
+ },
+ {
+  "id": "n20",
+  "title": "Raat Ko Fan Kisne Band Kiya",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Raat ko fan achanak band ho gaya. Kitni achhi neend aayi! Tumne kiya?",
+    "en": "The fan suddenly went off in the night. I slept so well! Was that you?",
+    "replies": [
+     {
+      "text": "Haan. Tumhe thand lag rahi thi.",
+      "en": "Yes. You were cold."
+     },
+     {
+      "text": "Aur kaun? Neend mein bhi khayal rakhta hoon.",
+      "en": "Who else? I look after you even in my sleep."
+     },
+     {
+      "text": "Haan. Do baje utha, sirf isliye.",
+      "en": "Yes. I got up at two, only for that."
+     },
+     {
+      "text": "Shayad. Neend mein kiya hoga.",
+      "en": "Maybe. I must have done it in my sleep."
+     }
+    ]
+   },
+   {
+    "say": "Aww. Andhere mein switch mil gaya?",
+    "en": "Aww. You found the switch in the dark?",
+    "replies": [
+     {
+      "text": "Andaze se. Apna hi ghar hai.",
+      "en": "By feel. It's my own home."
+     },
+     {
+      "text": "Phone ki torch jalayi thi.",
+      "en": "I used my phone's torch."
+     },
+     {
+      "text": "Haan. Pair bhi table pe laga.",
+      "en": "Yes. I even stubbed my toe on the table.",
+      "react": {
+       "say": "Table pe? Bechari table.",
+       "en": "On the table? Poor table."
+      }
+     },
+     {
+      "text": "Tumhare liye kuch bhi mil jaata hai.",
+      "en": "For you I can find anything."
+     }
+    ]
+   },
+   {
+    "say": "Kitne sweet ho. Aur subah wapas kisne chalaya?",
+    "en": "You're so sweet. And who switched it back on in the morning?",
+    "replies": [
+     {
+      "text": "Maine. Tumhe garmi lag rahi thi.",
+      "en": "Me. You were getting warm."
+     },
+     {
+      "text": "Maine hi. Bas ek number pe.",
+      "en": "Me again. Only on one."
+     },
+     {
+      "text": "Woh toh tumne kiya hoga.",
+      "en": "That must have been you."
+     },
+     {
+      "text": "Usi ne jisne band kiya. Bijli wale ne.",
+      "en": "The one who turned it off. The power company."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      2
+     ]
+    },
+    "say": "Ek number pe? Light gayi thi. Poore mohalle ke fan tumne ek number pe kiye?",
+    "en": "On one? It was a power cut. You set the whole neighbourhood's fans to one?"
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Light gayi thi. Poore mohalle ke fan band hue. Neend mein itna khayal?",
+    "en": "It was a power cut. Every fan in the neighbourhood went off. You look after all of them in your sleep?"
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Do baje uthe? Light gayi thi. Bijli ghar tak gaye the kya?",
+    "en": "You got up at two? It was a power cut. Did you walk to the power station?"
+   },
+   {
+    "when": {
+     "1": [
+      4
+     ]
+    },
+    "say": "Neend mein kiya? Light gayi thi. Poora mohalla tumhari neend se chalta hai?",
+    "en": "In your sleep? It was a power cut. Does the whole neighbourhood run on your sleep?"
+   },
+   {
+    "say": "Mujhe thand lag rahi thi, isliye poore mohalle ki light band kar di? Light gayi thi.",
+    "en": "I was cold, so you switched off the whole neighbourhood? It was a power cut."
+   }
+  ],
+  "won": {
+   "say": "Haan, light gayi thi. Ek second ke liye mujhe bhi laga, tum the.",
+   "en": "Yes, it was a power cut. For a second I thought it was you, too."
+  },
+  "after": {
+   "say": "Waise subah kambal mere upar tha. Dono taraf se daba hua. Woh tum the?",
+   "en": "By the way, this morning the blanket was over me. Tucked in on both sides. Was that you?"
+  }
+ },
+ {
+  "id": "n3",
+  "title": "Cream Wali Moonch",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Moti ke doctor ke chakkar mein thak gayi. Arre, cake khatam? Moti ne khaya na?",
+    "en": "I'm worn out from Moti's vet. Oh, is the cake gone? That was Moti, wasn't it?",
+    "replies": [
+     {
+      "text": "Haan, aur kaun? Moonch pe cream thi.",
+      "en": "Who else? He had cream on his whiskers."
+     },
+     {
+      "text": "Maine roka tha. Suna hi nahi.",
+      "en": "I told him to stop. He wouldn't listen."
+     },
+     {
+      "text": "Daantna mat. Chhota hai abhi.",
+      "en": "Don't scold him. He's still little."
+     },
+     {
+      "text": "Shayad. Main toh dekh hi nahi raha tha.",
+      "en": "Maybe. I wasn't even looking."
+     }
+    ]
+   },
+   {
+    "say": "Bechara. Phir kya kiya usne?",
+    "en": "Poor thing. And then what did he do?",
+    "replies": [
+     {
+      "text": "Sofe ke neeche chhup gaya.",
+      "en": "He hid under the sofa."
+     },
+     {
+      "text": "Dum hilayi. Jaise kuch hua hi nahi.",
+      "en": "He wagged his tail, as if nothing had happened."
+     },
+     {
+      "text": "Sorry bola. Apne tareeke se.",
+      "en": "He said sorry. In his own way.",
+      "react": {
+       "say": "Moti ne sorry bol diya? Tum abhi tak seekh rahe ho.",
+       "en": "Moti can say sorry? You're still learning."
+      }
+     },
+     {
+      "text": "So gaya. Pet bhar gaya tha.",
+      "en": "He went to sleep. He was full."
+     }
+    ]
+   },
+   {
+    "say": "Itna samajhdaar! Bulao zara. Kahan hai abhi?",
+    "en": "So clever! Call him. Where is he now?",
+    "replies": [
+     {
+      "text": "Andar so raha hai. Rehne do.",
+      "en": "Asleep inside. Let him be."
+     },
+     {
+      "text": "Balcony mein. Sharminda hai.",
+      "en": "On the balcony. He's ashamed."
+     },
+     {
+      "text": "Abhi yahin tha. Moti! Moti!",
+      "en": "He was right here. Moti! Moti!"
+     },
+     {
+      "text": "Doctor ke paas hi hoga. Cake maine khaya.",
+      "en": "Still at the vet, I think. I ate the cake."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      3
+     ]
+    },
+    "say": "Aur zor se bulao. Moti kal tak doctor ke paas hai. Paanch kilometre door.",
+    "en": "Louder. Moti is at the vet until tomorrow. Five kilometres away."
+   },
+   {
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "Moti kal tak doctor ke paas hai. Woh cream wali moonch kiski thi?",
+    "en": "Moti is at the vet until tomorrow. So whose whiskers had the cream?"
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Moti kal tak doctor ke paas hai. Roka kisko tha? Khud ko?",
+    "en": "Moti is at the vet until tomorrow. Who did you tell to stop? Yourself?"
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Nahi daantungi. Moti kal tak doctor ke paas hai. Toh yeh 'chhota' kaun hai?",
+    "en": "I won't scold him. Moti is at the vet until tomorrow. So who is 'still little'?"
+   },
+   {
+    "say": "Dekhte kaise? Moti kal tak doctor ke paas hai. Cake wahan chal ke gaya?",
+    "en": "How could you have looked? Moti is at the vet until tomorrow. Did the cake walk there?"
+   }
+  ],
+  "won": {
+   "say": "Sach bol diya? Chalo, plate chaat lo. Thodi cream bachi hai.",
+   "en": "You told the truth? Go on, lick the plate. There's some cream left."
+  },
+  "after": {
+   "say": "Moti theek hai. Usne bhi bas zyada kha liya tha. Tumhari tarah.",
+   "en": "Moti is fine. He'd just eaten too much. Like you."
+  }
+ },
+ {
+  "id": "n1",
+  "title": "End Kamaal Tha",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Woh kitaab padhi, jo maine fridge ke upar rakhi thi?",
+    "en": "Did you read that book I left on top of the fridge?",
+    "replies": [
+     {
+      "text": "Poori! End kamaal tha.",
+      "en": "All of it! What an ending."
+     },
+     {
+      "text": "Haan. Raat bhar chhoot hi nahi rahi thi.",
+      "en": "Yes. I couldn't put it down all night."
+     },
+     {
+      "text": "Do baar. Doosri baar zyada rona aaya.",
+      "en": "Twice. I cried more the second time."
+     },
+     {
+      "text": "Aadhi. Jaan boojh ke dheere padh raha hoon.",
+      "en": "Half. I'm reading slowly on purpose."
+     }
+    ]
+   },
+   {
+    "say": "Hai na? Aur usme sabse zyada kaun pasand aaya?",
+    "en": "Right? And who did you like best in it?",
+    "replies": [
+     {
+      "text": "Hero. Thoda mere jaisa hai.",
+      "en": "The hero. He's a bit like me.",
+      "react": {
+       "say": "Tumhare jaisa? Haan, thoda khatta toh hai.",
+       "en": "Like you? Well, yes. A little sour."
+      }
+     },
+     {
+      "text": "Uska dost. Har baat mein saath deta hai.",
+      "en": "The friend. Always there for him."
+     },
+     {
+      "text": "Dadi. Unke bina kahani hi nahi banti.",
+      "en": "The grandmother. There's no story without her."
+     },
+     {
+      "text": "Sab. Ek ko kaise chunun?",
+      "en": "All of them. How could I pick one?"
+     }
+    ]
+   },
+   {
+    "say": "Same! Aur end pehle se pata tha?",
+    "en": "Same here! And the ending, did you see it coming?",
+    "replies": [
+     {
+      "text": "Nahi! Do minute deewar dekhta raha.",
+      "en": "No! I stared at the wall for two minutes."
+     },
+     {
+      "text": "Andaza tha. Phir bhi dil toot gaya.",
+      "en": "I saw it coming. It still broke my heart."
+     },
+     {
+      "text": "Kaunsa wala? Mujhe toh do end lage.",
+      "en": "Which one? I thought it had two endings."
+     },
+     {
+      "text": "Fridge ke upar? Wahan toh recipe wali kitaab hai.",
+      "en": "On the fridge? That's where the recipe book is."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      3
+     ]
+    },
+    "say": "Do end? Achaar ki kitaab hai. Haan, ek nimbu ka hai, ek mirch ka.",
+    "en": "Two endings? It's a pickle cookbook. True, one is lemon and one is chilli."
+   },
+   {
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "'End kamaal tha.' Achaar ki kitaab hai. End mein nimbu ka achaar hai.",
+    "en": "'What an ending.' It's a pickle cookbook. It ends with lemon pickle."
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Raat bhar nahi chhooti? Achaar ki kitaab hai. Tel se chipak gayi hogi.",
+    "en": "Couldn't put it down? It's a pickle cookbook. It must have been the oil."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Doosri baar zyada rona aaya? Achaar ki kitaab hai. Pyaaz wala page tha kya?",
+    "en": "Cried more the second time? It's a pickle cookbook. Was it the page with the onions?"
+   },
+   {
+    "say": "Dheere padh rahe ho? Achaar ki kitaab hai. Tab tak aam ka season nikal jaayega.",
+    "en": "Reading slowly? It's a pickle cookbook. Mango season will be over."
+   }
+  ],
+  "won": {
+   "say": "Uff. Tumhari nazar fridge tak jaati hai? Phir achaar bhi tum hi daaloge.",
+   "en": "Oh no. You do notice the fridge? Then you're making the pickle."
+  },
+  "after": {
+   "say": "Asli kitaab tumhare takiye ke neeche hai. Uska end sach mein kamaal hai.",
+   "en": "The real book is under your pillow. That one really has an ending."
+  }
+ },
+ {
+  "id": "n6",
+  "title": "Aunty Aur Aakhri Over",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Kal Aunty ka phone do ghante chala. Tum bagal mein bore toh nahi hue?",
+    "en": "My aunt's call yesterday took two hours. Weren't you bored beside me?",
+    "replies": [
+     {
+      "text": "Bilkul nahi. Ek ek baat suni.",
+      "en": "Not at all. I listened to every word."
+     },
+     {
+      "text": "Nahi! Aunty ke kisse toh best hain.",
+      "en": "No! Your aunt's stories are the best."
+     },
+     {
+      "text": "Main toh bas tumhe sun raha tha.",
+      "en": "I was only listening to you."
+     },
+     {
+      "text": "Thoda. Par phone ko haath nahi lagaya.",
+      "en": "A little. But I didn't touch my phone."
+     }
+    ]
+   },
+   {
+    "say": "Kitne achhe ho. Unke kiraayedaar ka kya hua, yaad hai?",
+    "en": "You're so good. What happened to her tenant, remember?",
+    "replies": [
+     {
+      "text": "Haan, bechara. Paani ki tanki wala.",
+      "en": "Yes, poor man. The one with the water tank.",
+      "react": {
+       "say": "Tanki wala? Woh toh padosi tha. Chalo, paas mein hi rehta hai.",
+       "en": "The water tank? That was the neighbour. Never mind, he lives close by."
+      }
+     },
+     {
+      "text": "Ghar chhod diya na usne?",
+      "en": "He moved out, didn't he?"
+     },
+     {
+      "text": "Yaad hai. Par Aunty jaisa nahi suna paunga.",
+      "en": "I do. But I can't tell it like your aunt."
+     },
+     {
+      "text": "Itna lamba kissa, kahan se shuru karun?",
+      "en": "Such a long story, where do I start?"
+     }
+    ]
+   },
+   {
+    "say": "Chhodo. Usi waqt match bhi tha. Sirf dedh sau bane. Bura khele na?",
+    "en": "Forget it. The match was on at the same time. Only a hundred and fifty. They played badly, no?",
+    "replies": [
+     {
+      "text": "Dedh sau? Ek sau bayasi bane the!",
+      "en": "A hundred and fifty? They made one eighty-two!"
+     },
+     {
+      "text": "Bura? Aakhri over mein jeete hain!",
+      "en": "Badly? They won in the last over!"
+     },
+     {
+      "text": "Haan yaar. Bowling dekhni thi tumhe!",
+      "en": "Yes! You should have seen the bowling!"
+     },
+     {
+      "text": "Pata nahi. Aunty ne score nahi bataya.",
+      "en": "No idea. Your aunt didn't mention the score."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      1
+     ]
+    },
+    "say": "Ek sau bayasi. Sahi hai. Ab batao, Aunty ka kiraayedaar kitne pe out hua?",
+    "en": "One eighty-two. Correct. Now tell me, what was my aunt's tenant out for?"
+   },
+   {
+    "when": {
+     "3": [
+      2
+     ]
+    },
+    "say": "Aakhri over? Us waqt toh tum Aunty ki baat pe sar hila rahe the.",
+    "en": "The last over? That's when you were nodding at my aunt's story."
+   },
+   {
+    "say": "Bowling bhi dekhi? Mujhe laga Aunty ke liye sar hila rahe ho.",
+    "en": "You saw the bowling too? I thought you were nodding for my aunt."
+   }
+  ],
+  "won": {
+   "say": "Achha! Matlab sach mein sun rahe the? Aunty kal phir phone karengi.",
+   "en": "Oh! So you really were listening? She's calling again tomorrow."
+  },
+  "after": {
+   "say": "Score mujhe bhi pata hai. Main bhi Aunty ko bas 'hmm, hmm' bol rahi thi.",
+   "en": "I know the score too. I was only saying 'hmm, hmm' to her myself."
+  }
+ },
+ {
+  "id": "n12",
+  "title": "Corner Seat Pe Kaun Tha",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Yeh nayi film aayi hai list mein. Humne saath dekhi thi na?",
+    "en": "This new film is on the list. We saw it together, didn't we?",
+    "replies": [
+     {
+      "text": "Haan! Corner seat, yaad hai?",
+      "en": "Yes! The corner seats, remember?"
+     },
+     {
+      "text": "Haan. End mein tum kitna royi thi.",
+      "en": "Yes. You cried so much at the end."
+     },
+     {
+      "text": "Dekhi thi. Tumne popcorn gira diya tha.",
+      "en": "We did. You spilled the popcorn."
+     },
+     {
+      "text": "Haan, par phir se dekh sakte hain.",
+      "en": "Yes, but we can watch it again."
+     }
+    ]
+   },
+   {
+    "say": "Achha. Aur hero ka naam kya tha usme?",
+    "en": "I see. And what was the hero called in it?",
+    "replies": [
+     {
+      "text": "Naam nahi, uski jacket yaad hai.",
+      "en": "Not the name. I remember his jacket."
+     },
+     {
+      "text": "Raj. Har hero ka naam Raj hota hai.",
+      "en": "Raj. Every hero is called Raj.",
+      "react": {
+       "say": "Raj? Achha andaza hai. Bahut achha.",
+       "en": "Raj? Good guess. Very good."
+      }
+     },
+     {
+      "text": "Main toh tumhe dekh raha tha.",
+      "en": "I was looking at you."
+     },
+     {
+      "text": "Zubaan pe hai. Abhi aayega.",
+      "en": "It's on the tip of my tongue."
+     }
+    ]
+   },
+   {
+    "say": "Toh end bata do. Main bhool gayi.",
+    "en": "Then tell me the ending. I've forgotten it.",
+    "replies": [
+     {
+      "text": "Dono mil jaate hain. Barish mein.",
+      "en": "They end up together. In the rain."
+     },
+     {
+      "text": "Bataunga toh mazaa chala jaayega.",
+      "en": "If I tell you it spoils the fun."
+     },
+     {
+      "text": "End hi toh sabse kamzor tha.",
+      "en": "The ending was the weakest part."
+     },
+     {
+      "text": "Nayi hai toh humne kab dekhi?",
+      "en": "If it's new, when did we see it?"
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Main royi thi? Yeh film aaj subah release hui hai. Kaun roya tha, bas naam batao.",
+    "en": "I cried? This film was released this morning. Who cried? Just the name."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Yeh film aaj subah release hui hai. Popcorn kisne giraya tha? Main bas pooch rahi hoon.",
+    "en": "This film was released this morning. So who spilled the popcorn? I'm only asking."
+   },
+   {
+    "when": {
+     "1": [
+      4
+     ]
+    },
+    "say": "Phir se? Yeh film aaj subah release hui hai. Pehli baar kiske saath dekhi?",
+    "en": "Again? This film was released this morning. Who did you see it with the first time?"
+   },
+   {
+    "say": "Yeh film aaj subah release hui hai. Corner seat pe tumhare saath kaun tha?",
+    "en": "This film was released this morning. Who was in the corner seat next to you?"
+   }
+  ],
+  "won": {
+   "say": "Aaj subah release hui hai. Shabash. Aaj corner seat tumhari.",
+   "en": "It was released this morning. Well done. Tonight the corner seat is yours."
+  },
+  "after": {
+   "say": "Relax. Pata hai, tum pyaar se 'haan' bol dete ho. Popcorn main banati hoon.",
+   "en": "Relax. I know you say yes out of love. I'll make the popcorn."
+  }
+ },
+ {
+  "id": "n22",
+  "title": "Kaunsa Dialogue",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Jo purani film maine bheji thi, woh dekhi?",
+    "en": "That old film I sent you, did you watch it?",
+    "replies": [
+     {
+      "text": "Haan! Bahut achhi thi.",
+      "en": "Yes! It was so good."
+     },
+     {
+      "text": "Dekhi. End mein aankh bhar aayi.",
+      "en": "I did. I teared up at the end."
+     },
+     {
+      "text": "Haan. Raat ko, akele, light band karke.",
+      "en": "Yes. At night, alone, with the lights off."
+     },
+     {
+      "text": "Dekhi. Tumhari pasand hai, achhi toh hogi.",
+      "en": "I did. You like it, so it had to be good."
+     }
+    ]
+   },
+   {
+    "say": "Sach? Aur hero kaisa laga?",
+    "en": "Really? And how did you like the hero?",
+    "replies": [
+     {
+      "text": "Aankhon se acting karta hai.",
+      "en": "He acts with his eyes."
+     },
+     {
+      "text": "Awaaz mein dum hai uski.",
+      "en": "There's power in his voice.",
+      "react": {
+       "say": "Awaaz mein. Achha. Mujhe toh kabhi sunai nahi di.",
+       "en": "In his voice. I see. I've never managed to hear it."
+      }
+     },
+     {
+      "text": "Theek tha. Heroine zyada achhi thi.",
+      "en": "He was all right. The heroine was better."
+     },
+     {
+      "text": "Purane zamane ke hero alag hi the.",
+      "en": "Heroes were something else in those days."
+     }
+    ]
+   },
+   {
+    "say": "Same! Aur sabse achha dialogue kaunsa laga?",
+    "en": "Same! And which line of dialogue did you like best?",
+    "replies": [
+     {
+      "text": "End wala. Seedha dil pe laga.",
+      "en": "The one at the end. Straight to the heart."
+     },
+     {
+      "text": "Itne the, ek kaise chunun?",
+      "en": "There were so many, how could I pick?"
+     },
+     {
+      "text": "Jo hero heroine ko bolta hai, station pe.",
+      "en": "The one he says to her at the station."
+     },
+     {
+      "text": "Ek bhi nahi. Usme koi bolta hi nahi.",
+      "en": "None. Nobody speaks in it."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      3
+     ]
+    },
+    "say": "Station pe woh sirf haath hilata hai. Silent film hai. Ek bhi dialogue nahi hai.",
+    "en": "At the station he only waves. It's a silent film. There isn't one line in it."
+   },
+   {
+    "when": {
+     "3": [
+      2
+     ]
+    },
+    "say": "Itne the? Silent film hai. Do ghante mein ek bhi dialogue nahi hai.",
+    "en": "So many? It's a silent film. Two hours without a single line."
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Aankh bhar aayi, kaan khaali reh gaye? Silent film hai. Dialogue hai hi nahi.",
+    "en": "Your eyes filled up and your ears stayed empty? It's a silent film. There is no dialogue."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Light band thi, ya TV band tha? Silent film hai. Dialogue hai hi nahi.",
+    "en": "Were the lights off, or the TV? It's a silent film. There is no dialogue."
+   },
+   {
+    "say": "End wala dialogue? Silent film hai. End mein sirf 'The End' likha aata hai.",
+    "en": "The line at the end? It's a silent film. At the end it only says 'The End'."
+   }
+  ],
+  "won": {
+   "say": "Sach mein dekhi! Koi nahi dekhta woh. Aaj raat phir se, saath mein?",
+   "en": "You really watched it! Nobody ever does. Again tonight, together?"
+  },
+  "after": {
+   "say": "Popcorn laao. Aaj saath dekhte hain. Dialogue hum khud bolenge.",
+   "en": "Bring the popcorn. We'll watch it together tonight. We'll do the dialogue ourselves."
+  }
+ },
+ {
+  "id": "n23",
+  "title": "Kab Se Baithe Ho",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Arre! Mujhe laga main late hoon. Tum kab se baithe ho?",
+    "en": "Oh! I thought I was the late one. How long have you been sitting here?",
+    "replies": [
+     {
+      "text": "Aadhe ghante se. Koi baat nahi.",
+      "en": "Half an hour. It's all right."
+     },
+     {
+      "text": "Time pe aaya tha. Theek chaar baje.",
+      "en": "I came on time. Four o'clock sharp."
+     },
+     {
+      "text": "Itni der se ki waiter dost ban gaya.",
+      "en": "So long that the waiter is my friend now."
+     },
+     {
+      "text": "Zyada nahi. Das pandrah minute.",
+      "en": "Not long. Ten or fifteen minutes."
+     }
+    ]
+   },
+   {
+    "say": "Achha! Meri toh doosri coffee chal rahi hai. Tumne kya kiya itni der?",
+    "en": "I see! I'm on my second coffee. What did you do all that time?",
+    "replies": [
+     {
+      "text": "Poora menu yaad ho gaya.",
+      "en": "I know the whole menu by heart."
+     },
+     {
+      "text": "Bas tumhare baare mein socha.",
+      "en": "I just thought about you."
+     },
+     {
+      "text": "Paani piya. Do glass.",
+      "en": "I drank water. Two glasses."
+     },
+     {
+      "text": "Darwaza dekhta raha.",
+      "en": "I kept my eyes on the door.",
+      "react": {
+       "say": "Darwaza? Achha. Isliye peeche nahi dekha.",
+       "en": "The door? I see. So that's why you didn't look behind you."
+      }
+     }
+    ]
+   },
+   {
+    "say": "Toh aaj sab meri taraf se. Kya loge?",
+    "en": "Then everything is on me today. What will you have?",
+    "replies": [
+     {
+      "text": "Bas coffee. Agli baar time pe aana.",
+      "en": "Just coffee. Be on time next time."
+     },
+     {
+      "text": "Coffee aur cake. Itna wait jo kiya.",
+      "en": "Coffee and cake. After such a long wait."
+     },
+     {
+      "text": "Kuch nahi. Tum aa gayi, bas.",
+      "en": "Nothing. You're here, that's enough."
+     },
+     {
+      "text": "Meri taraf se. Main bhi abhi aaya hoon.",
+      "en": "It's on me. I only just got here too."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Theek chaar? Main peeche wali table pe thi. Tum do minute pehle bhaag ke aaye.",
+    "en": "Four sharp? I was at the table behind you. You ran in two minutes ago."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Waiter dost hai? Main peeche wali table pe thi. Usne abhi poocha, 'inko kya chahiye?'",
+    "en": "The waiter is your friend? I was at the table behind you. He just asked me, 'What does this person want?'"
+   },
+   {
+    "when": {
+     "1": [
+      4
+     ]
+    },
+    "say": "Pandrah minute? Main peeche wali table pe thi. Tumhari saans abhi tak phool rahi hai.",
+    "en": "Fifteen minutes? I was at the table behind you. You're still out of breath."
+   },
+   {
+    "say": "Aadhe ghante se? Main peeche wali table pe thi. Kursi abhi tak garam bhi nahi hui.",
+    "en": "Half an hour? I was at the table behind you. Your chair isn't even warm yet."
+   }
+  ],
+  "won": {
+   "say": "Pata hai. Main peeche wali table se dekh rahi thi. Saans le lo, phir order karo.",
+   "en": "I know. I was watching from the table behind you. Catch your breath, then order."
+  },
+  "after": {
+   "say": "Tum bhaag ke aaye, woh achha laga. Sach mein. Ab coffee pilao.",
+   "en": "You came running. I liked that. Really. Now buy me a coffee."
+  }
+ },
+ {
+  "id": "n4",
+  "title": "Sale Mein Mile",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Tumhare bag mein charger dhoondh rahi thi. Yeh naye headphones? Kitne ke pade?",
+    "en": "I was looking for a charger in your bag. Are these new headphones? How much were they?",
+    "replies": [
+     {
+      "text": "Bas do hazaar. Sale lagi thi.",
+      "en": "Only two thousand. There was a sale."
+     },
+     {
+      "text": "Saste mein. Dukaan wala dost hai.",
+      "en": "Cheap. The shop guy is a friend."
+     },
+     {
+      "text": "Do hazaar. Aakhri piece tha.",
+      "en": "Two thousand. It was the last pair."
+     },
+     {
+      "text": "Yaad nahi. Zyada nahi the.",
+      "en": "I forget. Not a lot."
+     }
+    ]
+   },
+   {
+    "say": "Wah! Awaaz kaisi hai?",
+    "en": "Wow! How do they sound?",
+    "replies": [
+     {
+      "text": "Lagta hi nahi itne saste hain.",
+      "en": "You'd never think they were this cheap."
+     },
+     {
+      "text": "Mast. Bahar ki duniya band.",
+      "en": "Great. The outside world is gone.",
+      "react": {
+       "say": "Bahar ki duniya? Main bhi wahin rehti hoon.",
+       "en": "The outside world? That's where I live."
+      }
+     },
+     {
+      "text": "Theek hai. Paise ke hisaab se.",
+      "en": "All right. For the money."
+     },
+     {
+      "text": "Suno kabhi. Tumhara gaana bhi hai.",
+      "en": "Try them. I have your song on here."
+     }
+    ]
+   },
+   {
+    "say": "Toh ek mere liye bhi le aao. Do hazaar kaafi honge?",
+    "en": "Then get me a pair too. Is two thousand enough?",
+    "replies": [
+     {
+      "text": "Haan. Par sale kal khatam ho gayi.",
+      "en": "Yes. But the sale ended yesterday."
+     },
+     {
+      "text": "Rakho paise. Tum yahi le lo.",
+      "en": "Keep your money. Just take these."
+     },
+     {
+      "text": "Kaafi hain. Tumhara wala colour bacha nahi.",
+      "en": "It is. But they've run out of your colour."
+     },
+     {
+      "text": "Nahi. Nau hazaar aur lagenge.",
+      "en": "No. You'll need nine thousand more."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      2
+     ]
+    },
+    "say": "Done. Headphones mere, bill tumhara. Bill bhi bag mein tha. Gyarah hazaar.",
+    "en": "Done. The headphones are mine, the bill is yours. The bill was in the bag too. Eleven thousand."
+   },
+   {
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "Bill bhi bag mein tha. Gyarah hazaar. Do ke headphones, nau ka bahana?",
+    "en": "The bill was in the bag too. Eleven thousand. Two for the headphones, nine for the excuse?"
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Bill bhi bag mein tha. Gyarah hazaar. Dost itna leta hai, toh dushman kitna?",
+    "en": "The bill was in the bag too. Eleven thousand. If that's a friend, what does an enemy charge?"
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Bill bhi bag mein tha. Gyarah hazaar. Aakhri piece kiska tha, salary ka?",
+    "en": "The bill was in the bag too. Eleven thousand. The last piece of what, your salary?"
+   },
+   {
+    "say": "Bill bhi bag mein tha. Gyarah hazaar. Haan, gaadi se toh saste hi hain.",
+    "en": "The bill was in the bag too. Eleven thousand. True, it's less than a car."
+   }
+  ],
+  "won": {
+   "say": "Haan, bill dekha tha. Sach bola, toh nau hazaar maaf.",
+   "en": "Yes, I saw the bill. You told the truth, so nine thousand forgiven."
+  },
+  "after": {
+   "say": "Meri 'paanch sau wali' chappal yaad hai? Chalo, coffee main pilati hoon.",
+   "en": "Remember my 'five hundred rupee' sandals? Come on, coffee is on me."
+  }
+ },
+ {
+  "id": "n2",
+  "title": "Chaalis Second",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Dopahar ko auto se ek voice note gaya tha. Chaalis second ka. Suna?",
+    "en": "A voice note went out from the auto this afternoon. Forty seconds. Did you hear it?",
+    "replies": [
+     {
+      "text": "Suna! Dil khush ho gaya.",
+      "en": "I did! It made my day."
+     },
+     {
+      "text": "Do baar. Office mein chupke se.",
+      "en": "Twice. Secretly, at the office."
+     },
+     {
+      "text": "Haan. Reply soch ke dena tha.",
+      "en": "Yes. I wanted to think about my answer."
+     },
+     {
+      "text": "Suna. Tumhari awaaz thodi thaki hui lagi.",
+      "en": "I did. You sounded a little tired."
+     }
+    ]
+   },
+   {
+    "say": "Aww. Kaunsa hissa sabse achha laga?",
+    "en": "Aww. Which part did you like best?",
+    "replies": [
+     {
+      "text": "Aakhri wala. Wahan tum dheere boli.",
+      "en": "The end, where you went quiet."
+     },
+     {
+      "text": "Shuru ka. Seedha dil pe laga.",
+      "en": "The beginning. Straight to the heart."
+     },
+     {
+      "text": "Jahan tum hansi.",
+      "en": "The part where you laughed."
+     },
+     {
+      "text": "Poora. Ek second bhi bekaar nahi.",
+      "en": "All of it. Not one second wasted.",
+      "react": {
+       "say": "Ek second bhi nahi? Itni tareef toh Mummy bhi nahi karti.",
+       "en": "Not one second? Even my mother doesn't praise me like that."
+      }
+     }
+    ]
+   },
+   {
+    "say": "Toh jo poocha tha, uska jawaab? Haan ya na?",
+    "en": "So what was asked there: yes or no?",
+    "replies": [
+     {
+      "text": "Haan! Hazaar baar haan!",
+      "en": "Yes! A thousand times yes!"
+     },
+     {
+      "text": "Aisi baat phone pe nahi. Mil ke.",
+      "en": "Not over the phone. In person."
+     },
+     {
+      "text": "Jo tumhara jawaab, wahi mera.",
+      "en": "Whatever your answer is, that's mine."
+     },
+     {
+      "text": "Poocha kisne? Usme toh sirf horn tha.",
+      "en": "Who asked? It was nothing but horn."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      1
+     ]
+    },
+    "say": "Phone bag mein tha. Auto wala horn maar ke side maang raha tha. Hazaar baar haan?",
+    "en": "The phone was in my bag. That was the auto driver honking to get past. A thousand times yes?"
+   },
+   {
+    "when": {
+     "3": [
+      2
+     ]
+    },
+    "say": "Phone bag mein tha. Poora horn hi horn hai. Auto wale se mil ke jawaab doge?",
+    "en": "The phone was in my bag. It's all horn. So you'll answer the auto driver in person?"
+   },
+   {
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "'Dil khush ho gaya.' Phone bag mein tha. Chaalis second auto ka horn hai.",
+    "en": "'It made my day.' The phone was in my bag. It's forty seconds of an auto's horn."
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Do baar, chupke se? Phone bag mein tha. Chaalis second auto ka horn hai.",
+    "en": "Twice, secretly? The phone was in my bag. It's forty seconds of an auto's horn."
+   },
+   {
+    "when": {
+     "1": [
+      4
+     ]
+    },
+    "say": "Thaki hui awaaz? Phone bag mein tha. Woh auto ka horn tha.",
+    "en": "I sounded tired? The phone was in my bag. That was the auto's horn."
+   },
+   {
+    "say": "Soch ke reply doge? Phone bag mein tha. Auto ke horn ka kya reply hota hai?",
+    "en": "You'll think about your answer? The phone was in my bag. What do you reply to a horn?"
+   }
+  ],
+  "won": {
+   "say": "Suna tha! Sach mein suna tha. Ruko, ab asli wala bolti hoon.",
+   "en": "You did listen! You really did. Wait, now I'll say the real one."
+  },
+  "after": {
+   "say": "Asli voice note bhej diya hai. Paanch second ka. Akele mein sunna.",
+   "en": "I've sent the real one. Five seconds. Listen to it alone."
+  }
+ },
+ {
+  "id": "n11",
+  "title": "Point Saat",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Maine ghar ke rules likh ke bheje the. Padh liye?",
+    "en": "I wrote the house rules and sent them to you. Have you read them?",
+    "replies": [
+     {
+      "text": "Padh liye. Sab manzoor.",
+      "en": "I have. I accept them all."
+     },
+     {
+      "text": "Haan. Point teen thoda strict hai.",
+      "en": "Yes. Point three is a bit strict."
+     },
+     {
+      "text": "Do baar padhe. Bahut fair hain.",
+      "en": "I read them twice. Very fair."
+     },
+     {
+      "text": "Upar upar se. Theek hi lage.",
+      "en": "I skimmed them. They looked fine."
+     }
+    ]
+   },
+   {
+    "say": "Good. Toh koi sawaal?",
+    "en": "Good. Any questions?",
+    "replies": [
+     {
+      "text": "Nahi. Itna saaf toh sarkar bhi nahi likhti.",
+      "en": "None. Even the government doesn't write this clearly."
+     },
+     {
+      "text": "Bas font thoda chhota tha.",
+      "en": "Only that the print was small.",
+      "react": {
+       "say": "Font chhota tha? Phir kareeb se padha hoga.",
+       "en": "The print was small? Then you must have read it closely."
+      }
+     },
+     {
+      "text": "Tumne likha hai, toh sahi hi hoga.",
+      "en": "You wrote them, so they must be right."
+     },
+     {
+      "text": "Yeh Mummy ko bhi bhejna chahiye.",
+      "en": "You should send them to my mother too."
+     }
+    ]
+   },
+   {
+    "say": "Toh sign kar do. Point saat aaj se shuru karein?",
+    "en": "Then sign here. Shall we start with point seven today?",
+    "replies": [
+     {
+      "text": "Haan haan. Aaj se hi.",
+      "en": "Yes, yes. From today."
+     },
+     {
+      "text": "Point saat toh mera favourite hai.",
+      "en": "Point seven is my favourite."
+     },
+     {
+      "text": "Kal se? Aaj thoda thaka hoon.",
+      "en": "From tomorrow? I'm a bit tired today."
+     },
+     {
+      "text": "Pehle point saat zor se padho.",
+      "en": "First read point seven out loud."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      2
+     ]
+    },
+    "say": "Favourite? Point saat: 'Jisne yeh padha nahi, bartan umar bhar uske.'",
+    "en": "Your favourite? Point seven: 'Whoever has not read this does the dishes for life.'"
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Point teen pe sirf ek smiley hai. Strict wala saat hai: bartan umar bhar tumhare.",
+    "en": "Point three is only a smiley. Seven is the strict one: the dishes are yours for life."
+   },
+   {
+    "when": {
+     "3": [
+      3
+     ]
+    },
+    "say": "Kal se theek hai. Point saat: 'Jisne padha nahi, bartan umar bhar uske.'",
+    "en": "Tomorrow is fine. Point seven: 'Whoever has not read this does the dishes for life.'"
+   },
+   {
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "Sab manzoor? Point saat: 'Jisne padha nahi, bartan umar bhar uske.' Yahan sign.",
+    "en": "All accepted? Point seven: 'Whoever has not read this does the dishes for life.' Sign here."
+   },
+   {
+    "say": "Aaj se hi. Point saat: 'Jisne padha nahi, bartan umar bhar uske.'",
+    "en": "From today, then. Point seven: 'Whoever has not read this does the dishes for life.'"
+   }
+  ],
+  "won": {
+   "say": "'Jisne padha nahi, bartan uske.' Uff. Ek line se bach gaye tum.",
+   "en": "'Whoever has not read this does the dishes.' Oh, you escaped by one line."
+  },
+  "after": {
+   "say": "Tumhare wifi wale rules maine bhi nahi padhe the. Chalo, bartan saath mein.",
+   "en": "I never read your wifi rules either. Come on, we'll do the dishes together."
+  }
+ },
+ {
+  "id": "m7",
+  "title": "Interval Ke Baad",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Shh. Aa gaye? Film kaisi thi? Aunty bhi usi show mein thi.",
+    "en": "Shh. You're back? How was the film? Aunty was at the same show.",
+    "replies": [
+     {
+      "text": "Bahut achhi. End mein sab roye.",
+      "en": "Very good. Everybody cried at the end."
+     },
+     {
+      "text": "Theek thi. Thodi lambi thi.",
+      "en": "It was all right. A bit long."
+     },
+     {
+      "text": "Mast. Aapko bhi dikhaunga.",
+      "en": "Great. I'll take you to see it too."
+     },
+     {
+      "text": "Gaane achhe the. Kahani purani.",
+      "en": "Nice songs. The story was old."
+     }
+    ]
+   },
+   {
+    "say": "Achha. Popcorn khaya, ya bhookhe ho?",
+    "en": "I see. Did you have popcorn, or are you hungry?",
+    "replies": [
+     {
+      "text": "Khaya. Aapki dal yaad aayi.",
+      "en": "I did. It made me think of your dal."
+     },
+     {
+      "text": "Teen sau ka popcorn? Kabhi nahi.",
+      "en": "Popcorn for three hundred? Never.",
+      "react": {
+       "say": "Shabash. Itni samajh ghadi dekhne mein bhi lagao.",
+       "en": "Well done. Now use that good sense on the clock too."
+      }
+     },
+     {
+      "text": "Bas samosa. Thanda tha.",
+      "en": "Only a samosa. It was cold."
+     },
+     {
+      "text": "Bhookh hai. Kuch bacha hai?",
+      "en": "I'm hungry. Is there anything left?"
+     }
+    ]
+   },
+   {
+    "say": "Garam karti hoon. Aur interval ke baad kya hua?",
+    "en": "I'll heat something. And what happened after the interval?",
+    "replies": [
+     {
+      "text": "Hero wapas aa gaya. Seedha shaadi mein.",
+      "en": "The hero came back. Straight into the wedding."
+     },
+     {
+      "text": "Maar-dhaad. Aapko pasand nahi aati.",
+      "en": "A lot of fighting. You wouldn't like it."
+     },
+     {
+      "text": "Main so gaya tha. Sach mein.",
+      "en": "I fell asleep. Really."
+     },
+     {
+      "text": "Interval ke baad main wahan nahi tha.",
+      "en": "After the interval I wasn't there."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      3
+     ]
+    },
+    "say": "So gaye the? Projector interval mein kharab ho gaya. Sab ghar aa gaye. Tum kahan soye, beta?",
+    "en": "You fell asleep? The projector broke at the interval. Everybody came home. Where did you sleep, dear?"
+   },
+   {
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "End mein sab roye? Projector interval mein kharab ho gaya tha, beta. End hua hi nahi.",
+    "en": "Everybody cried at the end? The projector broke at the interval, dear. There was no end."
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Lambi thi? Projector interval mein kharab ho gaya tha, beta. Aunty gyarah baje ghar pe thi.",
+    "en": "A bit long? The projector broke at the interval, dear. Aunty was home at eleven."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Haan, dikhana. Aunty ko bhi. Projector interval mein kharab ho gaya tha, beta.",
+    "en": "Yes, do take me. Aunty too. The projector broke at the interval, dear."
+   },
+   {
+    "say": "Projector interval mein kharab ho gaya tha, beta. Baaki ki kahani kisne sunayi?",
+    "en": "The projector broke at the interval, dear. Who told you the rest of the story?"
+   }
+  ],
+  "won": {
+   "say": "Haan. Projector kharab ho gaya tha. Aunty ne bataya. Khaana kha lo, phir batana.",
+   "en": "No. The projector broke. Aunty told me. Eat first, then tell me the rest."
+  },
+  "after": {
+   "say": "Chalo, so jao. Kal hum dono dekhenge. Interval ke baad bhi.",
+   "en": "Go to sleep now. Tomorrow we'll go, you and I. The part after the interval too."
+  }
+ },
+ {
+  "id": "m6",
+  "title": "Scooter Ko Bukhaar",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Shh. Papa ko subah scooter chahiye. Itni raat ko kaise aaye, beta?",
+    "en": "Shh. Papa needs the scooter in the morning. How did you get home so late, dear?",
+    "replies": [
+     {
+      "text": "Cab se, Mummy. Ekdum safe.",
+      "en": "By cab, Mummy. Perfectly safe."
+     },
+     {
+      "text": "Dost ne chhoda. Gate tak.",
+      "en": "A friend dropped me. Right at the gate."
+     },
+     {
+      "text": "Auto mil gaya. Bhaiya achhe the.",
+      "en": "I found an auto. The driver was nice."
+     },
+     {
+      "text": "Paidal. Hawa achhi chal rahi thi.",
+      "en": "On foot. There was a nice breeze."
+     }
+    ]
+   },
+   {
+    "say": "Achha kiya. Neeche watchman jaag raha tha?",
+    "en": "Good. Was the watchman awake?",
+    "replies": [
+     {
+      "text": "So raha tha. Kharrate bhi le raha tha.",
+      "en": "He was asleep. Snoring, too."
+     },
+     {
+      "text": "Haan. Usne hi gate khola.",
+      "en": "Yes. He opened the gate for me."
+     },
+     {
+      "text": "Dekha nahi. Seedha upar aaya.",
+      "en": "I didn't look. I came straight up."
+     },
+     {
+      "text": "Haan. Aapko yaad kar raha tha.",
+      "en": "He was. He was asking about you.",
+      "react": {
+       "say": "Mujhe? Ya mere paranthe?",
+       "en": "About me? Or about my paranthas?"
+      }
+     }
+    ]
+   },
+   {
+    "say": "Main neeche gayi thi abhi. Scooter garam hai. Kyun?",
+    "en": "I was just downstairs. The scooter is warm. Why?",
+    "replies": [
+     {
+      "text": "Dhoop mein khada tha na, Mummy.",
+      "en": "It was standing in the sun, Mummy."
+     },
+     {
+      "text": "Purana hai. Garam rehta hoga.",
+      "en": "It's old. It must stay warm."
+     },
+     {
+      "text": "Kisi ne galti se chala diya hoga.",
+      "en": "Somebody must have taken it by mistake."
+     },
+     {
+      "text": "Petrol bharwa diya hai. Full.",
+      "en": "I had it filled up. Full tank."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      1
+     ]
+    },
+    "say": "Dhoop? Raat ke do baje? Chaand se itni garmi nahi aati, beta.",
+    "en": "The sun? At two in the night? The moon isn't that warm, dear."
+   },
+   {
+    "when": {
+     "1": [
+      1
+     ]
+    },
+    "say": "Cab se aaye tum, aur scooter thak gaya? Bukhaar hai kya usko?",
+    "en": "You came by cab, and the scooter is worn out? Does it have a fever?"
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Dost ne tumhe chhoda. Toh scooter kisko chhod ke aaya?",
+    "en": "Your friend dropped you. So who did the scooter drop?"
+   },
+   {
+    "when": {
+     "1": [
+      4
+     ]
+    },
+    "say": "Tum paidal aaye? Scooter bhi peeche peeche paidal aaya hoga.",
+    "en": "You walked? Then the scooter must have walked behind you."
+   },
+   {
+    "say": "Auto wale bhaiya achhe the. Papa ke scooter pe auto chalate hain?",
+    "en": "The auto driver was nice. Does he drive his auto on Papa's scooter?"
+   }
+  ],
+  "won": {
+   "say": "Full? Papa subah bolenge, 'chamatkar ho gaya.' Chalo, haath dho lo.",
+   "en": "Full? In the morning Papa will say it's a miracle. Go on, wash your hands."
+  },
+  "after": {
+   "say": "Papa ko nahi bataungi. Kal mujhe bhi ghuma laana. Unke uthne se pehle.",
+   "en": "I won't tell Papa. Take me for a ride tomorrow. Before he wakes up."
+  }
+ },
+ {
+  "id": "m5",
+  "title": "Doosra Baazu",
+  "quote": 1,
+  "way": {
+   "3": 4
+  },
+  "steps": [
+   {
+    "say": "Shh. Neend nahi aayi, toh baithi bun rahi thi. Thand thi? Naya sweater pehna tha?",
+    "en": "Shh. I couldn't sleep, so I sat here knitting. Was it cold? Did you wear the new sweater?",
+    "replies": [
+     {
+      "text": "Haan, Mummy. Bahut garam hai.",
+      "en": "Yes, Mummy. It's so warm."
+     },
+     {
+      "text": "Pehna tha. Sabne tareef ki.",
+      "en": "I did. Everybody praised it."
+     },
+     {
+      "text": "Haan. Andar pehna tha, dikha nahi hoga.",
+      "en": "Yes. Underneath, that's why you didn't see it."
+     },
+     {
+      "text": "Pehna tha. Abhi cab mein utara.",
+      "en": "I did. I just took it off in the cab."
+     }
+    ]
+   },
+   {
+    "say": "Achha, beta. Rang kaisa laga?",
+    "en": "Good, dear. How did you like the colour?",
+    "replies": [
+     {
+      "text": "Bahut pyaara. Aapki pasand hai na.",
+      "en": "Lovely. It's your taste after all."
+     },
+     {
+      "text": "Mujhpe achha lagta hai.",
+      "en": "It suits me."
+     },
+     {
+      "text": "Raat mein thoda kaala lag raha tha.",
+      "en": "It looked a bit black at night.",
+      "react": {
+       "say": "Raat mein sab kuch kaala lagta hai, beta. Tumhare bahane bhi.",
+       "en": "Everything looks black at night, dear. Your excuses too."
+      }
+     },
+     {
+      "text": "Mere joote se match karta hai.",
+      "en": "It matches my shoes."
+     }
+    ]
+   },
+   {
+    "say": "Aur baazu? Doosra wala theek baitha?",
+    "en": "And the sleeves? Did the second one fit?",
+    "replies": [
+     {
+      "text": "Haan. Dono ekdum perfect.",
+      "en": "Yes. Both are perfect."
+     },
+     {
+      "text": "Thoda lamba hai. Mod liya tha.",
+      "en": "It's a bit long. I turned it up."
+     },
+     {
+      "text": "Doosra wala toh zyada achha hai.",
+      "en": "The second one is even better."
+     },
+     {
+      "text": "Doosra? Woh toh aapki god mein hai.",
+      "en": "The second one? That's in your lap."
+     }
+    ]
+   }
+  ],
+  "closes": [
+   {
+    "when": {
+     "3": [
+      2
+     ]
+    },
+    "say": "Lamba hai? Beta, doosra baazu abhi bana hi nahi. Salaai pe hai.",
+    "en": "Too long? Dear, the second sleeve doesn't exist yet. It's on the needles."
+   },
+   {
+    "when": {
+     "1": [
+      2
+     ]
+    },
+    "say": "Sabne tareef ki? Ek baazu wale sweater ki? Bade achhe dost hain.",
+    "en": "Everybody praised it? A sweater with one sleeve? What nice friends."
+   },
+   {
+    "when": {
+     "1": [
+      3
+     ]
+    },
+    "say": "Andar pehna tha? Beta, sweater meri god mein hai. Ek baazu baaki hai.",
+    "en": "Underneath? Dear, the sweater is in my lap. One sleeve is still missing."
+   },
+   {
+    "when": {
+     "1": [
+      4
+     ]
+    },
+    "say": "Cab mein utara? Beta, sweater meri god mein hai. Cab wala bhi yahin hai kya?",
+    "en": "You took it off in the cab? Dear, it's in my lap. Is the cab driver here too?"
+   },
+   {
+    "say": "Bahut garam hai? Haan, meri god mein hai na. Ek baazu baaki hai.",
+    "en": "It's so warm? Yes, because it's in my lap. One sleeve is still missing."
+   }
+  ],
+  "won": {
+   "say": "Dekh liya? Haath idhar karo. Lambaai naapni hai.",
+   "en": "You noticed? Give me your arm. I have to measure it."
+  },
+  "after": {
+   "say": "Kal tak ho jaayega. Agli baar dono baazu ke saath jaana. Aur jaldi aana.",
+   "en": "It will be done tomorrow. Next time go out with both sleeves. And come home early."
+  }
  }
 ]
