@@ -8,6 +8,8 @@ import { cut, aloud } from '../lib/live.js'
 import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
 import { spend, afford, ever } from '../lib/limits.js'
+import { PRIVATE } from '../lib/mine.js'
+import { find, before } from '../api/hear.js'
 import { alike } from '../lib/alike.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
@@ -142,6 +144,14 @@ test('the stop for the whole time: a mark before each part, and an end', async (
   await assert.rejects(ever(10, { count: async () => { throw new Error('away') } }))
   assert.deepEqual([await ever(10, store), await ever(480.5, store), marks.at(-1)], [true, true, 39])
   assert.deepEqual([await ever(20, store), marks.at(-1), await ever(490, store), await ever(1, store)], [true, 40, false, true])
+})
+
+test('a question of the player: nothing with a number, a link or an account in it is sent, and only a sealed one is asked', () => {
+  for (const bad of ['call 98765', 'रात के ३ बजे', 'www.x', 'a@b', 'see x.com', '#you']) assert.ok(PRIVATE.test(bad), bad)
+  assert.ok(!PRIVATE.test('Woh kaun hai, jo tumhari har photo like karta hai?'))
+  const own = { ask: { say: 'Kaun hai?' }, replies: [{ say: 'Koi nahi.' }] }
+  assert.equal(find('mine', 'q', 'riya'), null); assert.equal(find('mine', 'q', 'riya', own).say, 'Kaun hai?')
+  assert.deepEqual(before([{ round: 'mine', q: 'q', said: 'x', seal: 'y'.repeat(32) }], 'riya', own), [], 'words without the right seal do not count')
 })
 
 test('the test bench knows the same line in other letters, and another line', () => {

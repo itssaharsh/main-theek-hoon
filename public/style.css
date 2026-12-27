@@ -81,7 +81,7 @@ ol li:nth-child(6){box-shadow:0 5px 0 #6d675f inset,0 9px 0 #3b3632 inset}
 
 /* the way in and out: the room grows out of the house, the words come after it */
 .talk,.end{view-transition-name:room}
-header{view-transition-name:top}.panel{view-transition-name:words}
+header{view-transition-name:top}.paper{view-transition-name:paper}.panel{view-transition-name:words}
 ::view-transition-group(room){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
 ::view-transition-old(room),::view-transition-new(room){width:100%;height:100%;object-fit:cover;object-position:50% 0;animation-duration:.6s}
 ::view-transition-new(words){animation-delay:.25s;animation-fill-mode:both}
@@ -128,6 +128,15 @@ header{view-transition-name:top}.panel{view-transition-name:words}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .soft{min-height:52px;border-radius:16px;box-shadow:0 0 0 2px #ffe3b066 inset;font-weight:600}
 .soft:active{background:#fff1d61f}
+.paper{position:absolute;z-index:2;bottom:auto;height:auto;top:calc(max(12px,env(safe-area-inset-top)) + 58px);inset-inline:var(--gap);max-width:430px;margin-inline:auto;padding:12px 16px 14px;border-radius:4px;background:linear-gradient(var(--paper),var(--paper-2));color:var(--ink);box-shadow:0 18px 44px #000a;rotate:-.6deg}
+.paper h2 button{display:block;min-height:34px;padding-right:44px;color:var(--maroon);font:700 23px/1.15 Kalam,cursive;text-align:left}
+.paper h2 button::after{content:"";position:absolute;inset:0 52px 0 0}.paper h2 button[aria-expanded=true]::after{display:none} /* shut, the whole paper opens it */
+.paper .x{position:absolute;z-index:1;top:4px;right:4px;display:grid;place-items:center;width:44px;height:44px;color:var(--ink-2)}
+.paper p{line-height:1.3}.paper .fine{margin-top:10px;font-size:13px;color:var(--ink-2)}.paper .note{margin-bottom:8px;font-weight:600;color:var(--maroon)}
+.paper textarea,.paper input{display:block;width:100%;margin-top:8px;padding:10px 12px;border:0;border-radius:8px;background:#fffaf0;box-shadow:0 0 0 1.5px #b98a4a inset;color:var(--ink);font:400 18px/1.35 Hind,sans-serif;resize:none}
+.paper .soft{box-shadow:0 0 0 2px #8c1c2b59 inset;color:var(--maroon);width:100%}.paper .go{margin-top:12px;min-height:52px;font-size:18px;box-shadow:0 1px 0 #fff9 inset,0 4px 0 #b0600c}.paper .row{margin-top:12px}.paper .row .go{margin:0}.paper .go+.soft,.paper p+.soft{margin-top:14px}
+.door.post :is(.who,#rule,#choose){display:none}.door.post #enter{background:none;color:inherit;box-shadow:0 0 0 2px #ffe3b066 inset}
+.door #letter-off{order:9;min-height:44px;margin-top:10px;padding:2px 18px 0;font-size:14px}
 
 @media (orientation:landscape) and (min-width:820px){
  .sky{height:clamp(150px,25vh,260px)}h1{font-size:min(7.6vw,16vh)}h1 br{display:none}.door .lead{font-size:27px}.door .small{font-size:16px}
@@ -137,6 +146,7 @@ header{view-transition-name:top}.panel{view-transition-name:words}
  .panel{inset:0 6vw 0 auto;width:440px;padding:0;display:grid;align-content:center}
  .door{inset:0 0 0 auto;width:min(38vw,480px);padding:0 5vw 0 0;align-content:center;justify-items:start;text-align:left;background:none}
  .sky,ol li{padding-right:36vw}
+ .paper{inset-inline:6vw auto;width:430px;margin:0;top:104px}
 }
 @media (max-height:780px){.end .quotes:has(blockquote+blockquote){margin-block:12px}.end .panel:has(blockquote+blockquote) .mini{display:none}} /* two last words need the room */
 @media (max-height:700px) and (orientation:portrait){.where{font-size:13px}.house:has(.door:not([hidden])) li:first-child .name{visibility:hidden}.replies{gap:7px;min-height:240px}.reply{min-height:52px;padding-block:6px 4px}.line{font-size:20px}h1{font-size:64px}.sky{height:236px}.big{font-size:130px}.mini{width:58px}.door .lead{font-size:18px}}

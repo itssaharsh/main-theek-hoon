@@ -31,6 +31,8 @@ if (/^(hi|en)$/.test(url.get('lang'))) kept.lang = url.get('lang')
 if (url.has('open')) kept.reached = LOWEST // the link for judges: every floor is open
 
 const draw = (e, f) => { e.draw = f; f(); return e } // f writes e's text; it runs again when the language changes
+const NAME = { riya: 'Riya', kabir: 'Kabir', mummy: 'Mummy' }
+let post = null // a question that somebody sent to this player by link
 let W, game = begin(0), who = kept.who // who asks on this floor: riya, kabir or mummy
 const both = l => kept.lang === 'en' ? [l.en, ''] : [l.say ?? l.text ?? l.hi, l.en] // the big line and the small one under it
 const put = (id, l) => draw($(id), () => { const [a, b] = both(l); $(id).textContent = a; $(id + '-en').textContent = b })
@@ -66,7 +68,8 @@ function words() { // everything the page itself says, in the chosen language
   W = WORDS[kept.lang]; document.documentElement.lang = kept.lang === 'en' ? 'en' : 'hi-Latn'
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === kept.lang)
   for (const b of document.querySelectorAll('[data-who]')) b.setAttribute('aria-pressed', b.dataset.who === kept.who)
-  for (const [id, w] of Object.entries({ lead: W.lead(kept.who === 'kabir' ? 'Kabir' : 'Riya'), who: W.who, rule: W.rule, choose: W.choose, skip: W.skip, 'count-ask': W.countAsk, count: W.count, enter: $('enter').disabled ? W.wait : W.start, 'mic-text': deaf ? W.micOff : W.mic, again: W.again, share: W.share, map: W.map })) $(id).textContent = w
+  for (const [id, w] of Object.entries({ lead: W.lead(kept.who === 'kabir' ? 'Kabir' : 'Riya'), who: W.who, rule: W.rule, choose: W.choose, skip: W.skip, 'count-ask': W.countAsk, count: W.count, enter: $('enter').disabled ? W.wait : W.start, 'mic-text': deaf ? W.micOff : W.mic, again: W.again, share: W.share, map: W.map, letter: W.letterPlay, 'letter-off': W.del })) $(id).textContent = w
+  $('door').classList.toggle('post', !!post); if (post) $('lead').textContent = W.letterLead(NAME[post.mine.who])
   ;[...$('floors').children].forEach((li, i) => { li.querySelector('.name').textContent = floorName(floors[i]) })
   $('where').textContent = (game.floor + 1) + '. ' + floorName(floors[game.floor])
 }
@@ -75,7 +78,7 @@ function trail(floor, won) { // a whole or a broken heart stays on every floor y
   if (floor != null) $('floors').children[floor].dataset.heart = won ? 'kept' : 'broke'
 }
 let refresh = null // draws the end card again when the language changes; everything in a round draws itself, see draw()
-for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { kept.lang = b.dataset.lang; keep(); words(); for (const e of document.querySelectorAll('#line, #replies *, #down')) e.draw?.(); refresh?.() }
+for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { kept.lang = b.dataset.lang; keep(); words(); for (const e of document.querySelectorAll('#line, #replies *, #down')) e.draw?.(); refresh?.(); paper(sheet) }
 for (const b of document.querySelectorAll('[data-who]')) b.onclick = () => { if (playing) return; who = kept.who = b.dataset.who; keep(); words(); first() }
 
 // ---- one round
@@ -113,7 +116,7 @@ function choose(r, q, signal, last) { // shows the four replies, waits for one, 
         mic.className = 'mic thinking'; $('mic-text').textContent = W.micWait
         if (audio) {
           const k = 'hmm-' + (1 + again++ % 2), form = new FormData(); speak(voiceOf(SMALL(), k), small(k).say) // she thinks aloud
-          form.set('audio', audio); form.set('talk', JSON.stringify({ round: r.id, q: q.key, who, past: told.slice(-12), used: used.slice(-30), clash: clashed, last }))
+          form.set('audio', audio); form.set('talk', JSON.stringify({ round: r.id, q: q.key, who, past: told.slice(-12), used: used.slice(-30), clash: clashed, last, ...(letter && { own: letter }) }))
           const a = await soon(fetch('api/hear', { method: 'POST', body: form, signal: over.signal }), 14000)
           if (over.signal.aborted) return
           if (!a || (!a.ok && a.status !== 413)) return closed() // 413: hardly anything was recorded
@@ -175,9 +178,10 @@ async function play(r, signal) {
 }
 
 // The player said something of their own. She makes a trap of it, of the answer to that another one, and so on; then she counts together what was said.
+const mine = b => b && URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))], { type: 'audio/mpeg' }))
 const DEPTH = () => who === 'mummy' ? 5 : game.floor ? 4 : 3 // so many answers of one's own in a row
 async function duel(heard, r, signal, live) {
-  const mine = b => b && URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))], { type: 'audio/mpeg' })), about = { text: heard.said, en: heard.said }
+  const about = { text: heard.said, en: heard.said }
   for (let n = 1; ; n++) {
     clashed = heard.clash || clashed
     const own = mine(heard.voice), { x, y } = heard
@@ -205,11 +209,14 @@ async function duel(heard, r, signal, live) {
 async function room(floor, id) { // you come into this floor's room; the round that was played least is asked, or the one that is asked again
   const f = floors[floor]; who = asks(floor)
   const r = round(id) || round(url.get('round')) || round(pick(f.rounds, kept.seen))
-  kept.seen[r.id] = (kept.seen[r.id] || 0) + 1; keep()
+  kept.seen[r.id] = (kept.seen[r.id] || 0) + 1; keep(); await light(floor)
+  return r
+}
+async function light(floor) {
+  const f = floors[floor]
   $('wide').srcset = 'floors/' + f.id + '-wide.webp'; $('tall').src = 'floors/' + f.id + '-tall.webp'
   await Promise.race([$('tall').decode().catch(() => {}), wait(1500)]) // the room is lit when you come in
   if ($('talk').hidden) await walk(floor, () => { words(); hearts(game.hearts); $('line').draw = null; $('line').textContent = $('line-en').textContent = ''; $('replies').replaceChildren(); show('mic', false); show('down', false); screen('talk') })?.updateCallbackDone
-  return r
 }
 function ready(floor, from) { // the next room and its first line are fetched while she has the last word
   const id = pick(floors[floor].rounds, kept.seen), by = asks(floor)
@@ -268,7 +275,7 @@ async function descend(floor, lost) { // lost: the round that broke the last hea
     if (game.over) {
       tally('games', [floor + 1, was + 1, game.hearts])
       const mummy = falls() ? await visit() : null
-      refresh = () => card(end, mummy); return void walk(was, () => { refresh(); screen('end') })
+      refresh = () => card(end, mummy); return void walk(was, () => { refresh(); screen('end'); paper('shut') })
     }
     if (game.floor !== was) { await walk(was, () => { lookAt(was); show('door', false); screen('house') })?.finished; lookAt(game.floor); words(); noise('drop'); await wait(1900) }
   }
@@ -284,7 +291,6 @@ function send() { // sent twice is counted once, see api/count.js
   for (const m of kept.marks) fetch('api/count', { method: 'POST', keepalive: true, body: JSON.stringify(m) }).then(a => { if (a.ok || a.status === 400) { kept.marks = kept.marks.filter(x => x !== m); keep() } }).catch(() => {})
 }
 
-const NAME = { riya: 'Riya', kabir: 'Kabir', mummy: 'Mummy' }
 function card(end, mummy) { // her last line stands large, what you said small under it; then Mummy's
   const won = game.over === 'forgiven', f = floors[game.floor]
   $('end-picture').src = 'floors/' + f.id + ($('tall').currentSrc.includes('-wide') ? '-wide' : '-tall') + '.webp'; $('end-big').textContent = won ? W.forgiven : game.floor + 1; $('end-big').className = won ? 'big words' : 'big'
@@ -300,7 +306,67 @@ function card(end, mummy) { // her last line stands large, what you said small u
   }
 }
 
-function home() { refresh = null; game = begin(0); who = kept.who; words(); hearts(HEARTS); show('door'); show('choose', kept.reached > 0); screen('house'); lookAt(0, true) }
+// ---- 'What happened to you?': the question that once trapped the player is asked at once. It is kept only when the player makes a link of it
+let letter = null, sheet = null, wrote = '', trap = null // the player's own question while it is played; what the paper shows; what was written; the last question that was made
+async function theirs(l) {
+  if (playing) return; playing = true; hush(); const was = game, by = who
+  try {
+    letter = { mine: l.mine, sealOf: l.sealOf }; who = l.mine.who; game = { ...begin(1), floor: 1 }; told = []; used = []; clashed = null; deaf = false; await light(1)
+    const q = { key: 'q', ...l.mine.ask, replies: l.mine.replies }, r = { id: 'mine' }, now = x => x, hmm = small('hmm-1')
+    put('line', q); await speak(mine(l.voice), q.say)
+    let heard = await choose(r, q)
+    if (heard.pick != null) { // a tapped reply is an answer too: she makes a trap of it
+      const form = new FormData(); form.set('talk', JSON.stringify({ round: 'mine', q: 'q', tap: heard.pick, who, past: [], used, own: letter })); speak(voiceOf(SMALL(), 'hmm-1'), hmm.say)
+      const a = await soon(fetch('api/hear', { method: 'POST', body: form }).catch(() => null), 14000); heard = { end: 'won', said: both(q.replies[heard.pick])[0], ...(a?.ok && await a.json()) }; if (heard.trap) delete heard.end // when nothing comes back, nobody loses
+    }
+    told.push({ round: 'mine', q: 'q', said: heard.said, seal: heard.seal })
+    const end = await duel(heard, r, null, now), p = el('p', end.won ? 'kept' : 'lost'); noise(end.won ? 'hearts' : 'sting')
+    $('replies').append(draw(p, () => { p.textContent = end.won ? W.mineWon : W.mineLost })); await turn(r, end, 'back')
+  } finally { letter = null; game = was; who = by; playing = false; words(); hearts(game.hearts); refresh?.() }
+}
+function paper(show_, note) { // shut: only its title; ask: tell what happened; done: make a link; sent: the link
+  sheet = show_; $('paper').hidden = !sheet; if (!sheet) return
+  const box = $('paper-in'), name = NAME[kept.who], button = (cls, text, on) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = on; return b }, p = (cls, text) => el('p', cls, text)
+  $('paper-title').textContent = W.mineTitle; $('paper-title').onclick = () => { if (sheet === 'shut') paper('ask') }; $('paper-title').setAttribute('aria-expanded', sheet !== 'shut'); $('paper-x').setAttribute('aria-label', W.close); $('paper-x').onclick = () => { hush(); paper(null) }
+  if (sheet === 'shut') return box.replaceChildren(p('', W.mineSub(name)))
+  if (sheet === 'wait') return box.replaceChildren(p('', W.mineWait))
+  if (sheet === 'done') return box.replaceChildren(...(note ? [p('note', note)] : []), ...(trap.mine.send ? [p('', W.mineSend), p('fine', W.mineRule), button('go', W.mineLink, link)] : [p('', W.mineOnly)]), button('soft', W.mineMore, () => { wrote = ''; paper('ask') }))
+  if (sheet === 'sent') { const i = el('input'); i.readOnly = true; i.value = trap.link; i.setAttribute('aria-label', W.share); i.onfocus = () => i.select(); return box.replaceChildren(p('', note || W.mineSend), i, el('div', 'row')), box.lastChild.append(button('soft', W.share, pass), button('soft', W.del, async () => { const a = await fetch('api/mine?id=' + trap.id, { method: 'DELETE' }).catch(() => null); if (a?.ok) { wrote = ''; paper('ask', W.gone) } else paper('sent', W.mineFail) })) }
+  const t = el('textarea'), row = el('div', 'row'); t.maxLength = 200; t.rows = 2; t.value = wrote; t.placeholder = W.mineHint; t.setAttribute('aria-label', W.mineTitle); t.oninput = () => { wrote = t.value }
+  const say_ = button('soft', W.mineMic, async () => {
+    if (say_.disabled) return; say_.disabled = true; hush(); say_.textContent = W.micOn
+    const audio = await listen({ onLevel: v => say_.style.setProperty('--v', v) }).catch(() => null)
+    if (sheet !== 'ask') return
+    if (audio) tell('audio', audio); else paper('ask', W.mineNothing)
+  }); say_.hidden = !canHear()
+  row.append(say_, button('go', W.mineAsk, () => { if (wrote.trim()) tell('words', wrote); else t.focus() }))
+  const n = p('note', note || ''); n.setAttribute('role', 'status'); box.replaceChildren(...(note ? [n] : []), t, row, p('fine', W.mineNote))
+  if (note === W.help) { const a = el('a', '', note); a.href = 'tel:14416'; n.replaceChildren(a) }
+}
+async function tell(kind, what) { // off it goes, and she asks it
+  unlock(); paper('wait'); const form = new FormData(); form.set('who', kept.who); form.set(kind, what)
+  const a = await soon(fetch('api/mine', { method: 'POST', body: form }).catch(() => null), 25000), l = a?.ok ? await a.json().catch(() => null) : null
+  if (sheet !== 'wait') return // closed in the meantime
+  if (!l?.mine) return paper('ask', !l ? W.mineFail : { sad: W.help, no: W.mineNo, nothing: W.mineNothing }[l.kind])
+  trap = l; await theirs(l); paper('done'); await walk(1, () => screen('end'))?.finished
+}
+async function link() {
+  const form = new FormData(); form.set('keep', JSON.stringify({ mine: trap.mine, sealOf: trap.sealOf })); paper('wait')
+  const a = await soon(fetch('api/mine', { method: 'POST', body: form }).catch(() => null), 20000), l = a?.ok ? await a.json().catch(() => null) : null
+  if (!l?.id) return paper('done', W.mineFail)
+  trap = { ...trap, id: l.id, link: location.origin + location.pathname + '?mine=' + l.id }; paper('sent')
+}
+async function pass() { try { if (navigator.share) return await navigator.share({ text: W.mineBrag, url: trap.link }); await navigator.clipboard.writeText(W.mineBrag + ' ' + trap.link); paper('sent', W.copied) } catch {} }
+async function letters() { // somebody opened such a link
+  const id = url.get('mine'); if (!id) return
+  const a = await soon(fetch('api/mine?id=' + encodeURIComponent(id)).catch(() => null), 8000)
+  if (!a?.ok) { $('lead').textContent = W.letterGone; return }
+  post = await a.json(); show('letter'); show('letter-off'); words()
+  $('letter').onclick = async () => { const l = post; await theirs(l); post = null; show('letter', false); show('letter-off', false); await walk(1, home)?.finished }
+  $('letter-off').onclick = async () => { const x = await fetch('api/mine?id=' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => null); if (!x?.ok) return; post = null; show('letter', false); show('letter-off', false); words(); $('lead').textContent = W.gone }
+}
+
+function home() { refresh = null; paper(null); game = begin(0); who = kept.who; words(); hearts(HEARTS); show('door'); show('choose', kept.reached > 0); screen('house'); lookAt(0, true) }
 $('talk').onclick = e => { if (!e.target.closest('button')) hush() } // a tap on the picture skips the rest of a line
 $('enter').onclick = () => enter(0); $('map').onclick = () => { if (playing) return; const at = game.floor; home(); $('house').scrollTop = $('floors').children[at].offsetTop - innerHeight * 0.16 } // where you just were
 addEventListener('resize', () => { if (document.body.dataset.screen === 'house') lookAt(game.floor, !$('door').hidden) })
@@ -309,4 +375,4 @@ home()
 new Image().src = 'floors/' + floors[0].id + '-tall.webp'
 const first = () => { const id = pick(floors[0].rounds, kept.seen); return load(voiceOf(id, round(id).start || 'q1')) } // the first line is there before the door opens
 await soon(first())
-$('enter').disabled = false; words(); send()
+$('enter').disabled = false; words(); send(); letters()
