@@ -7,7 +7,7 @@ import { clips, worded, filled, rest } from '../src/lines.js'
 import { cut, aloud } from '../lib/live.js'
 import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
-import { spend, afford } from '../lib/limits.js'
+import { spend, afford, ever } from '../lib/limits.js'
 import { alike } from '../lib/alike.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
@@ -136,6 +136,12 @@ test('the limits: so many for one visitor, and never more than 100 rupees a day'
   for (const want of [true, true, false]) assert.equal(await spend('t', [['a', 2], ['all', 9]], 'day'), want)
   assert.equal(await spend('t', [['b', 2], ['all', 9]], 'day'), true)
   assert.deepEqual([await afford(6000), await afford(5000), await afford(3999.2), await afford(1)], [true, false, true, false])
+})
+test('the stop for the whole time: a mark before each part, and an end', async () => {
+  const marks = [37, 38], store = { count: async () => 38, mark: async n => marks.push(n) } // the cache has forgotten: 38 parts count as used
+  await assert.rejects(ever(10, { count: async () => { throw new Error('away') } }))
+  assert.deepEqual([await ever(10, store), await ever(480.5, store), marks.at(-1)], [true, true, 39])
+  assert.deepEqual([await ever(20, store), marks.at(-1), await ever(490, store), await ever(1, store)], [true, 40, false, true])
 })
 
 test('the test bench knows the same line in other letters, and another line', () => {
