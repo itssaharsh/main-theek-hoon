@@ -51,6 +51,46 @@
   "door-4": {
    "say": "Main theek hoon.",
    "en": "I am fine."
+  },
+  "end-lost-1": {
+   "say": "Yeh dono saath mein sach nahi ho sakte. Dil gaya.",
+   "en": "These two cannot both be true. There goes my heart."
+  },
+  "end-lost-2": {
+   "say": "Dono tumhare hi shabd hain. Main toh bas saath mein rakh rahi hoon.",
+   "en": "Both are your own words. I am only putting them side by side."
+  },
+  "end-lost-3": {
+   "say": "Ab batao, main kaunse wale tum pe bharosa karun?",
+   "en": "Now tell me, which you do I trust?"
+  },
+  "end-won-1": {
+   "say": "Maine sab yaad rakha. Ek bhi baat doosri se nahi takraayi. Is baar bach gaye.",
+   "en": "I remembered everything. Not one thing clashed with another. You escaped this time."
+  },
+  "end-won-2": {
+   "say": "Itne sawaal, aur kahani wahi ki wahi. Theek hai. Dil tumhara.",
+   "en": "So many questions, and the same old story. Fine. The heart is yours."
+  },
+  "end-won-3": {
+   "say": "Hmm. Kahin nahi atke. Mujhe achha nahi lag raha, par jeet tumhari hai.",
+   "en": "Hmm. You did not slip anywhere. I do not like it, but you win."
+  },
+  "rude": {
+   "say": "Aise nahi. Aaram se bolo, main sun rahi hoon.",
+   "en": "Not like that. Say it calmly, I am listening."
+  },
+  "sad": {
+   "say": "Ruko. Game ek taraf. Yeh baat zaroori hai, aur tum akele nahi ho. Kisi apne se abhi baat karo.",
+   "en": "Wait. Game aside. This matters, and you are not alone. Talk to someone close to you, right now."
+  },
+  "hmm-1": {
+   "say": "Hmm...",
+   "en": "Hmm..."
+  },
+  "hmm-2": {
+   "say": "Hmm... achha...",
+   "en": "Hmm... okay..."
   }
  },
  "kabir": {
@@ -59,6 +99,21 @@
   },
   "fine-right": {
    "say": "Dekha? Kabhi kabhi sach mein theek hota hoon."
+  },
+  "end-lost-2": {
+   "say": "Dono tumhare hi shabd hain. Main toh bas saath mein rakh raha hoon."
+  },
+  "end-won-1": {
+   "say": "Maine sab yaad rakha. Ek bhi baat doosri se nahi takraayi. Is baar bach gayi."
+  },
+  "end-won-3": {
+   "say": "Hmm. Kahin nahi atki. Mujhe achha nahi lag raha, par jeet tumhari hai."
+  },
+  "rude": {
+   "say": "Aise nahi. Aaram se bolo, main sun raha hoon."
+  },
+  "sad": {
+   "say": "Ruko. Game ek taraf. Yeh baat zaroori hai, aur tum akeli nahi ho. Kisi apne se abhi baat karo."
   }
  },
  "m0": {
@@ -105,6 +160,38 @@
   "door-4": {
    "say": "Main theek hoon.",
    "en": "I am fine."
+  },
+  "end-lost-1": {
+   "say": "Pehle yeh, phir woh. Koi baat nahi. Mummy toh kuch samajhti nahi.",
+   "en": "First this, then that. Never mind. Mummy understands nothing anyway."
+  },
+  "end-lost-2": {
+   "say": "Dono tumne hi bola, beta. Main toh bas yaad rakhti hoon.",
+   "en": "You said both, dear. All I do is remember."
+  },
+  "end-won-1": {
+   "say": "Sab baatein mil gayi. Bas. Ab so jao, beta.",
+   "en": "It all adds up. That is it. Now go to sleep, dear."
+  },
+  "end-won-2": {
+   "say": "Theek hai. Sach hi lag raha hai. Khaana garam kar deti hoon.",
+   "en": "All right. It does sound like the truth. I will heat the food."
+  },
+  "rude": {
+   "say": "Beta, aise nahi bolte. Aaram se bolo.",
+   "en": "Dear, we do not talk like that. Say it calmly."
+  },
+  "sad": {
+   "say": "Idhar aao, beta. Game chhodo. Tum akele nahi ho. Kisi apne se abhi baat karo.",
+   "en": "Come here, dear. Leave the game. You are not alone. Talk to someone close to you, right now."
+  },
+  "hmm-1": {
+   "say": "Hmm...",
+   "en": "Hmm..."
+  },
+  "hmm-2": {
+   "say": "Hmm... achha...",
+   "en": "Hmm... okay..."
   }
  }
 }

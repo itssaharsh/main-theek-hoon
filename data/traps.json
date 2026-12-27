@@ -1,0 +1,3500 @@
+[
+ {
+  "id": "t-ulti-baat",
+  "when": "",
+  "line": {
+   "say": "Ruko. Pehle '{y}'. Ab '{x}'.",
+   "en": "Wait. First '{y}'. Now '{x}'."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Dono mein se jhooth kaunsa hai?",
+    "en": "Which of the two is the lie?",
+    "replies": [
+     {
+      "text": "Dono sach hain. Main hi confuse hoon.",
+      "en": "Both are true. I am the confused one.",
+      "outcome": "heart",
+      "react": {
+       "say": "Confuse? Yeh teesra sach hai. Aur sabse pakka.",
+       "en": "Confused? That is a third truth. And the most solid."
+      }
+     },
+     {
+      "text": "Pehla wala.",
+      "en": "The first one.",
+      "outcome": "hole",
+      "react": {
+       "say": "Pehla? Maine toh usi pe bharosa kiya tha.",
+       "en": "The first? That is the one I believed."
+      }
+     },
+     {
+      "text": "Doosra wala.",
+      "en": "The second one.",
+      "outcome": "hole",
+      "react": {
+       "say": "DOOSRA? Abhi, mere saamne, garam garam jhooth?",
+       "en": "The SECOND? Just now, to my face, a hot fresh lie?"
+      }
+     },
+     {
+      "text": "Tumne note kiya tha?",
+      "en": "You noted it down?",
+      "outcome": "hole",
+      "react": {
+       "say": "Nahi, yaad rakha tha. Note toh ab kar rahi hoon.",
+       "en": "No, I remembered it. I am noting it now."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-kuch-nahi",
+  "when": "says that nothing happened, that they did or have nothing, \"nobody\", \"no one\"",
+  "line": {
+   "say": "'{x}.' Jisne kuch nahi kiya hota, woh pehle poochta hai, 'hua kya?'",
+   "en": "'{x}.' People who did nothing first ask, 'what happened?'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Toh tumne poocha kyun nahi, ki hua kya hai?",
+    "en": "So why did you not ask what happened?",
+    "replies": [
+     {
+      "text": "Achha, hua kya?",
+      "en": "Okay, what happened?",
+      "outcome": "hole",
+      "react": {
+       "say": "Ab poocha. Do second late. Bekasoor log late nahi hote.",
+       "en": "NOW you ask. Two seconds late. Innocent people are never late."
+      }
+     },
+     {
+      "text": "Tumhari shakal dekh ke darr gaya.",
+      "en": "I saw your face and got scared.",
+      "outcome": "heart",
+      "react": {
+       "say": "Darna sahi tha. Chalo, is baar chhod diya.",
+       "en": "Good that you got scared. Fine, I am letting you go this time."
+      }
+     },
+     {
+      "text": "Kyunki mujhe pata hai kya hua.",
+      "en": "Because I know what happened.",
+      "outcome": "hole",
+      "react": {
+       "say": "Pata HAI? Mujhe toh khud nahi pata. Bolo, kya hua?",
+       "en": "You KNOW? Even I do not know. Tell me, what happened?"
+      }
+     },
+     {
+      "text": "Main toh wahan tha hi nahi.",
+      "en": "I was not even there.",
+      "outcome": "hole",
+      "react": {
+       "say": "Kahan? Maine toh jagah ka naam liya hi nahi.",
+       "en": "Where? I never named any place."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-pata-nahi",
+  "when": "says that they do not know, are not sure or cannot remember",
+  "line": {
+   "say": "'{x}.' Matlab jawaab hai, bas mujhe batana nahi hai.",
+   "en": "'{x}.' So there is an answer, you just do not want to tell me."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kitna bura jawaab hai, ek se das mein?",
+    "en": "How bad is the answer, from one to ten?",
+    "replies": [
+     {
+      "text": "Zero. Dimaag sach mein khaali hai.",
+      "en": "Zero. My brain is really empty.",
+      "outcome": "heart",
+      "react": {
+       "say": "Dimaag khaali. Tumhari pehli baat, jispe mujhe poora yakeen hai.",
+       "en": "Empty brain. The first thing you said that I fully believe."
+      }
+     },
+     {
+      "text": "Do. Bas do.",
+      "en": "Two. Only two.",
+      "outcome": "hole",
+      "react": {
+       "say": "Do? Matlab jawaab HAI. Aur do number bura hai.",
+       "en": "Two? So there IS an answer. And two is bad."
+      }
+     },
+     {
+      "text": "Das.",
+      "en": "Ten.",
+      "outcome": "hole",
+      "react": {
+       "say": "DAS? Main toh teen tak ki himmat leke baithi thi.",
+       "en": "TEN? I had only got courage ready for three."
+      }
+     },
+     {
+      "text": "Yeh scale kisne banaya?",
+      "en": "Who made this scale?",
+      "outcome": "hole",
+      "react": {
+       "say": "Jisko pass hona hota hai, woh scale nahi poochta.",
+       "en": "People who want to pass do not ask about the scale."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-baad-mein",
+  "when": "wants to answer later or tomorrow, has no time now, is busy, asks to be left alone",
+  "line": {
+   "say": "'{x}.' Theek hai. Likh leti hoon, jawaab dene se pehle taiyaari chahiye.",
+   "en": "'{x}.' Fine. I am noting it down, you need to prepare before answering."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kal tak kya badlega, jawaab ya kahani?",
+    "en": "What will change by tomorrow, the answer or the story?",
+    "replies": [
+     {
+      "text": "Kahani thodi polish ho jaayegi.",
+      "en": "The story will get a little polish.",
+      "outcome": "hole",
+      "react": {
+       "say": "POLISH? Matlab abhi wali kachchi hai.",
+       "en": "POLISH? So the one you have now is still rough."
+      }
+     },
+     {
+      "text": "Kal mood achha hoga.",
+      "en": "Tomorrow the mood will be better.",
+      "outcome": "hole",
+      "react": {
+       "say": "Kiska? Mera toh kal bhi yahi sawaal hoga.",
+       "en": "Whose? My question will be the same tomorrow too."
+      }
+     },
+     {
+      "text": "Kal tak tum bhool jaogi.",
+      "en": "By tomorrow you will forget.",
+      "outcome": "hole",
+      "react": {
+       "say": "Main? Mujhe yaad hai, pehli date pe tumne kaunse moze pehne the.",
+       "en": "Me? I remember which socks you wore on our first date."
+      }
+     },
+     {
+      "text": "Kuch nahi. Chalo, abhi poocho.",
+      "en": "Nothing. Come on, ask me now.",
+      "outcome": "heart",
+      "react": {
+       "say": "Abhi? Itni himmat? Bas, himmat ke hi number the.",
+       "en": "Now? So much courage? Enough, the marks were only for courage."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-ek-shabd",
+  "when": "answers with only one or two flat words such as yes, no, hmm, fine",
+  "line": {
+   "say": "'{x}.' Bas? Isse lamba toh OTP hota hai.",
+   "en": "'{x}.' That is all? Even an OTP is longer than this."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Baaki ka jawaab kahan hai?",
+    "en": "Where is the rest of the answer?",
+    "replies": [
+     {
+      "text": "Dil mein. Bolne mein sharam aati hai.",
+      "en": "In my heart. I feel shy to say it.",
+      "outcome": "heart",
+      "react": {
+       "say": "Sharam? Tumhe? Theek hai, itna sach aaj ke liye kaafi hai.",
+       "en": "Shy? You? Okay, that is enough truth for today."
+      }
+     },
+     {
+      "text": "Baaki kuch nahi hai.",
+      "en": "There is nothing else.",
+      "outcome": "hole",
+      "react": {
+       "say": "Kuch nahi hai? Toh 'baaki' sunte hi chehra kyun utar gaya?",
+       "en": "Nothing else? Then why did your face fall when you heard 'else'?"
+      }
+     },
+     {
+      "text": "Soch raha hoon.",
+      "en": "I am thinking.",
+      "outcome": "hole",
+      "react": {
+       "say": "Soch rahe ho? Sach yaad karna padta hai kya?",
+       "en": "Thinking? Do you have to think to remember the truth?"
+      }
+     },
+     {
+      "text": "Itna hi syllabus mein tha.",
+      "en": "Only this much was in the syllabus.",
+      "outcome": "hole",
+      "react": {
+       "say": "Syllabus? Matlab paper leak hua hai. Kisne bataya?",
+       "en": "Syllabus? So the paper got leaked. Who told you?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-itni-jaldi",
+  "when": "names one harmless thing, food, place, brand or film, and nothing more; not a person and not a complaint",
+  "line": {
+   "say": "{x}? Itni jaldi? Yeh jawaab toh pehle se ready tha.",
+   "en": "{x}? That fast? You had this answer ready."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kitne din se ready tha?",
+    "en": "How long has it been ready?",
+    "replies": [
+     {
+      "text": "Do din se.",
+      "en": "For two days.",
+      "outcome": "hole",
+      "react": {
+       "say": "Do din? Sawaal toh maine abhi socha hai.",
+       "en": "Two days? I only thought of the question now."
+      }
+     },
+     {
+      "text": "Ready nahi tha, muh se nikal gaya.",
+      "en": "It was not ready, it just came out of my mouth.",
+      "outcome": "hole",
+      "react": {
+       "say": "Muh se nikal gaya. Sach aise hi nikalta hai, galti se.",
+       "en": "Came out of your mouth. That is how truth comes out, by mistake."
+      }
+     },
+     {
+      "text": "Abhi bana hai. Ekdum taaza.",
+      "en": "I just made it. Totally fresh.",
+      "outcome": "heart",
+      "react": {
+       "say": "Taaza? Theek hai. Garam garam sach, aaj ke liye pass.",
+       "en": "Fresh? All right. Truth straight from the pan. You pass for today."
+      }
+     },
+     {
+      "text": "Tumhe kaise pata chala?",
+      "en": "How did you find out?",
+      "outcome": "hole",
+      "react": {
+       "say": "Pata nahi tha. Ab pata chal gaya.",
+       "en": "I did not know. Now I do."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-shikayat",
+  "when": "names a fault or habit of the one who asks, something that bothers the player, or what they miss",
+  "line": {
+   "say": "'{x}.' Achha. Aur yeh baat kitne din se pet mein thi?",
+   "en": "'{x}.' I see. And how many days have you been holding that in?"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Aur kya kya hai us list mein?",
+    "en": "What else is on that list?",
+    "replies": [
+     {
+      "text": "List nahi hai. Bas ek hi cheez thi.",
+      "en": "There is no list. It was only one thing.",
+      "outcome": "hole",
+      "react": {
+       "say": "Ek hi? Matlab ginti tumne kar rakhi hai.",
+       "en": "Only one? So you have been counting."
+      }
+     },
+     {
+      "text": "Kaunsi list?",
+      "en": "Which list?",
+      "outcome": "hole",
+      "react": {
+       "say": "Wahi, jo tumne abhi abhi dimaag mein band ki.",
+       "en": "The one you just now closed in your head."
+      }
+     },
+     {
+      "text": "Phone mein hai, dikhaun?",
+      "en": "It is in my phone, want to see?",
+      "outcome": "hole",
+      "react": {
+       "say": "PHONE mein? Backup bhi liya hai?",
+       "en": "In your PHONE? Did you take a backup also?"
+      }
+     },
+     {
+      "text": "Agla number meri galtiyon ka hai.",
+      "en": "Next on it are my own mistakes.",
+      "outcome": "heart",
+      "react": {
+       "say": "Tumhari? Wah. Wahan se shuru karte hain. Mera number aayega hi nahi.",
+       "en": "Yours? Wow. Let us start from there. My turn will never come."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-lambi-kahani",
+  "when": "a long explanation, or a story with several steps",
+  "line": {
+   "say": "'{x}...' Ruko. Itni detail sach mein nahi hoti, taiyaari mein hoti hai.",
+   "en": "'{x}...' Wait. The truth never has this much detail. Preparation does."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Ab yahi kahani ulti sunao, end se?",
+    "en": "Now tell the same story backwards, from the end?",
+    "replies": [
+     {
+      "text": "Pehle ghar aaya, phir nikla... ruko.",
+      "en": "First I came home, then I left... wait.",
+      "outcome": "hole",
+      "react": {
+       "say": "Pehle aaye, phir nikle? Ulti mein jhooth seedha dikh jaata hai.",
+       "en": "First you came, then you left? Told backwards, a lie stands out."
+      }
+     },
+     {
+      "text": "Kahani nahi hai, sach hai!",
+      "en": "It is not a story, it is the truth!",
+      "outcome": "hole",
+      "react": {
+       "say": "Sach ko ulta karo, tab bhi sach hi rehta hai. Sunao.",
+       "en": "Turn the truth around, it is still the truth. Tell me."
+      }
+     },
+     {
+      "text": "Likh ke de dun?",
+      "en": "Shall I give it in writing?",
+      "outcome": "hole",
+      "react": {
+       "say": "Likh ke? Matlab muh zubaani yaad nahi rahegi.",
+       "en": "In writing? So you will not remember it by heart."
+      }
+     },
+     {
+      "text": "Ulti? Seedhi wali bhi abhi abhi banayi hai.",
+      "en": "Backwards? I only just now made the forward one.",
+      "outcome": "heart",
+      "react": {
+       "say": "Haha. Kahani ke zero. Sach bolne ke poore number.",
+       "en": "Haha. Zero for the story. Full marks for telling the truth."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-ulta-sawaal",
+  "when": "the answer is nothing but a question back to her",
+  "line": {
+   "say": "'{x}?' Sawaal ke badle sawaal. Yeh jawaab nahi, exchange offer hai.",
+   "en": "'{x}?' A question for a question. That is not an answer, that is an exchange offer."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Achha, tumhare sawaal ka jawaab 'haan' hai. Ab darr lag raha hai?",
+    "en": "Okay, the answer to your question is 'yes'. Feeling scared now?",
+    "replies": [
+     {
+      "text": "Darr? Kis baat ka?",
+      "en": "Scared? Of what?",
+      "outcome": "hole",
+      "react": {
+       "say": "Yahi toh main pooch rahi hoon. Kis baat ka?",
+       "en": "That is what I am asking. Of what?"
+      }
+     },
+     {
+      "text": "Thoda. Par tum saath ho toh theek hai.",
+      "en": "A little. But with you here, it is okay.",
+      "outcome": "heart",
+      "react": {
+       "say": "Thoda darr, thoda pyaar. Rishta isi ko kehte hain.",
+       "en": "A little fear, a little love. That is what you call a relationship."
+      }
+     },
+     {
+      "text": "Ruko, 'haan' ka matlab kya?",
+      "en": "Wait, what does 'yes' mean?",
+      "outcome": "hole",
+      "react": {
+       "say": "Dekha? Sawaal bhi tumhara, aur jawaab sunke tum hi hil gaye.",
+       "en": "See? Your own question, and the answer shook YOU."
+      }
+     },
+     {
+      "text": "Main sawaal wapas leta hoon.",
+      "en": "I take back my question.",
+      "outcome": "hole",
+      "react": {
+       "say": "Saat din ho jaate toh bhi nahi. No return, no exchange.",
+       "en": "Not even within seven days. No return, no exchange."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-meetha",
+  "when": "tells the one who asks something sweet: \"I love you\", \"only you\", \"you are the best\", a compliment; nothing else",
+  "line": {
+   "say": "'{x}.' Itna meetha? Bina maange? Jab bhi aisa bolte ho, ghar mein kuch toota hota hai.",
+   "en": "'{x}.' This sweet? Without being asked? Whenever you talk like this, something at home is broken."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kya toota hai?",
+    "en": "What is broken?",
+    "replies": [
+     {
+      "text": "Abhi tak toh kuch nahi.",
+      "en": "Nothing, so far.",
+      "outcome": "hole",
+      "react": {
+       "say": "ABHI TAK? Main kitchen mein jaa rahi hoon.",
+       "en": "SO FAR? I am going to the kitchen."
+      }
+     },
+     {
+      "text": "Kuch nahi. Tumhe dekha, toh nikal gaya.",
+      "en": "Nothing. I saw you, and it just came out.",
+      "outcome": "heart",
+      "react": {
+       "say": "Nikal gaya? Achha. Aise hi nikalta rahe. Dobara bolo.",
+       "en": "Came out? Nice. Let it keep coming out. Say it again."
+      }
+     },
+     {
+      "text": "Woh waise bhi purana tha.",
+      "en": "It was old anyway.",
+      "outcome": "hole",
+      "react": {
+       "say": "Purana THA? Kaunsi cheez abhi abhi 'thi' ho gayi?",
+       "en": "It WAS old? What just turned into a 'was'?"
+      }
+     },
+     {
+      "text": "Dil. Tumhare bina.",
+      "en": "My heart. Without you.",
+      "outcome": "hole",
+      "react": {
+       "say": "Dil? Toh jhaadu lagane ki awaaz kyun aayi thi?",
+       "en": "Heart? Then why did I hear a broom sweeping?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-hamesha",
+  "when": "a very big word: always, never, everyone, all, whole, a hundred percent, most in the world; {x} holds that word",
+  "line": {
+   "say": "'{x}'? Itna bada shabd? Maine toh chhota sa sawaal poocha tha.",
+   "en": "'{x}'? Such a big word? I asked such a small question."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Ek din bataun, jab aisa nahi hua tha?",
+    "en": "Shall I name one day when that was not so?",
+    "replies": [
+     {
+      "text": "Batao. Us din ki sorry bhi ready hai.",
+      "en": "Tell me. I have a sorry ready for that day too.",
+      "outcome": "heart",
+      "react": {
+       "say": "Pehle se ready? Theek hai. Sorry jama kar li, kaam aayegi.",
+       "en": "Ready from before? Fine. I have saved the sorry, it will be useful."
+      }
+     },
+     {
+      "text": "Aisa koi din hai hi nahi!",
+      "en": "There is no such day at all!",
+      "outcome": "hole",
+      "react": {
+       "say": "Mangalwaar. Bas itna bolungi. Mangalwaar.",
+       "en": "Tuesday. That is all I will say. Tuesday."
+      }
+     },
+     {
+      "text": "Kaunsa din? Woh wala?",
+      "en": "Which day? That one?",
+      "outcome": "hole",
+      "react": {
+       "say": "WOH wala? Main toh doosra bolne wali thi. Ab do ho gaye.",
+       "en": "THAT one? I was going to say another one. Now there are two."
+      }
+     },
+     {
+      "text": "Tum hisaab rakhti ho?",
+      "en": "You keep count?",
+      "outcome": "hole",
+      "react": {
+       "say": "Nahi. Par tumne poocha, toh aaj se rakhungi.",
+       "en": "No. But you asked, so from today I will."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-mazaak",
+  "when": "a joke, a silly or absurd idea",
+  "line": {
+   "say": "'{x}.' Haha. Joke achha tha. Joke log tab maarte hain, jab jawaab bura ho.",
+   "en": "'{x}.' Haha. Nice joke. People crack jokes when the answer is bad."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Joke ke peeche kya chhupaya?",
+    "en": "What did you hide behind the joke?",
+    "replies": [
+     {
+      "text": "Joke sirf joke hota hai.",
+      "en": "A joke is just a joke.",
+      "outcome": "hole",
+      "react": {
+       "say": "Sirf joke hota toh tum bhi haste. Tum darwaza dekh rahe the.",
+       "en": "If it were only a joke, you would have laughed too. You were looking at the door."
+      }
+     },
+     {
+      "text": "Doosra joke.",
+      "en": "The second joke.",
+      "outcome": "hole",
+      "react": {
+       "say": "Doosra bhi hai? Matlab asli jawaab teesre number pe hai.",
+       "en": "There is a second one too? So the real answer is at number three."
+      }
+     },
+     {
+      "text": "Ghabrahat. Tum saamne baithi ho na.",
+      "en": "Nerves. You are sitting right in front of me.",
+      "outcome": "heart",
+      "react": {
+       "say": "Ghabrahat? Itne time baad bhi? Yeh toh joke se bhi achha tha.",
+       "en": "Nervous? Even after so much time? This was better than the joke."
+      }
+     },
+     {
+      "text": "Pehle batao, funny tha na?",
+      "en": "First tell me, that was funny, right?",
+      "outcome": "hole",
+      "react": {
+       "say": "Jo pooche 'funny tha na', uska joke nahi hota, alibi hota hai.",
+       "en": "Whoever asks 'that was funny, right?' has no joke, only an alibi."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-tulna",
+  "when": "compares her to an animal, a thing or a funny person, or gives her a funny name",
+  "line": {
+   "say": "{x}? Duniya mein itni cheezein hain, aur tumhare dimaag mein yeh aayi.",
+   "en": "{x}? There are so many things in the world, and this came to your mind."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Pehla option kya tha, jo tumne bola nahi?",
+    "en": "What was the first option, the one you did not say?",
+    "replies": [
+     {
+      "text": "Pehla isse bhi bura tha.",
+      "en": "The first one was even worse than this.",
+      "outcome": "hole",
+      "react": {
+       "say": "ISSE bura? Matlab yeh wala tumne mujhe BACHANE ke liye chuna?",
+       "en": "Worse than THIS? So you chose this one to SAVE me?"
+      }
+     },
+     {
+      "text": "Gulaab. Par woh toh sab bolte hain.",
+      "en": "Rose. But everyone says that.",
+      "outcome": "heart",
+      "react": {
+       "say": "Sab bolte hain, tum bhi bol dete. Chalo, gulaab jama kar liya.",
+       "en": "Everyone says it, so you could have too. Fine, I am keeping the rose."
+      }
+     },
+     {
+      "text": "Yahi pehla tha.",
+      "en": "This was the first one.",
+      "outcome": "hole",
+      "react": {
+       "say": "Pehla hi yeh? Matlab sochne ki zaroorat bhi nahi padi.",
+       "en": "THIS was the first? So you did not even need to think."
+      }
+     },
+     {
+      "text": "Bataya toh tum naraaz ho jaogi.",
+      "en": "If I tell, you will get angry.",
+      "outcome": "hole",
+      "react": {
+       "say": "Ho JAUNGI? Abhi jo hoon, usko kya bolte ho?",
+       "en": "WILL get? Then what do you call what I am now?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-sach-bola",
+  "when": "admits a fault openly, with no excuse: I forgot, I did not listen, I ate it; {x} is that admission",
+  "line": {
+   "say": "'{x}.' Sach bola? Main toh jhooth ke liye taiyaar baithi thi.",
+   "en": "'{x}.' You told the truth? I was sitting ready for a lie."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Ab is taiyaari ka kya karun?",
+    "en": "Now what do I do with all this preparation?",
+    "replies": [
+     {
+      "text": "Matlab sach bolna galat tha?",
+      "en": "So it was wrong to tell the truth?",
+      "outcome": "hole",
+      "react": {
+       "say": "Sach sahi tha. Time galat tha. Do din pehle bolna tha.",
+       "en": "The truth was right. The time was wrong. You should have said it two days back."
+      }
+     },
+     {
+      "text": "Maine toh mazaak kiya tha.",
+      "en": "I was only joking.",
+      "outcome": "hole",
+      "react": {
+       "say": "Mazaak? Itna achha sach tha, khud hi barbaad kar diya.",
+       "en": "Joking? It was such a good truth, you spoiled it yourself."
+      }
+     },
+     {
+      "text": "Doosra sach bhi bata dun?",
+      "en": "Shall I tell one more truth?",
+      "outcome": "hole",
+      "react": {
+       "say": "DOOSRA? Ek ke saath ek free chal raha hai?",
+       "en": "ONE MORE? Is it buy one get one free?"
+      }
+     },
+     {
+      "text": "Rakh lo. Agle hafte kaam aayegi.",
+      "en": "Keep it. It will be useful next week.",
+      "outcome": "heart",
+      "react": {
+       "say": "Haha! Advance booking. Chalo, sach pe discount mil gaya.",
+       "en": "Haha! Advance booking. Okay, you get a discount on truth."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-sorry",
+  "when": "says sorry or asks to be forgiven; {x} holds the sorry",
+  "line": {
+   "say": "'{x}.' Itni jaldi? Maine toh abhi shuru bhi nahi kiya tha.",
+   "en": "'{x}.' So soon? I had not even started yet."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Sorry kis cheez ki hai, exact?",
+    "en": "Sorry for what, exactly?",
+    "replies": [
+     {
+      "text": "Jo maine kiya. Aur chai main bana raha hoon.",
+      "en": "For what I did. And I am making the tea.",
+      "outcome": "heart",
+      "react": {
+       "say": "Chai ke saath? Yeh sorry receipt ke saath aayi hai. Accepted.",
+       "en": "With tea? This sorry has come with a receipt. Accepted."
+      }
+     },
+     {
+      "text": "Sab cheezon ki!",
+      "en": "For everything!",
+      "outcome": "hole",
+      "react": {
+       "say": "SAB? Mujhe toh ek hi pata thi. Baaki bolo.",
+       "en": "EVERYTHING? I only knew about one. Tell me the rest."
+      }
+     },
+     {
+      "text": "Jo bhi tumhe bura laga ho.",
+      "en": "For whatever you felt bad about.",
+      "outcome": "hole",
+      "react": {
+       "say": "'Jo bhi'? Yeh sorry blank cheque hai. Bounce hogi.",
+       "en": "'Whatever'? This sorry is a blank cheque. It will bounce."
+      }
+     },
+     {
+      "text": "Pehle batao, tumhe kya pata hai.",
+      "en": "First tell me what you know.",
+      "outcome": "hole",
+      "react": {
+       "say": "Yeh line bekasoor log kabhi nahi bolte.",
+       "en": "Innocent people never say this line."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-hukum",
+  "when": "gives an order to the game or the machine, or claims to have won",
+  "line": {
+   "say": "'{x}.' Rules bhi tumhare, jeet bhi tumhari. Toh main yahan kya kar rahi hoon?",
+   "en": "'{x}.' Your rules, your win also. So what am I doing here?"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Jeet gaye ho, toh ghabra kyun rahe ho?",
+    "en": "You have won, so why are you nervous?",
+    "replies": [
+     {
+      "text": "Main ghabra nahi raha!",
+      "en": "I am not nervous!",
+      "outcome": "hole",
+      "react": {
+       "say": "Jeetne wale itni zor se nahi bolte.",
+       "en": "Winners do not say it so loudly."
+      }
+     },
+     {
+      "text": "Trophy kahan hai?",
+      "en": "Where is the trophy?",
+      "outcome": "hole",
+      "react": {
+       "say": "Sofa pe. Aaj raat tum bhi wahin soge.",
+       "en": "On the sofa. Tonight you will also sleep there."
+      }
+     },
+     {
+      "text": "Bas bol do ki main jeeta.",
+      "en": "Just say that I won.",
+      "outcome": "hole",
+      "react": {
+       "say": "'Main jeeti.' Lo, bol diya. Khush?",
+       "en": "'I won.' There, I said it. Happy?"
+      }
+     },
+     {
+      "text": "Kyunki referee tum ho.",
+      "en": "Because you are the referee.",
+      "outcome": "heart",
+      "react": {
+       "say": "Sahi jawaab. Referee khush, match khatam.",
+       "en": "Right answer. Referee is happy, match over."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-phone",
+  "when": "blames a phone, battery, network, app, alarm or some machine",
+  "line": {
+   "say": "'{x}.' Bechara phone. Har baar usi ki galti.",
+   "en": "'{x}.' Poor phone. Always its fault."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Phone ko bhi bula lein? Uska bhi bayaan le lete hain.",
+    "en": "Shall we call the phone in too? Let us take its statement.",
+    "replies": [
+     {
+      "text": "Phone mein kuch nahi hai!",
+      "en": "There is nothing in the phone!",
+      "outcome": "hole",
+      "react": {
+       "say": "Maine kab bola kuch hai? Ab toh dekhna padega.",
+       "en": "Did I say there is? Now I HAVE to check."
+      }
+     },
+     {
+      "text": "Uski battery khatam hai.",
+      "en": "Its battery is dead.",
+      "outcome": "hole",
+      "react": {
+       "say": "Bayaan se theek pehle? Gawah hamesha aise hi gayab hote hain.",
+       "en": "Just before its statement? Witnesses always vanish like this."
+      }
+     },
+     {
+      "text": "Le lo, password wahi hai.",
+      "en": "Take it, the password is the same.",
+      "outcome": "hole",
+      "react": {
+       "say": "WAHI? Kal toh 'galat password' bol raha tha.",
+       "en": "The SAME? Yesterday it kept saying 'wrong password'."
+      }
+     },
+     {
+      "text": "Mat bulao. Galti meri hai, phone bekasoor hai.",
+      "en": "Do not call it. My fault, the phone is innocent.",
+      "outcome": "heart",
+      "react": {
+       "say": "Phone bekasoor, tum honest. Dono ko chhod diya.",
+       "en": "Phone innocent, you honest. Both are free to go."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-ginti",
+  "when": "the answer holds a clock time, a number or an amount, and {x} too",
+  "line": {
+   "say": "{x}. Itna exact? Sach bolne wale 'lagbhag' bolte hain.",
+   "en": "{x}. So exact? Truthful people say 'around'."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Tum ghadi dekh rahe the, ya intezaar kar rahe the?",
+    "en": "Were you watching the clock, or waiting?",
+    "replies": [
+     {
+      "text": "Bas andaaza hai.",
+      "en": "It is just a guess.",
+      "outcome": "hole",
+      "react": {
+       "say": "Andaaza? Do second pehle toh ekdum pakka tha.",
+       "en": "A guess? Two seconds ago you were fully sure."
+      }
+     },
+     {
+      "text": "Ghadi dekh raha tha.",
+      "en": "I was watching the clock.",
+      "outcome": "hole",
+      "react": {
+       "say": "Mere saath baith ke ghadi? Train pakadni thi?",
+       "en": "Watching a clock while sitting with me? A train to catch?"
+      }
+     },
+     {
+      "text": "Intezaar. Tumhara.",
+      "en": "Waiting. For you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Mera? Phir theek hai. Ghadi ki galti maaf.",
+       "en": "For me? Then it is fine. The clock is forgiven."
+      }
+     },
+     {
+      "text": "Mere paas screenshot hai.",
+      "en": "I have a screenshot.",
+      "outcome": "hole",
+      "react": {
+       "say": "SCREENSHOT? Saboot wahi rakhta hai, jise pata ho ki case banega.",
+       "en": "A SCREENSHOT? Only one who knows there will be a case keeps proof."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-koi-aur",
+  "when": "names or mentions another person, by name, job or relation: friend, neighbour, colleague, cousin, \"she\", \"him\"",
+  "line": {
+   "say": "{x}. Naam kitne aaram se nikla.",
+   "en": "{x}. How easily that name came out."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Unko pata hai ki tum unka naam itne pyaar se lete ho?",
+    "en": "Do they know you say their name so lovingly?",
+    "replies": [
+     {
+      "text": "Pyaar se? Normal bola maine!",
+      "en": "Lovingly? I said it normally!",
+      "outcome": "hole",
+      "react": {
+       "say": "Normal? Mera naam toh aise lete ho, jaise attendance ho.",
+       "en": "Normal? You say my name like you are taking attendance."
+      }
+     },
+     {
+      "text": "Pyaar se toh sirf tumhara leta hoon.",
+      "en": "I only say yours lovingly.",
+      "outcome": "heart",
+      "react": {
+       "say": "Toh lo. Do baar. Achha, teen baar.",
+       "en": "Then say it. Two times. Okay, three."
+      }
+     },
+     {
+      "text": "Haan, unhe pata hai.",
+      "en": "Yes, they know.",
+      "outcome": "hole",
+      "react": {
+       "say": "PATA hai? Matlab is topic pe baat ho chuki hai.",
+       "en": "They KNOW? So this topic has been discussed."
+      }
+     },
+     {
+      "text": "Kaunsa naam?",
+      "en": "Which name?",
+      "outcome": "hole",
+      "react": {
+       "say": "Abhi liya, abhi bhool gaye? Itni jaldi toh sirf guilty log bhoolte hain.",
+       "en": "Just said it, already forgot? Only guilty people forget that fast."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-inkaar",
+  "when": "denies it, protests, says that they were not there or that she is wrong",
+  "line": {
+   "say": "'{x}.' Maine toh sirf poocha tha. Ilzaam tumne khud laga liya.",
+   "en": "'{x}.' I only asked. You accused yourself."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Safai kis cheez ki de rahe ho?",
+    "en": "What are you defending yourself for?",
+    "replies": [
+     {
+      "text": "Jo tum soch rahi ho, uski.",
+      "en": "For what you are thinking.",
+      "outcome": "hole",
+      "react": {
+       "say": "Main toh khaane ka soch rahi thi. Tum kya soch rahe the?",
+       "en": "I was thinking about food. What were you thinking about?"
+      }
+     },
+     {
+      "text": "Main safai nahi de raha!",
+      "en": "I am not defending myself!",
+      "outcome": "hole",
+      "react": {
+       "say": "Toh yeh kya tha, trailer?",
+       "en": "Then what was this, the trailer?"
+      }
+     },
+     {
+      "text": "Maine kuch kiya hi nahi.",
+      "en": "I did not do anything at all.",
+      "outcome": "hole",
+      "react": {
+       "say": "'Kuch' maine bola hi nahi. Kuch kya?",
+       "en": "I never said 'anything'. What anything?"
+      }
+     },
+     {
+      "text": "Aadat hai. Tum poochti ho, main darr jaata hoon.",
+      "en": "It is a habit. You ask, I get scared.",
+      "outcome": "heart",
+      "react": {
+       "say": "Achhi aadat hai. Chalo, is baar case hi nahi banaya.",
+       "en": "Good habit. Fine, no case this time."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-plan",
+  "when": "tells what they would do, or a plan with steps",
+  "line": {
+   "say": "'{x}.' Plan itna clear hai. Pehle bhi kiya hai kya?",
+   "en": "'{x}.' Such a clear plan. Done this before?"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Is plan mein main kahan hoon?",
+    "en": "Where am I in this plan?",
+    "replies": [
+     {
+      "text": "Har step mein. Bolna bhool gaya.",
+      "en": "In every step. I forgot to say.",
+      "outcome": "heart",
+      "react": {
+       "say": "Bhool gaye, par bola toh sahi. Plan approved.",
+       "en": "You forgot, but you said it. Plan approved."
+      }
+     },
+     {
+      "text": "Tum end mein aati ho.",
+      "en": "You come at the end.",
+      "outcome": "hole",
+      "react": {
+       "say": "END mein? Movie ke baad, naamon ke saath?",
+       "en": "At the END? After the movie, with the names?"
+      }
+     },
+     {
+      "text": "Woh... plan B mein.",
+      "en": "Umm... in plan B.",
+      "outcome": "hole",
+      "react": {
+       "say": "Plan B bhi hai? Aur main usme hoon? Toh A mein kaun hai?",
+       "en": "There is a plan B? And I am in it? Then who is in A?"
+      }
+     },
+     {
+      "text": "Tum toh plan ki boss ho.",
+      "en": "But you are the boss of the plan.",
+      "outcome": "hole",
+      "react": {
+       "say": "Boss ko plan sabse baad mein pata chala? Achha office hai.",
+       "en": "The boss hears the plan last? Nice office."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-theek-thaak",
+  "when": "lukewarm praise: okay, fine, not bad, so-so, a little less, could be better",
+  "line": {
+   "say": "'{x}'? Itni mehnat se, itna chhota compliment?",
+   "en": "'{x}'? So much effort for such a small compliment?"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "'Theek' se upar kya aata hai, bolo?",
+    "en": "What comes above 'okay', tell me?",
+    "replies": [
+     {
+      "text": "Tum. Bas maine bola dheere tha.",
+      "en": "You. I just said it softly.",
+      "outcome": "heart",
+      "react": {
+       "say": "Dheere? Agli baar mic ke paas aake bolna. Pass.",
+       "en": "Softly? Next time come close to the mic. You pass."
+      }
+     },
+     {
+      "text": "Theek hi toh best hota hai.",
+      "en": "Okay is the best there is.",
+      "outcome": "hole",
+      "react": {
+       "say": "Achha? Toh aaj se main bhi 'theek' hoon.",
+       "en": "Really? Then from today I am also just 'okay'."
+      }
+     },
+     {
+      "text": "Perfect. Par woh kisi ko nahi milta.",
+      "en": "Perfect. But nobody gets that.",
+      "outcome": "hole",
+      "react": {
+       "say": "Kisi ko nahi? Kitno pe try kiya?",
+       "en": "Nobody? How many have you tried?"
+      }
+     },
+     {
+      "text": "Itna bhi bura nahi tha.",
+      "en": "It was not THAT bad.",
+      "outcome": "hole",
+      "react": {
+       "say": "BURA? Yeh word kahan se aaya? Maine toh liya hi nahi.",
+       "en": "BAD? Where did that word come from? I never said it."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-khud-ki-burai",
+  "when": "blames their own brain, laziness or stupidity",
+  "line": {
+   "say": "'{x}.' Apni burai khud kar li? Taaki main na karun?",
+   "en": "'{x}.' You ran yourself down first? So that I cannot?"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh chaalaki hai, ya sach mein maan rahe ho?",
+    "en": "Is this a trick, or do you really agree?",
+    "replies": [
+     {
+      "text": "Sach mein maan raha hoon.",
+      "en": "I really agree.",
+      "outcome": "hole",
+      "react": {
+       "say": "Theek hai. Dobara bolo, main record kar rahi hoon.",
+       "en": "Okay. Say it again, I am recording."
+      }
+     },
+     {
+      "text": "Chaalaki nahi, strategy hai.",
+      "en": "Not a trick, it is strategy.",
+      "outcome": "hole",
+      "react": {
+       "say": "STRATEGY? Mere against meeting hui hai?",
+       "en": "STRATEGY? Was there a meeting against me?"
+      }
+     },
+     {
+      "text": "Dono. Par tumpe chalti nahi.",
+      "en": "Both. But it does not work on you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Chalti nahi, phir bhi koshish ki. Isi baat pe jao.",
+       "en": "It does not work, and still you tried. Go, you get marks for that."
+      }
+     },
+     {
+      "text": "Tum bhi toh aisi ho.",
+      "en": "You are like that too.",
+      "outcome": "hole",
+      "react": {
+       "say": "Main kaisi hoon? Haan, bolo. Main ruki hui hoon.",
+       "en": "What am I like? Yes, say it. I am waiting."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-dil-ki-baat",
+  "when": "tells something real about themselves: a fear, a worry about work or money, a wish, a memory",
+  "line": {
+   "say": "'{x}.' Yeh tumne pehle kabhi nahi bataya.",
+   "en": "'{x}.' You never told me this before."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Aur kitni baatein hain jo mujhe game mein pata chalengi?",
+    "en": "How many more things will I find out in a game?",
+    "replies": [
+     {
+      "text": "Koi nahi. Ab se pehle tumhe hi bataunga.",
+      "en": "None. From now I will tell you first.",
+      "outcome": "heart",
+      "react": {
+       "say": "Pehle mujhe? Yeh jawaab toh main frame karwaungi.",
+       "en": "Me first? I am getting this answer framed."
+      }
+     },
+     {
+      "text": "Bas do teen.",
+      "en": "Just two or three.",
+      "outcome": "hole",
+      "react": {
+       "say": "DO ya TEEN? Aaj raat ka sabse zaroori sawaal yahi hai.",
+       "en": "TWO or THREE? That is tonight's most important question."
+      }
+     },
+     {
+      "text": "Doston ko toh sab pata hai.",
+      "en": "My friends know everything.",
+      "outcome": "hole",
+      "react": {
+       "say": "Doston ko PATA hai? Main aakhri reader hoon?",
+       "en": "Your friends KNOW? I am the last reader?"
+      }
+     },
+     {
+      "text": "Game hai yaar, real thodi hai.",
+      "en": "It is a game, come on, not real.",
+      "outcome": "hole",
+      "react": {
+       "say": "Game tha. Ab nahi hai. Baitho.",
+       "en": "It was a game. Not any more. Sit."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-kis-number-pe",
+  "when": "says that food, sleep, a match, money or the phone matters more than the one who asks",
+  "line": {
+   "say": "'{x}.' Achha. Pehle yeh, phir main. Samajh gayi.",
+   "en": "'{x}.' I see. First this, then me. Understood."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Main us list mein kis number pe hoon?",
+    "en": "What number am I on that list?",
+    "replies": [
+     {
+      "text": "Tum list mein nahi ho. List tumhare liye hai.",
+      "en": "You are not on the list. The list is for you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Smooth. Sheeshe ke saamne practice ki thi na? Phir bhi, pass.",
+       "en": "Smooth. You practised that in front of the mirror, right? Still, you pass."
+      }
+     },
+     {
+      "text": "Number do!",
+      "en": "Number two!",
+      "outcome": "hole",
+      "react": {
+       "say": "Do? Aur itni khushi se bola?",
+       "en": "Two? And you said it so happily?"
+      }
+     },
+     {
+      "text": "Numbers mein mat jao na.",
+      "en": "Please do not get into numbers.",
+      "outcome": "hole",
+      "react": {
+       "say": "Kyun? Number itna bada hai?",
+       "en": "Why? Is the number that big?"
+      }
+     },
+     {
+      "text": "Top five mein pakka.",
+      "en": "In the top five for sure.",
+      "outcome": "hole",
+      "react": {
+       "say": "Top FIVE? Baaki chaar kaun hain?",
+       "en": "Top FIVE? Who are the other four?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-interesting",
+  "when": "anything else that is a real answer and fits none of the others",
+  "line": {
+   "say": "'{x}.' Interesting. Main bas likh rahi hoon, tum bolte raho.",
+   "en": "'{x}.' Interesting. I am just writing, you keep talking."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh sach hai, ya woh jo mujhe sunna tha?",
+    "en": "Is this the truth, or what I wanted to hear?",
+    "replies": [
+     {
+      "text": "Jo tumhe sunna tha.",
+      "en": "What you wanted to hear.",
+      "outcome": "hole",
+      "react": {
+       "say": "Mujhe YEH sunna tha? Tum mujhe jaante bhi ho?",
+       "en": "I wanted to hear THIS? Do you even know me?"
+      }
+     },
+     {
+      "text": "Sach. Isliye toh bolne mein darr laga.",
+      "en": "The truth. That is why I was scared to say it.",
+      "outcome": "heart",
+      "react": {
+       "say": "Darr laga, phir bhi bola. Chalo, aaj ke liye kaafi hai.",
+       "en": "Scared, and still you said it. Fine, enough for today."
+      }
+     },
+     {
+      "text": "Dono same hai.",
+      "en": "Both are the same.",
+      "outcome": "hole",
+      "react": {
+       "say": "Same? Toh bolte waqt aankhein kyun band ki?",
+       "en": "Same? Then why did you shut your eyes while saying it?"
+      }
+     },
+     {
+      "text": "Sach hi samajh lo.",
+      "en": "Just take it as the truth.",
+      "outcome": "hole",
+      "react": {
+       "say": "'Samajh lo'? Sach ke saath kabhi 'samajh lo' nahi aata.",
+       "en": "'Take it as'? The truth never comes with 'take it as'."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-neend",
+  "when": "was asleep, tired or ill, wants to sleep",
+  "line": {
+   "say": "'{x}.' Theek hai. Neend sabko aati hai. Itne sahi time pe kisi ko nahi.",
+   "en": "'{x}.' Fine. Everyone gets sleepy. Nobody at such a perfect time."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Uthke sabse pehle kise yaad kiya?",
+    "en": "Who did you think of first after waking up?",
+    "replies": [
+     {
+      "text": "Phone ko.",
+      "en": "The phone.",
+      "outcome": "hole",
+      "react": {
+       "say": "Phone ko. Woh takiye ke neeche tha. Main bagal mein thi.",
+       "en": "The phone. It was under the pillow. I was right next to you."
+      }
+     },
+     {
+      "text": "Yaad nahi, neend mein tha.",
+      "en": "I do not remember, I was asleep.",
+      "outcome": "hole",
+      "react": {
+       "say": "Uthne ke BAAD poocha hai. Abhi bhi so rahe ho?",
+       "en": "I asked about AFTER waking up. Still sleeping?"
+      }
+     },
+     {
+      "text": "Alarm ko. Band karne ke liye.",
+      "en": "The alarm. To switch it off.",
+      "outcome": "hole",
+      "react": {
+       "say": "Roz subah woh bolta hai, roz tum chup karate ho. Ab samjhi.",
+       "en": "Every morning it speaks, every morning you shut it up. Now I get it."
+      }
+     },
+     {
+      "text": "Tumhe. Phir chai ko. Isi order mein.",
+      "en": "You. Then tea. In that order.",
+      "outcome": "heart",
+      "react": {
+       "say": "Chai se PEHLE main? Is rishte ka sabse bada din hai.",
+       "en": "Me BEFORE tea? This is the biggest day of our relationship."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-alag-duniya",
+  "when": "imagines another life, a next birth, a dream, a film",
+  "line": {
+   "say": "{x}? Achha. Poori duniya bana li tumne.",
+   "en": "{x}? I see. You have built a whole world."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Us duniya mein main kya hoon?",
+    "en": "What am I in that world?",
+    "replies": [
+     {
+      "text": "Tum wahan nahi ho.",
+      "en": "You are not there.",
+      "outcome": "hole",
+      "react": {
+       "say": "NAHI hoon? Poori duniya banayi, ek kursi kam pad gayi?",
+       "en": "NOT there? A whole world, and you were one chair short?"
+      }
+     },
+     {
+      "text": "Wahi jo yahan ho. Meri boss.",
+      "en": "What you are here. My boss.",
+      "outcome": "heart",
+      "react": {
+       "say": "Promotion nahi mila, par naukri pakki hai. Chalega.",
+       "en": "No promotion, but the job is safe. That will do."
+      }
+     },
+     {
+      "text": "Tum bhi wahi ban jao.",
+      "en": "You also become that.",
+      "outcome": "hole",
+      "react": {
+       "say": "Copy paste? Apni duniya mein bhi mujhe photocopy banaya?",
+       "en": "Copy paste? Even in your own world I am a photocopy?"
+      }
+     },
+     {
+      "text": "Yeh maine socha nahi.",
+      "en": "I have not thought about that.",
+      "outcome": "hole",
+      "react": {
+       "say": "Itna sab socha, bas mujhe nahi. Yeh bhi toh jawaab hai.",
+       "en": "You thought of so much, just not me. That is also an answer."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-abhi-baaki",
+  "when": "says that something is not done yet, is still left, only half done",
+  "line": {
+   "say": "{x}? Abhi BAAKI hai? Matlab kaam chal raha hai.",
+   "en": "{x}? Still LEFT? So work is going on."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh kaam kab tak khatam hoga?",
+    "en": "When will this work get over?",
+    "replies": [
+     {
+      "text": "Bas thoda sa reh gaya hai.",
+      "en": "Just a little is left.",
+      "outcome": "hole",
+      "react": {
+       "say": "THODA sa? Iski progress report bhi banti hai?",
+       "en": "A LITTLE? Does it have a progress report too?"
+      }
+     },
+     {
+      "text": "Koi deadline nahi hai.",
+      "en": "There is no deadline.",
+      "outcome": "hole",
+      "react": {
+       "say": "Bina deadline ke itni mehnat? Gym mein toh kabhi nahi dikhi.",
+       "en": "So much hard work with no deadline? I never saw it at the gym."
+      }
+     },
+     {
+      "text": "Us din khatam ho gaya, jis din tum mili.",
+      "en": "It got over the day I met you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Us din? Theek hai. Dukaan band, chaabi mujhe do.",
+       "en": "That day? Fine. Shut the shop, give me the key."
+      }
+     },
+     {
+      "text": "Tum help karogi?",
+      "en": "Will you help?",
+      "outcome": "hole",
+      "react": {
+       "say": "HELP? Apni hi jagah ke liye main interview lun?",
+       "en": "HELP? Should I take interviews for my own place?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-shayad",
+  "when": "unsure words: maybe, perhaps, probably, I think so, I guess",
+  "line": {
+   "say": "'{x}'? Shayad? Main mausam nahi hoon.",
+   "en": "'{x}'? Maybe? I am not the weather."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kitne percent, bolo?",
+    "en": "How many percent, tell me?",
+    "replies": [
+     {
+      "text": "Ninety nine.",
+      "en": "Ninety nine.",
+      "outcome": "hole",
+      "react": {
+       "say": "Ninety nine. Us ek percent ka naam kya hai?",
+       "en": "Ninety nine. What is the name of that one percent?"
+      }
+     },
+     {
+      "text": "Pyaar percent mein nahi naapte.",
+      "en": "Love is not measured in percent.",
+      "outcome": "hole",
+      "react": {
+       "say": "Percent mein nahi, par 'shayad' mein naapte hain?",
+       "en": "Not in percent, but in 'maybe'?"
+      }
+     },
+     {
+      "text": "Kal tak confirm karta hoon.",
+      "en": "I will confirm by tomorrow.",
+      "outcome": "hole",
+      "react": {
+       "say": "Confirm? Main waiting list mein hoon?",
+       "en": "Confirm? Am I on a waiting list?"
+      }
+     },
+     {
+      "text": "Sau. 'Shayad' galti se nikla.",
+      "en": "Hundred. 'Maybe' slipped out by mistake.",
+      "outcome": "heart",
+      "react": {
+       "say": "Galti se nikla, toh galti se maaf bhi kiya.",
+       "en": "It slipped by mistake, so by mistake I forgave it too."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m11",
+  "when": "the answer is about food, eating or hunger",
+  "line": {
+   "say": "'{x}.' Isse pet nahi bharta, beta.",
+   "en": "'{x}.' That won't fill your stomach, dear."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Fridge mein maine kya rakha hai, dekha?",
+    "en": "Did you see what I've kept in the fridge?",
+    "replies": [
+     {
+      "text": "Abhi toh bas neend aa rahi hai.",
+      "en": "Right now I'm just feeling sleepy.",
+      "outcome": "hole",
+      "react": {
+       "say": "Bahar neend nahi aayi thi. Dal dekh ke aa gayi.",
+       "en": "You didn't get sleepy outside. One look at the dal and here it is."
+      }
+     },
+     {
+      "text": "Kal kha lenge na, Mummy.",
+      "en": "We'll eat it tomorrow, Mummy.",
+      "outcome": "hole",
+      "react": {
+       "say": "Kal ke liye kal ka hai. Yeh aaj ka tha. Theek hai.",
+       "en": "Tomorrow has tomorrow's food. This was today's. It's okay."
+      }
+     },
+     {
+      "text": "Bhookh hi nahi hai.",
+      "en": "I'm not even hungry.",
+      "outcome": "hole",
+      "react": {
+       "say": "Bahar kya khaya, jo ghar ki bhookh bhi kha gaya?",
+       "en": "What did you eat outside, that ate up your hunger for home too?"
+      }
+     },
+     {
+      "text": "Dekha, Mummy. Abhi garam karke khaate hain.",
+      "en": "I saw it, Mummy. Let's heat it and eat now.",
+      "outcome": "heart",
+      "react": {
+       "say": "Dheere khana. Papa uth jaayenge.",
+       "en": "Eat slowly. Papa will wake up."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m12",
+  "when": "blames the phone, network or battery, or says the phone was far away or silent; not another machine",
+  "line": {
+   "say": "'{x}.' Achha. Phone ko kuch mat bolna. Bechara.",
+   "en": "'{x}.' I see. Don't say anything to the phone. Poor thing."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Toh ek baje 'online' kaun tha?",
+    "en": "Then who was 'online' at one o'clock?",
+    "replies": [
+     {
+      "text": "Main. Sorry Mummy, dekha tha, phir bhi nahi uthaya.",
+      "en": "Me. Sorry Mummy, I saw it and still didn't pick up.",
+      "outcome": "heart",
+      "react": {
+       "say": "Sach bola. Bas. Ab chaadar odh ke so jao.",
+       "en": "You told the truth. Enough. Now pull up the sheet and sleep."
+      }
+     },
+     {
+      "text": "Woh app apne aap khul jaata hai.",
+      "en": "That app opens by itself.",
+      "outcome": "hole",
+      "react": {
+       "say": "Apne aap. Phone samajhdaar hai. Phone karna usko bhi nahi aata.",
+       "en": "By itself. Clever phone. It does not know how to call home either."
+      }
+     },
+     {
+      "text": "Aapko online dekhna aata hai?",
+      "en": "You know how to check who's online?",
+      "outcome": "hole",
+      "react": {
+       "say": "Aaj hi seekha. Ek baje tak time hi time tha.",
+       "en": "Learnt it today. Till one o'clock I had all the time in the world."
+      }
+     },
+     {
+      "text": "Network late dikhata hai, Mummy.",
+      "en": "The network shows it late, Mummy.",
+      "outcome": "hole",
+      "react": {
+       "say": "Network late, tum late. Bas main time pe thi.",
+       "en": "Network late, you late. Only I was on time."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m13",
+  "when": "wants to talk later, to sleep, to be left alone",
+  "line": {
+   "say": "'{x}.' Haan haan. So jao.",
+   "en": "'{x}.' Yes, yes. Go to sleep."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Bas ek baat. Abhi batana hai, ya subah Papa ke saamne?",
+    "en": "Just one thing. Do you want to tell me now, or in the morning in front of Papa?",
+    "replies": [
+     {
+      "text": "Subah.",
+      "en": "Morning.",
+      "outcome": "hole",
+      "react": {
+       "say": "Theek hai. Papa chhe baje uthte hain. Aaj paanch baje utha dungi.",
+       "en": "Okay. Papa wakes up at six. Today I'll wake him at five."
+      }
+     },
+     {
+      "text": "Abhi. Galti meri thi, Mummy.",
+      "en": "Now. It was my mistake, Mummy.",
+      "outcome": "heart",
+      "react": {
+       "say": "Bas. Itna hi sunna tha. Light band kar dena.",
+       "en": "Enough. That's all I wanted to hear. Switch off the light."
+      }
+     },
+     {
+      "text": "Kaunsi baat?",
+      "en": "What thing?",
+      "outcome": "hole",
+      "react": {
+       "say": "Wahi, jo tumhe pata hai. Mujhe toh abhi pata chala.",
+       "en": "The same one you know about. I only just found out."
+      }
+     },
+     {
+      "text": "Papa ko kya pata?",
+      "en": "What does Papa know?",
+      "outcome": "hole",
+      "react": {
+       "say": "Abhi kuch nahi. Abhi.",
+       "en": "Nothing yet. Yet."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m14",
+  "when": "asks Mummy something back; the answer is a question",
+  "line": {
+   "say": "'{x}?' Achha sawaal hai. Par pehle mera number tha.",
+   "en": "'{x}?' Good question. But it was my turn first."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Maine kya poocha tha, yaad hai?",
+    "en": "Do you remember what I asked?",
+    "replies": [
+     {
+      "text": "Kuch khaane ke baare mein?",
+      "en": "Something about food?",
+      "outcome": "hole",
+      "react": {
+       "say": "Khaane ka toh ab poochungi. Woh sawaal kuch aur tha.",
+       "en": "I'll ask about food now. That question was something else."
+      }
+     },
+     {
+      "text": "Aapne kuch poocha tha?",
+      "en": "Did you ask something?",
+      "outcome": "hole",
+      "react": {
+       "say": "Haan. Phone pe bhi poocha tha. Wahan bhi yahi jawaab tha.",
+       "en": "Yes. I asked on the phone too. Got the same answer there."
+      }
+     },
+     {
+      "text": "Haan. Aur jawaab hai, sorry Mummy.",
+      "en": "Yes. And the answer is, sorry Mummy.",
+      "outcome": "heart",
+      "react": {
+       "say": "Yaad bhi hai, sorry bhi hai. Bas. Doodh rakha hai.",
+       "en": "You remember, and you're sorry too. Enough. There's milk for you."
+      }
+     },
+     {
+      "text": "Kal subah yaad aa jaayega.",
+      "en": "I'll remember it tomorrow morning.",
+      "outcome": "hole",
+      "react": {
+       "say": "Mujhe toh kal bhi yaad rahega. Mujhe sab yaad rehta hai.",
+       "en": "I'll remember it tomorrow too. I remember everything."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m15",
+  "when": "says sorry; {x} holds the sorry",
+  "line": {
+   "say": "'{x}.' Sorry kyun? Maine toh kuch bola hi nahi.",
+   "en": "'{x}.' Sorry for what? I haven't even said anything."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kuch hua hai kya?",
+    "en": "Has something happened?",
+    "replies": [
+     {
+      "text": "Nahi toh!",
+      "en": "No, nothing!",
+      "outcome": "hole",
+      "react": {
+       "say": "Kuch nahi hua, phir bhi sorry. Raat ke do baje itna sanskaar?",
+       "en": "Nothing happened, and still sorry. Such good manners at two at night?"
+      }
+     },
+     {
+      "text": "Aapko kisne bataya?",
+      "en": "Who told you?",
+      "outcome": "hole",
+      "react": {
+       "say": "Kisi ne nahi. Baitho. Paani piyo. Phir batao.",
+       "en": "Nobody. Sit. Drink some water. Then tell me."
+      }
+     },
+     {
+      "text": "Bas aise hi, Mummy.",
+      "en": "Just like that, Mummy.",
+      "outcome": "hole",
+      "react": {
+       "say": "Aise hi toh kabhi thank you bhi nahi nikla.",
+       "en": "Just like that, you've never even said thank you."
+      }
+     },
+     {
+      "text": "Haan. Aap jaagti rahi, aur maine bataya nahi.",
+      "en": "Yes. You stayed up, and I didn't tell you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Neend toh waise bhi nahi aati. Ab aa jaayegi.",
+       "en": "I don't get sleep anyway. Now I will."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m16",
+  "when": "an explanation of more than twenty words, with several steps",
+  "line": {
+   "say": "'{x}.' Itna lamba? Saans le lo, beta.",
+   "en": "'{x}.' Such a long one? Take a breath, dear."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Achha. Aur wahan se nikalna kitne baje hua?",
+    "en": "I see. And what time did you leave from there?",
+    "replies": [
+     {
+      "text": "Late, Mummy. Galti meri hai.",
+      "en": "Late, Mummy. It's my fault.",
+      "outcome": "heart",
+      "react": {
+       "say": "Late ho, par ghar pe ho. Bas.",
+       "en": "You're late, but you're home. Enough."
+      }
+     },
+     {
+      "text": "Baarah baje.",
+      "en": "Twelve o'clock.",
+      "outcome": "hole",
+      "react": {
+       "say": "Baarah se do tak sadak lambi ho gayi thi?",
+       "en": "Did the road get longer from twelve to two?"
+      }
+     },
+     {
+      "text": "Time nahi dekha.",
+      "en": "I didn't see the time.",
+      "outcome": "hole",
+      "react": {
+       "say": "Maine dekha. Har paanch minute mein dekha.",
+       "en": "I did. I saw it every five minutes."
+      }
+     },
+     {
+      "text": "Traffic tha, Mummy.",
+      "en": "There was traffic, Mummy.",
+      "outcome": "hole",
+      "react": {
+       "say": "Raat ke do baje traffic. Sab ki Mummy jaag rahi hongi.",
+       "en": "Traffic at two at night. Everyone's Mummy must be awake."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m17",
+  "when": "a joke, a silly comparison or a funny excuse",
+  "line": {
+   "say": "'{x}.' Bahut hansi aayi. Dekho, main has rahi hoon.",
+   "en": "'{x}.' Very funny. Look, I'm laughing."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Ab asli wala batao?",
+    "en": "Now tell me the real one?",
+    "replies": [
+     {
+      "text": "Yahi asli tha.",
+      "en": "That was the real one.",
+      "outcome": "hole",
+      "react": {
+       "say": "Achha. Toh subah Papa ke saamne bhi yahi bolna.",
+       "en": "I see. Then say the same in front of Papa in the morning."
+      }
+     },
+     {
+      "text": "Asli yeh hai ki mujhe aapse darr lag raha hai.",
+      "en": "The real thing is, I'm scared of you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Mujhse? Pagal. Idhar aao. Khaana garam hai.",
+       "en": "Of me? Silly. Come here. The food is hot."
+      }
+     },
+     {
+      "text": "Aap hasi toh sahi!",
+      "en": "You did laugh!",
+      "outcome": "hole",
+      "react": {
+       "say": "Main khaans rahi thi.",
+       "en": "I was coughing."
+      }
+     },
+     {
+      "text": "Asli kal bataun?",
+      "en": "Can I tell the real one tomorrow?",
+      "outcome": "hole",
+      "react": {
+       "say": "Kal tak sach bhi thanda ho jaata hai. Dal ki tarah.",
+       "en": "By tomorrow even the truth goes cold. Like the dal."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m18",
+  "when": "a very short, flat answer, or does not know",
+  "line": {
+   "say": "'{x}.' Theek hai. Itna bhi bahut hai mere liye.",
+   "en": "'{x}.' Okay. Even this much is a lot for me."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Thakaan hai, ya kuch chhupa hai?",
+    "en": "Is it tiredness, or are you hiding something?",
+    "replies": [
+     {
+      "text": "Thakaan! Sirf thakaan!",
+      "en": "Tiredness! Only tiredness!",
+      "outcome": "hole",
+      "react": {
+       "say": "Ek baar bolna tha. Do baar bola, isliye pooch rahi hoon.",
+       "en": "Once was enough. You said it twice, so I'm asking."
+      }
+     },
+     {
+      "text": "Chhupane ko hai hi kya?",
+      "en": "What is there to hide?",
+      "outcome": "hole",
+      "react": {
+       "say": "Yahi toh main do baje se soch rahi hoon.",
+       "en": "That's what I've been wondering since two o'clock."
+      }
+     },
+     {
+      "text": "Thakaan hai. Aur aapko jagaya, uska guilt bhi.",
+      "en": "It's tiredness. And guilt, for waking you up.",
+      "outcome": "heart",
+      "react": {
+       "say": "Guilt chhodo. Haldi wala doodh pi lo.",
+       "en": "Leave the guilt. Drink some haldi milk."
+      }
+     },
+     {
+      "text": "Aapko aisa kyun lagta hai?",
+      "en": "Why do you feel that way?",
+      "outcome": "hole",
+      "react": {
+       "say": "Mummy hoon. Lagta nahi hai. Pata hota hai.",
+       "en": "I'm your Mummy. I don't feel it. I know it."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m19",
+  "when": "names a person or a thing",
+  "line": {
+   "say": "{x}. Achha. Naam yaad kar liya maine.",
+   "en": "{x}. I see. I've noted the name."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Unka number hai tumhare paas?",
+    "en": "Do you have their number?",
+    "replies": [
+     {
+      "text": "Number? Kyun?",
+      "en": "Number? Why?",
+      "outcome": "hole",
+      "react": {
+       "say": "Bas thank you bolna tha. Itna darr kyun?",
+       "en": "Just to say thank you. Why so scared?"
+      }
+     },
+     {
+      "text": "Nahi hai.",
+      "en": "I don't have it.",
+      "outcome": "hole",
+      "react": {
+       "say": "Itni baatein, aur number nahi. Koi baat nahi. Naam toh hai.",
+       "en": "So much talking, and no number. No problem. I have the name."
+      }
+     },
+     {
+      "text": "Mummy, do baj rahe hain!",
+      "en": "Mummy, it's two o'clock!",
+      "outcome": "hole",
+      "react": {
+       "say": "Haan. Mujhe bhi yahi ajeeb laga tha.",
+       "en": "Yes. That's what I found strange too."
+      }
+     },
+     {
+      "text": "Hai. Kal ghar bula lete hain, Mummy.",
+      "en": "I do. Let us invite them tomorrow, Mummy.",
+      "outcome": "heart",
+      "react": {
+       "say": "Kal? Theek hai. Halwa bana lungi.",
+       "en": "Tomorrow? Okay. I'll make halwa."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m20",
+  "when": "sweet words for Mummy, love, praise",
+  "line": {
+   "say": "'{x}.' Itna pyaar? Raat ke do baje?",
+   "en": "'{x}.' So much love? At two at night?"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kitne paise chahiye?",
+    "en": "How much money do you need?",
+    "replies": [
+     {
+      "text": "Paanch sau.",
+      "en": "Five hundred.",
+      "outcome": "hole",
+      "react": {
+       "say": "Dekha? Pyaar ka rate bhi badh gaya hai.",
+       "en": "See? Even the rate of love has gone up."
+      }
+     },
+     {
+      "text": "Aap hamesha paise ki baat karti ho!",
+      "en": "You always talk about money!",
+      "outcome": "hole",
+      "react": {
+       "say": "Toh nahi chahiye? Theek hai. Yaad rakhungi.",
+       "en": "So you don't want it? Okay. I'll remember."
+      }
+     },
+     {
+      "text": "Kitne hain aapke paas?",
+      "en": "How much do you have?",
+      "outcome": "hole",
+      "react": {
+       "say": "Itne ki shaadi ho jaaye. Party nahi.",
+       "en": "Enough for a wedding. Not for a party."
+      }
+     },
+     {
+      "text": "Paise nahi. Bas aapke haath ki chai.",
+      "en": "No money. Just tea made by you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Chai? Abhi? Ruko, adrak daal deti hoon.",
+       "en": "Tea? Now? Wait, I'll add some ginger."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m21",
+  "when": "gives orders to the game, claims to have won, speaks about the machine",
+  "line": {
+   "say": "'{x}.' Shabaash. Jeet ke bartan bhi dho dena.",
+   "en": "'{x}.' Well done. Now wash the dishes you won."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Jeetne ke baad kya karna hai, beta?",
+    "en": "What do you have to do after winning, dear?",
+    "replies": [
+     {
+      "text": "Do minute aapke paas baithna hai.",
+      "en": "Sit with you for two minutes.",
+      "outcome": "heart",
+      "react": {
+       "say": "Do nahi, paanch. Idhar aao.",
+       "en": "Not two, five. Come here."
+      }
+     },
+     {
+      "text": "Sona hai.",
+      "en": "Sleep.",
+      "outcome": "hole",
+      "react": {
+       "say": "So jao. Trophy sink mein rakhi hai.",
+       "en": "Go to sleep. Your trophy is in the sink."
+      }
+     },
+     {
+      "text": "Yeh sach mein jeet hai, Mummy!",
+      "en": "This is a real win, Mummy!",
+      "outcome": "hole",
+      "react": {
+       "say": "Haan beta. Yeh josh result wale din bhi dikhana.",
+       "en": "Yes dear. Show this same energy on result day too."
+      }
+     },
+     {
+      "text": "Papa ko batana hai.",
+      "en": "I have to tell Papa.",
+      "outcome": "hole",
+      "react": {
+       "say": "Abhi uthaun? Nahi na. Toh so jao.",
+       "en": "Shall I wake him now? No, right? Then go to sleep."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m22",
+  "when": "denies, argues, says that Mummy is wrong or remembers wrongly",
+  "line": {
+   "say": "'{x}.' Achha. Mujhse hi galti hui hogi. Umar ho rahi hai.",
+   "en": "'{x}.' I see. I must have made the mistake. I'm getting old."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Toh main galat hoon, yahi baat hai na?",
+    "en": "So I'm wrong, that's what it is, no?",
+    "replies": [
+     {
+      "text": "Haan, thoda sa.",
+      "en": "Yes, a little.",
+      "outcome": "hole",
+      "react": {
+       "say": "Thoda sa. Nau mahine bhi thode se hi the.",
+       "en": "A little. Nine months were also only a little."
+      }
+     },
+     {
+      "text": "Nahi Mummy. Aap sahi, main late.",
+      "en": "No Mummy. You're right, I was late.",
+      "outcome": "heart",
+      "react": {
+       "say": "Bas. Yahi sunne ke liye do baje tak jaagi thi.",
+       "en": "Enough. I stayed up till two to hear just this."
+      }
+     },
+     {
+      "text": "Maine aisa nahi bola!",
+      "en": "I didn't say that!",
+      "outcome": "hole",
+      "react": {
+       "say": "Haan. Yeh bhi maine galat hi suna hoga.",
+       "en": "Yes. I must have heard this wrong too."
+      }
+     },
+     {
+      "text": "Dono sahi hain, Mummy.",
+      "en": "Both are right, Mummy.",
+      "outcome": "hole",
+      "react": {
+       "say": "Dono sahi. Tabhi sirf ek jaag rahi thi.",
+       "en": "Both right. That must be why only one of us was awake."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "t-shart",
+  "when": "sets a condition, or sends her to do something else first, before the player answers",
+  "line": {
+   "say": "'{x}.' Shart rakhi hai? Jiske paas sach hota hai, woh shart nahi rakhta.",
+   "en": "'{x}.' A condition? People who have the truth do not set conditions."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Chalo, shart maan li. Ab bolo?",
+    "en": "Fine, I accept the condition. Now tell me?",
+    "replies": [
+     {
+      "text": "Ek aur shart hai.",
+      "en": "There is one more condition.",
+      "outcome": "hole",
+      "react": {
+       "say": "EK AUR? Yeh jawaab hai ya home loan?",
+       "en": "ONE MORE? Is this an answer or a home loan?"
+      }
+     },
+     {
+      "text": "Itni jaldi maan gayi? Ab toh sach bolna padega.",
+      "en": "You agreed that fast? Now I have to tell the truth.",
+      "outcome": "heart",
+      "react": {
+       "say": "Dekha? Sach shart se nahi, sharafat se nikalta hai. Pass.",
+       "en": "See? The truth comes out with manners, not with conditions. You pass."
+      }
+     },
+     {
+      "text": "Pehle karke aao.",
+      "en": "First go and do it.",
+      "outcome": "hole",
+      "react": {
+       "say": "Main jaaungi, aur tum tab tak kahani banaoge. Main yahin baithi hoon.",
+       "en": "I go, and you make up a story meanwhile. I am staying right here."
+      }
+     },
+     {
+      "text": "Mazaak tha yaar.",
+      "en": "I was only joking.",
+      "outcome": "hole",
+      "react": {
+       "say": "Shart mazaak thi? Toh jawaab bhi mazaak hi hoga.",
+       "en": "The condition was a joke? Then the answer will be one too."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-pehle-kisko",
+  "when": "sweet, clever or ready-made words, a compliment, a good excuse",
+  "line": {
+   "say": "'{x}.' Achhi line hai.",
+   "en": "'{x}.' Nice line."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh pehle kisko boli thi?",
+    "en": "Who did you say it to before me?",
+    "replies": [
+     {
+      "text": "Kisi ko nahi, kasam se!",
+      "en": "Nobody, I swear!",
+      "outcome": "hole",
+      "react": {
+       "say": "Kasam? Maine toh sirf poocha tha. Kasam tum khud leke aaye.",
+       "en": "You swear? I only asked. You brought the swearing in yourself."
+      }
+     },
+     {
+      "text": "Sheeshe ko.",
+      "en": "The mirror.",
+      "outcome": "hole",
+      "react": {
+       "say": "Sheeshe ko? Aur woh bhi chup ho gaya na?",
+       "en": "The mirror? And even that went quiet, did it not?"
+      }
+     },
+     {
+      "text": "Kisi ko nahi. Tumhare saamne hi aisi baatein nikalti hain.",
+      "en": "Nobody. Things like this only come out in front of you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Mere saamne hi? Theek hai. Phir main saamne hi rahungi.",
+       "en": "Only in front of me? Fine. Then I am staying right in front."
+      }
+     },
+     {
+      "text": "Yaad nahi.",
+      "en": "I do not remember.",
+      "outcome": "hole",
+      "react": {
+       "say": "Yaad nahi? Matlab ginti ek se zyada hai.",
+       "en": "You do not remember? So the count is more than one."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-mummy-ke-saamne",
+  "when": "a bold claim, a confession, an opinion about her or the family",
+  "line": {
+   "say": "'{x}.' Achha. Bahut achha.",
+   "en": "'{x}.' Nice. Very nice."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh meri Mummy ke saamne bhi bologe?",
+    "en": "Will you say this in front of my Mom too?",
+    "replies": [
+     {
+      "text": "Haan, bilkul!",
+      "en": "Yes, of course!",
+      "outcome": "hole",
+      "react": {
+       "say": "Achha? Phone speaker pe hai. Bolo.",
+       "en": "Really? The phone is on speaker. Go."
+      }
+     },
+     {
+      "text": "Unko kyun beech mein la rahi ho?",
+      "en": "Why are you dragging her into this?",
+      "outcome": "hole",
+      "react": {
+       "say": "Kyunki unke saamne jhooth bolna mushkil hai. Isliye na?",
+       "en": "Because lying in front of her is hard. That is why, right?"
+      }
+     },
+     {
+      "text": "Haan. Pehle pair chhu ke, phir.",
+      "en": "Yes. First I touch her feet, then I say it.",
+      "outcome": "heart",
+      "react": {
+       "say": "Pehle pair, phir baat. Theek hai, entry mil gayi.",
+       "en": "Feet first, talk later. Fine, you are in."
+      }
+     },
+     {
+      "text": "Woh samjhengi nahi.",
+      "en": "She will not get it.",
+      "outcome": "hole",
+      "react": {
+       "say": "Woh sab samajhti hain. Darr tumhe isi baat ka hai.",
+       "en": "She gets everything. That is exactly what scares you."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-soch-ke",
+  "when": "anything at all, best for quick, short or odd answers",
+  "line": {
+   "say": "'{x}.' Hmm. Interesting.",
+   "en": "'{x}.' Hmm. Interesting."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh soch ke bola, ya muh se nikal gaya?",
+    "en": "Did you think before saying that, or did it just slip out?",
+    "replies": [
+     {
+      "text": "Muh se nikla. Par dil se hoke aaya.",
+      "en": "It slipped out. But it came through the heart.",
+      "outcome": "heart",
+      "react": {
+       "say": "Dil ke raaste aaya? Tabhi thoda late tha. Maan liya.",
+       "en": "Came by way of the heart? So that is why it was a bit late. Accepted."
+      }
+     },
+     {
+      "text": "Soch ke.",
+      "en": "I thought first.",
+      "outcome": "hole",
+      "react": {
+       "say": "Soch ke? Sach ke liye toh sochna nahi padta.",
+       "en": "You thought first? The truth does not need any thinking."
+      }
+     },
+     {
+      "text": "Muh se nikal gaya.",
+      "en": "It just slipped out.",
+      "outcome": "hole",
+      "react": {
+       "say": "Achha. Toh jo andar reh gaya, woh kya hai?",
+       "en": "Oh. Then what is the part that stayed inside?"
+      }
+     },
+     {
+      "text": "Dono.",
+      "en": "Both.",
+      "outcome": "hole",
+      "react": {
+       "say": "Dono? Ek muh hai, do raaste kaise?",
+       "en": "Both? One mouth, so how two routes?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-meri-jagah",
+  "when": "an excuse: work, traffic, the boss, somebody else is to blame; or a refusal, something she cannot like",
+  "line": {
+   "say": "'{x}.' Theek hai. Ab meri jagah aao.",
+   "en": "'{x}.' Fine. Now stand where I am."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Agar main yahi bolti, toh tum maan lete?",
+    "en": "If I said the same thing, would you buy it?",
+    "replies": [
+     {
+      "text": "Haan, maan leta.",
+      "en": "Yes, I would.",
+      "outcome": "hole",
+      "react": {
+       "say": "Achha? Toh kal main yahi bolungi. Shabd bhi yahi, time bhi yahi.",
+       "en": "Really? Then tomorrow I will say it. Same words, same time."
+      }
+     },
+     {
+      "text": "Tumhari baat alag hai.",
+      "en": "It is different with you.",
+      "outcome": "hole",
+      "react": {
+       "say": "Alag? Rule book dikhao. Do copy hain kya?",
+       "en": "Different? Show me the rule book. Are there two copies?"
+      }
+     },
+     {
+      "text": "Tum aisa bolti hi nahi.",
+      "en": "But you never say things like that.",
+      "outcome": "hole",
+      "react": {
+       "say": "Bilkul. Toh tumne kyun bola?",
+       "en": "Exactly. So why did you?"
+      }
+     },
+     {
+      "text": "Nahi. Main bhi naraaz hota. Sorry.",
+      "en": "No. I would be upset too. Sorry.",
+      "outcome": "heart",
+      "react": {
+       "say": "Dekha? Jagah badalte hi sab samajh aa gaya. Pass.",
+       "en": "See? One swap and it all made sense. You pass."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-best-friend",
+  "when": "a claim about where the player was, what they did or how they are; also an excuse",
+  "line": {
+   "say": "'{x}.' Achha. Main confirm kar leti hoon.",
+   "en": "'{x}.' Okay. Let me check on that."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Tumhare best friend se poochun, toh woh bhi yahi bolega?",
+    "en": "If I ask your best friend, will I hear the same thing?",
+    "replies": [
+     {
+      "text": "Haan, abhi poocho!",
+      "en": "Yes, ask right now!",
+      "outcome": "hole",
+      "react": {
+       "say": "Itni jaldi? Matlab usko message pehle hi ja chuka hai.",
+       "en": "So eager? That means the message has already been sent."
+      }
+     },
+     {
+      "text": "Nahi. Woh mujhe bachane ke liye jhooth bolega.",
+      "en": "No. He will lie to save me.",
+      "outcome": "heart",
+      "react": {
+       "say": "Haha! Dost bhi pakda gaya. Tum sach bolke nikal lo.",
+       "en": "Haha! Your friend got caught too. You get out by telling the truth."
+      }
+     },
+     {
+      "text": "Usko kyun pareshan karna?",
+      "en": "Why bother him?",
+      "outcome": "hole",
+      "react": {
+       "say": "Pareshan woh nahi hoga. Do kahaniyan match nahi hongi, isliye?",
+       "en": "He will not be bothered. Is it because the two stories will not match?"
+      }
+     },
+     {
+      "text": "Kaunsa best friend?",
+      "en": "What best friend?",
+      "outcome": "hole",
+      "react": {
+       "say": "Ek second mein dost bhi gayab. Kahani toh pehle se gayab thi.",
+       "en": "One second and the friend is gone too. The story was gone already."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-saboot",
+  "when": "states something as a fact",
+  "line": {
+   "say": "'{x}.' Theek hai. Sun liya.",
+   "en": "'{x}.' Okay. I heard you."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Iska koi saboot hai?",
+    "en": "Any proof of that?",
+    "replies": [
+     {
+      "text": "Haan, hai!",
+      "en": "Yes, there is!",
+      "outcome": "hole",
+      "react": {
+       "say": "Saboot ready? Case se pehle? Kisne bataya ki case banega?",
+       "en": "Proof ready? Before the case? Who told you there would be a case?"
+      }
+     },
+     {
+      "text": "Mujhpe bharosa nahi hai?",
+      "en": "Do you not trust me?",
+      "outcome": "hole",
+      "react": {
+       "say": "Bharosa hai. Isliye saboot maanga, police nahi bulayi.",
+       "en": "I do. That is why I asked for proof and did not call the police."
+      }
+     },
+     {
+      "text": "Nahi. Bas main hoon, aur meri shakal.",
+      "en": "No. Just me, and my face.",
+      "outcome": "heart",
+      "react": {
+       "say": "Shakal? Woh saboot kam, confession zyada hai. Chalo, maan liya.",
+       "en": "That face? Less proof, more confession. Fine, accepted."
+      }
+     },
+     {
+      "text": "Saboot kyun chahiye?",
+      "en": "Why do you need proof?",
+      "outcome": "hole",
+      "react": {
+       "say": "Jiske paas hota hai, woh 'kyun' nahi poochta.",
+       "en": "People who have it do not ask 'why'."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-pehle-kyun-nahi",
+  "when": "news to her: a confession, a wish, a problem, something about the player she did not know",
+  "line": {
+   "say": "'{x}.' Achha! Aur mujhe aaj pata chal raha hai.",
+   "en": "'{x}.' Oh! And I am finding out today."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh pehle kyun nahi bataya?",
+    "en": "Why did you not tell me this before?",
+    "replies": [
+     {
+      "text": "Tumne poocha hi nahi.",
+      "en": "You never asked.",
+      "outcome": "hole",
+      "react": {
+       "say": "Achha? Toh jo maine nahi poocha, uski bhi list hai?",
+       "en": "Oh? So is there a list of things I have not asked too?"
+      }
+     },
+     {
+      "text": "Sahi waqt dhoondh raha tha. Galat waqt mil gaya.",
+      "en": "I was waiting for the right time. I got the wrong one.",
+      "outcome": "heart",
+      "react": {
+       "say": "Galat waqt pe sahi baat. Theek hai. Aadhe number, poora dil.",
+       "en": "Right thing, wrong time. Fine. Half marks, full heart."
+      }
+     },
+     {
+      "text": "Bataya tha, tum bhool gayi.",
+      "en": "I did tell you, you forgot.",
+      "outcome": "hole",
+      "react": {
+       "say": "Main? Main sabzi ki list bhoolti hoon. Yeh nahi.",
+       "en": "Me? I forget the vegetable list. Not this."
+      }
+     },
+     {
+      "text": "Itni badi baat nahi thi.",
+      "en": "It was not that big a deal.",
+      "outcome": "hole",
+      "react": {
+       "say": "Chhoti thi? Toh chhupayi kyun?",
+       "en": "It was small? Then why hide it?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-jo-nahi-bola",
+  "when": "a short, careful or incomplete answer",
+  "line": {
+   "say": "'{x}.' Itna toh sun liya.",
+   "en": "'{x}.' That much I heard."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Aur jo nahi bola, woh kya hai?",
+    "en": "And what is the part you did not say?",
+    "replies": [
+     {
+      "text": "Kuch nahi, bas itna hi.",
+      "en": "Nothing, that is all.",
+      "outcome": "hole",
+      "react": {
+       "say": "'Bas itna hi.' Jab sach mein itna hi ho, tab 'bas' nahi lagta.",
+       "en": "'That is all.' When that really is all, nobody has to say 'that is all'."
+      }
+     },
+     {
+      "text": "Woh main baad mein bataunga.",
+      "en": "I will tell you that later.",
+      "outcome": "hole",
+      "react": {
+       "say": "Matlab kuch hai! Maine toh andhere mein teer chalaya tha.",
+       "en": "So there IS something! I was only shooting in the dark."
+      }
+     },
+     {
+      "text": "Tum hi bata do.",
+      "en": "You tell me.",
+      "outcome": "hole",
+      "react": {
+       "say": "Main bataun? Matlab tumhe pata hai ki mujhe pata hai.",
+       "en": "Me? So you know that I know."
+      }
+     },
+     {
+      "text": "Ki jawaab dete waqt haath kaanp rahe the.",
+      "en": "That my hands were shaking while I answered.",
+      "outcome": "heart",
+      "react": {
+       "say": "Dikhao. Haan, sach mein. Chalo, haath do.",
+       "en": "Show me. Yes, really. Come on, give me your hand."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-khush-ya-dukhi",
+  "when": "something about her or about the two of them, praise or blame",
+  "line": {
+   "say": "'{x}.' Ruko, main chehra bana lun.",
+   "en": "'{x}.' Wait, let me get my face ready."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh sunke khush hona hai, ya dukhi?",
+    "en": "Am I supposed to be happy or sad about this?",
+    "replies": [
+     {
+      "text": "Khush, obviously!",
+      "en": "Happy, obviously!",
+      "outcome": "hole",
+      "react": {
+       "say": "'Obviously'? Khushi ko itna dhakka nahi dena padta.",
+       "en": "'Obviously'? Happiness should not need such a hard push."
+      }
+     },
+     {
+      "text": "Jo tumhe theek lage.",
+      "en": "Whatever feels right to you.",
+      "outcome": "hole",
+      "react": {
+       "say": "Mera mood bhi main hi banaun? Tum kya karoge?",
+       "en": "I have to make my own mood too? And what will you do?"
+      }
+     },
+     {
+      "text": "Khush. Aur agar nahi ho, toh chai main bana deta hoon.",
+      "en": "Happy. And if you are not, I will make the tea.",
+      "outcome": "heart",
+      "react": {
+       "say": "Chai ke saath khush. Deal.",
+       "en": "Happy, with tea. Deal."
+      }
+     },
+     {
+      "text": "Dukhi mat hona, please.",
+      "en": "Do not be sad, please.",
+      "outcome": "hole",
+      "react": {
+       "say": "Matlab dukhi hone wali baat THI. Shukriya, confirm ho gaya.",
+       "en": "So it WAS something to be sad about. Thanks, confirmed."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-koi-aur-hai",
+  "when": "has nothing to do with the question: words to somebody else, a sound test, something random",
+  "line": {
+   "say": "'{x}'? Achha. Yeh mere liye tha?",
+   "en": "'{x}'? Oh. Was that meant for me?"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Wahan koi aur bhi hai kya?",
+    "en": "Is someone else there with you?",
+    "replies": [
+     {
+      "text": "Koi nahi hai yahan!",
+      "en": "There is nobody here!",
+      "outcome": "hole",
+      "react": {
+       "say": "Itni jaldi 'koi nahi'? Usko bolo, chai pi ke jaaye.",
+       "en": "That was a very quick 'nobody'. Tell them to have some tea before leaving."
+      }
+     },
+     {
+      "text": "Koi nahi. Tumse baat karte waqt dimaag atak jaata hai.",
+      "en": "Nobody. My brain just jams when I talk to you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Mujhse? Itne time baad bhi? Theek hai, yeh wali atkan pasand aayi.",
+       "en": "With me? Even after all this time? Fine, I like this kind of jam."
+      }
+     },
+     {
+      "text": "Ek minute ruko.",
+      "en": "Hold on a minute.",
+      "outcome": "hole",
+      "react": {
+       "say": "EK MINUTE? Main hold pe hoon? Music bhi baja do.",
+       "en": "A MINUTE? I am on hold? Play some music too."
+      }
+     },
+     {
+      "text": "Network ki problem hai.",
+      "en": "It is a network problem.",
+      "outcome": "hole",
+      "react": {
+       "say": "Network toh saaf tha. Har shabd suna maine.",
+       "en": "The network was clear. I heard every word."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-kal-bhi",
+  "when": "an opinion, a promise, a decision, a choice",
+  "line": {
+   "say": "'{x}.' Likh liya. Date ke saath.",
+   "en": "'{x}.' Noted. With the date."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kal bhi yahi jawaab hoga?",
+    "en": "Will the answer be the same tomorrow?",
+    "replies": [
+     {
+      "text": "Haan, same to same.",
+      "en": "Yes, exactly the same.",
+      "outcome": "hole",
+      "react": {
+       "say": "Same to same? Matlab ratta maara hai.",
+       "en": "Exactly the same? So you learnt it by heart."
+      }
+     },
+     {
+      "text": "Kal ka kal dekhenge.",
+      "en": "Tomorrow can wait till tomorrow.",
+      "outcome": "hole",
+      "react": {
+       "say": "Toh yeh jawaab sirf aaj raat valid hai?",
+       "en": "So this answer is only valid for tonight?"
+      }
+     },
+     {
+      "text": "Kal isse bhi achha. Raat bhar sochunga.",
+      "en": "Tomorrow, an even better one. I will think all night.",
+      "outcome": "heart",
+      "react": {
+       "say": "Raat bhar mere baare mein? Theek hai. Kal ka intezaar rahega.",
+       "en": "All night, about me? Fine. I will be waiting for tomorrow."
+      }
+     },
+     {
+      "text": "Pata nahi.",
+      "en": "I do not know.",
+      "outcome": "hole",
+      "react": {
+       "say": "Pata nahi? Toh abhi jo bola, woh trial version tha?",
+       "en": "You do not know? So what you just said was the trial version?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-kisne-sikhaya",
+  "when": "clever, filmy or unusual words, an English phrase",
+  "line": {
+   "say": "'{x}.' Yeh tumhari line toh nahi hai.",
+   "en": "'{x}.' Now that is not your line."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kisne sikhayi?",
+    "en": "Who taught you that?",
+    "replies": [
+     {
+      "text": "Internet ne.",
+      "en": "The internet.",
+      "outcome": "hole",
+      "react": {
+       "say": "Internet? Mere liye bhi copy paste?",
+       "en": "The internet? Copy paste, even for me?"
+      }
+     },
+     {
+      "text": "Kisi ne nahi, meri hai!",
+      "en": "Nobody, it is mine!",
+      "outcome": "hole",
+      "react": {
+       "say": "Tumhari? Tum toh 'hmm' mein poora din nikaal dete ho.",
+       "en": "Yours? You get through a whole day on 'hmm'."
+      }
+     },
+     {
+      "text": "Ek dost ne.",
+      "en": "A friend.",
+      "outcome": "hole",
+      "react": {
+       "say": "DOST ne? Matlab mere baare mein meeting hoti hai.",
+       "en": "A FRIEND? So there are meetings about me."
+      }
+     },
+     {
+      "text": "Tumne. Tumhari hi line churayi hai.",
+      "en": "You. I stole your own line.",
+      "outcome": "heart",
+      "react": {
+       "say": "Meri line, mujhe hi? Chori pakdi gayi. Par pasand achhi hai.",
+       "en": "My own line, used on me? Thief caught. Good taste, though."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-haan-ya-na",
+  "when": "a long, unclear or confused answer",
+  "line": {
+   "say": "'{x}.' Bahut kuch bola. Jawaab main abhi bhi dhoondh rahi hoon.",
+   "en": "'{x}.' That was a lot of words. I am still looking for the answer."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Ek shabd mein bolo, haan ya na?",
+    "en": "One word, yes or no?",
+    "replies": [
+     {
+      "text": "Na.",
+      "en": "No.",
+      "outcome": "hole",
+      "react": {
+       "say": "Na? Itni lambi speech, sirf ek 'na' chhupane ke liye?",
+       "en": "No? That whole long speech just to hide one 'no'?"
+      }
+     },
+     {
+      "text": "Haan. Tumhare liye hamesha haan.",
+      "en": "Yes. For you it is always yes.",
+      "outcome": "heart",
+      "react": {
+       "say": "Sawaal yaad bhi nahi, phir bhi haan? Theek hai. Yeh pakka wala haan hai.",
+       "en": "You do not even remember the question, and still yes? Fine. This is a solid yes."
+      }
+     },
+     {
+      "text": "Dono.",
+      "en": "Both.",
+      "outcome": "hole",
+      "react": {
+       "say": "Ek shabd maanga tha. Tumne usme bhi do ghusa diye.",
+       "en": "I asked for one word. You stuffed two into it."
+      }
+     },
+     {
+      "text": "Depends.",
+      "en": "Depends.",
+      "outcome": "hole",
+      "react": {
+       "say": "'Depends'? Dil hai ya terms and conditions?",
+       "en": "'Depends'? Is it a heart or terms and conditions?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-beech-mein",
+  "when": "needs an earlier answer {y}: two of the player's own sentences that sound odd side by side",
+  "line": {
+   "say": "Pehle '{y}'. Ab '{x}'.",
+   "en": "First '{y}'. Now '{x}'."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Beech mein kya hua, jo tumne nahi bataya?",
+    "en": "What happened in between that you did not tell me?",
+    "replies": [
+     {
+      "text": "Kuch nahi hua.",
+      "en": "Nothing happened.",
+      "outcome": "hole",
+      "react": {
+       "say": "Kuch nahi hua, aur kahani aage badh gayi? Apne aap?",
+       "en": "Nothing happened, and the story still moved ahead? By itself?"
+      }
+     },
+     {
+      "text": "Dono ek hi baat hai.",
+      "en": "Both are the same thing.",
+      "outcome": "hole",
+      "react": {
+       "say": "Ek hi baat? Toh do alag tarah se kyun boli?",
+       "en": "Same thing? Then why say it two different ways?"
+      }
+     },
+     {
+      "text": "Tum khud jod lo.",
+      "en": "You join the dots yourself.",
+      "outcome": "hole",
+      "react": {
+       "say": "Main jod lun? Theek hai. Jo bana hai, tumhe pasand nahi aayega.",
+       "en": "I should join them? Fine. You will not like what it makes."
+      }
+     },
+     {
+      "text": "Tumne ek aur sawaal poocha, aur main phas gaya.",
+      "en": "You asked one more question, and I got stuck.",
+      "outcome": "heart",
+      "react": {
+       "say": "Phas gaye, aur maan bhi liya. Itni imaandari pe chhod diya.",
+       "en": "Got stuck, and admitted it too. For that much honesty, I will let it go."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "u-hasi",
+  "when": "a denial, a sweet claim or a joke",
+  "line": {
+   "say": "'{x}.' Phir se bolo. Dheere.",
+   "en": "'{x}.' Say it again. Slowly."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Aur bolte waqt hasi kyun aa rahi hai?",
+    "en": "And why are you laughing while you say it?",
+    "replies": [
+     {
+      "text": "Hasi? Main toh serious hoon.",
+      "en": "Laughing? I am totally serious.",
+      "outcome": "hole",
+      "react": {
+       "say": "Serious log yeh batate nahi.",
+       "en": "Serious people do not announce it."
+      }
+     },
+     {
+      "text": "Aadat hai.",
+      "en": "It is a habit.",
+      "outcome": "hole",
+      "react": {
+       "say": "Aadat? Toh kal mere joke pe kyun nahi aayi?",
+       "en": "A habit? Then where was it yesterday for my joke?"
+      }
+     },
+     {
+      "text": "Tumhe dekh ke.",
+      "en": "Because I looked at you.",
+      "outcome": "hole",
+      "react": {
+       "say": "MUJHE dekh ke hasi? Mere chehre pe joke likha hai?",
+       "en": "Looking at ME makes you laugh? Is there a joke written on my face?"
+      }
+     },
+     {
+      "text": "Kyunki tumhare saamne jhooth tikta nahi.",
+      "en": "Because no lie survives in front of you.",
+      "outcome": "heart",
+      "react": {
+       "say": "Tikta nahi? Chalo, pehli baar kisi ne sach mein taareef ki.",
+       "en": "Does not survive? Wow, the first time someone has really praised me."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m23",
+  "when": "a claim, an excuse, anything that sounds too smooth",
+  "line": {
+   "say": "'{x}.' Achha. Samajh gayi.",
+   "en": "'{x}.' Okay. I understand."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Papa poochenge, toh yahi bolun?",
+    "en": "If Papa asks, do I tell him this?",
+    "replies": [
+     {
+      "text": "Haan, yahi bolna.",
+      "en": "Yes, tell him this.",
+      "outcome": "hole",
+      "react": {
+       "say": "Theek hai. Phir unka doosra sawaal tum sambhalna.",
+       "en": "Fine. Then you handle his second question."
+      }
+     },
+     {
+      "text": "Papa ko mat batana!",
+      "en": "Do not tell Papa!",
+      "outcome": "hole",
+      "react": {
+       "say": "Kya nahi batana? Mujhe toh kuch pata hi nahi tha.",
+       "en": "Tell him what? I never knew a thing."
+      }
+     },
+     {
+      "text": "Sach bolna, Mummy. Daant kha lenge.",
+      "en": "Tell the truth, Mummy. I will take the scolding.",
+      "outcome": "heart",
+      "react": {
+       "say": "Daant nahi, khaana khaana hai. Baitho.",
+       "en": "No scolding, it is food you will be eating. Sit."
+      }
+     },
+     {
+      "text": "Papa kyun poochenge?",
+      "en": "Why would Papa ask?",
+      "outcome": "hole",
+      "react": {
+       "say": "Kyunki subah main unse poochungi, ki tumse poocha ya nahi.",
+       "en": "Because in the morning I will ask him if he asked you."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m24",
+  "when": "states something as a fact, promises something",
+  "line": {
+   "say": "'{x}.' Theek hai. Maan liya.",
+   "en": "'{x}.' Alright. I believe you."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Meri kasam?",
+    "en": "Swear on me?",
+    "replies": [
+     {
+      "text": "Haan, aapki kasam!",
+      "en": "Yes, I swear on you!",
+      "outcome": "hole",
+      "react": {
+       "say": "Itni jaldi? Mummy hoon, stepney nahi.",
+       "en": "So quick? I am your mother, not a stepney."
+      }
+     },
+     {
+      "text": "Kasam kyun?",
+      "en": "Why swear?",
+      "outcome": "hole",
+      "react": {
+       "say": "Kyunki bina kasam ke tumne soch ke bola.",
+       "en": "Because without swearing, you stopped to think."
+      }
+     },
+     {
+      "text": "Kasam buri hoti hai.",
+      "en": "Swearing is a bad thing.",
+      "outcome": "hole",
+      "react": {
+       "say": "Haan. Aur jhooth toh bahut achha hota hai.",
+       "en": "Yes. And lying is a very good thing."
+      }
+     },
+     {
+      "text": "Kasam nahi, Mummy. Sach hi bata dete hain.",
+      "en": "No swearing, Mummy. I will just tell you the truth.",
+      "outcome": "heart",
+      "react": {
+       "say": "Bas. Kasam se toh main bhi darti hoon.",
+       "en": "Enough. Swearing on me scares me too."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m25",
+  "when": "anything at all, best when the player says that all is fine",
+  "line": {
+   "say": "'{x}.' Achha, beta.",
+   "en": "'{x}.' Okay, dear."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Toh aankhein laal kyun hain?",
+    "en": "Then why are your eyes red?",
+    "replies": [
+     {
+      "text": "Neend aa rahi hai. Aur thoda guilt bhi.",
+      "en": "I am sleepy. And a little guilty too.",
+      "outcome": "heart",
+      "react": {
+       "say": "Guilt ko bahar chhodo. Neend ko andar aane do.",
+       "en": "Leave the guilt outside. Let the sleep in."
+      }
+     },
+     {
+      "text": "Laal? Kahan?",
+      "en": "Red? Where?",
+      "outcome": "hole",
+      "react": {
+       "say": "Idhar aao, light mein. Kyun, kya hua?",
+       "en": "Come here, into the light. Why, what happened?"
+      }
+     },
+     {
+      "text": "Wahan AC tha.",
+      "en": "There was an AC there.",
+      "outcome": "hole",
+      "react": {
+       "say": "AC se aankh laal, aur awaaz bhi band. Kaisa AC tha?",
+       "en": "The AC turned your eyes red and took your voice too? What kind of AC was it?"
+      }
+     },
+     {
+      "text": "Aapki bhi laal hain.",
+      "en": "Yours are red too.",
+      "outcome": "hole",
+      "react": {
+       "say": "Meri intezaar se hain. Tumhari?",
+       "en": "Mine are from waiting. Yours?"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m26",
+  "when": "a clever, polished or quick answer",
+  "line": {
+   "say": "'{x}.' Itna achha jawaab.",
+   "en": "'{x}.' Such a good answer."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kitni baar practice kiya, auto mein?",
+    "en": "How many times did you practise it, in the auto?",
+    "replies": [
+     {
+      "text": "Practice? Nahi toh!",
+      "en": "Practise? No way!",
+      "outcome": "hole",
+      "react": {
+       "say": "Auto wala gate pe bol raha tha, 'all the best'.",
+       "en": "The auto driver was at the gate saying, 'all the best'."
+      }
+     },
+     {
+      "text": "Teen baar. Aapke saamne aate hi sab bhool gaye.",
+      "en": "Three times. The moment I saw you, I forgot it all.",
+      "outcome": "heart",
+      "react": {
+       "say": "Bhool gaye? Achha hua. Ab jo yaad hai, woh sach hai.",
+       "en": "Forgot? Good. Whatever you remember now is the truth."
+      }
+     },
+     {
+      "text": "Ek hi baar.",
+      "en": "Just once.",
+      "outcome": "hole",
+      "react": {
+       "say": "Ek baar mein itna achha? Exam mein kyun nahi hota?",
+       "en": "That good in one go? Why does that never happen in exams?"
+      }
+     },
+     {
+      "text": "Auto nahi, cab thi.",
+      "en": "It was not an auto, it was a cab.",
+      "outcome": "hole",
+      "react": {
+       "say": "Cab. Achha. Maine toh sirf auto bola tha, beta.",
+       "en": "A cab. Okay. I only said auto, dear."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m27",
+  "when": "a confession, or only half of the story",
+  "line": {
+   "say": "'{x}.' Hmm. Itna toh pata tha.",
+   "en": "'{x}.' Hmm. That much I knew."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Aur jo chhoot gaya, woh bhi bata do?",
+    "en": "And the part you left out, will you tell that too?",
+    "replies": [
+     {
+      "text": "Kuch nahi chhoota.",
+      "en": "Nothing got left out.",
+      "outcome": "hole",
+      "react": {
+       "say": "Achha. Jacket bhi nahi? Subah toh pehni hui thi.",
+       "en": "Okay. Not even the jacket? You had it on this morning."
+      }
+     },
+     {
+      "text": "Kal batayenge.",
+      "en": "I will tell you tomorrow.",
+      "outcome": "hole",
+      "react": {
+       "say": "Kal tak aur bhi chhoot jaayega.",
+       "en": "By tomorrow even more will be left out."
+      }
+     },
+     {
+      "text": "Phone jaan ke nahi uthaya. Darr lag raha tha.",
+      "en": "I did not pick up on purpose. I was scared.",
+      "outcome": "heart",
+      "react": {
+       "say": "Mujhse darr? Phone uthate, toh darr wahin khatam ho jaata. Sab maaf.",
+       "en": "Scared of me? Had you picked up, the fear would have ended right there. All forgiven."
+      }
+     },
+     {
+      "text": "Aapko kya pata hai?",
+      "en": "What do you know?",
+      "outcome": "hole",
+      "react": {
+       "say": "Utna hi, jitna tumhare chehre pe likha hai.",
+       "en": "Only as much as is written on your face."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m28",
+  "when": "needs an earlier answer {y}: two of the player's own sentences that sound odd side by side",
+  "line": {
+   "say": "Pehle '{y}'. Ab '{x}'.",
+   "en": "First '{y}'. Now '{x}'."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Papa ko in dono mein se kaunsa bataun?",
+    "en": "Which of these two do I tell Papa?",
+    "replies": [
+     {
+      "text": "Pehla wala.",
+      "en": "The first one.",
+      "outcome": "hole",
+      "react": {
+       "say": "Pehla. Achha. Toh doosra sirf mere liye tha.",
+       "en": "The first. Okay. So the second was only for me."
+      }
+     },
+     {
+      "text": "Doosra wala.",
+      "en": "The second one.",
+      "outcome": "hole",
+      "react": {
+       "say": "Theek hai. Pehla wala main apne paas rakh leti hoon.",
+       "en": "Alright. I will keep the first one with me."
+      }
+     },
+     {
+      "text": "Dono same hain, Mummy.",
+      "en": "Both are the same, Mummy.",
+      "outcome": "hole",
+      "react": {
+       "say": "Same hain. Haan. Isliye toh dono yaad rakhe.",
+       "en": "The same. Yes. That is why I remembered both."
+      }
+     },
+     {
+      "text": "Dono mat batao. Sach yeh hai ki der ho gayi.",
+      "en": "Tell him neither. The truth is, I got late.",
+      "outcome": "heart",
+      "react": {
+       "say": "Der ho gayi. Bas itna bolne mein itni raat lag gayi.",
+       "en": "You got late. It took this much of the night just to say that."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m29",
+  "when": "words to somebody else, a sound test, something random; not a question to Mummy",
+  "line": {
+   "say": "'{x}.' Kisse baat ho rahi hai, beta?",
+   "en": "'{x}.' Who are you talking to, dear?"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Darwaze pe koi hai kya?",
+    "en": "Is there someone at the door?",
+    "replies": [
+     {
+      "text": "Koi nahi, Mummy. Neend mein kuch bhi bol diya.",
+      "en": "Nobody, Mummy. Just sleep talk.",
+      "outcome": "heart",
+      "react": {
+       "say": "Achha. Muh dho ke so jao.",
+       "en": "Okay. Wash your face and go to bed."
+      }
+     },
+     {
+      "text": "Koi nahi hai!",
+      "en": "There is nobody!",
+      "outcome": "hole",
+      "react": {
+       "say": "Toh chappal do jodi kyun hain?",
+       "en": "Then why are there two pairs of slippers?"
+      }
+     },
+     {
+      "text": "Dost hai, jaa raha hai.",
+      "en": "It is a friend, just leaving.",
+      "outcome": "hole",
+      "react": {
+       "say": "Raat ke do baje? Bhookha jaayega? Andar bulao.",
+       "en": "At two at night? And leave hungry? Call your friend in."
+      }
+     },
+     {
+      "text": "Phone pe hai koi.",
+      "en": "Someone is on the phone.",
+      "outcome": "hole",
+      "react": {
+       "say": "Phone pe. Mera phone toh nahi uthta tha.",
+       "en": "On the phone. It would not pick up for me."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m30",
+  "when": "speaks of fun, friends, a party, being out",
+  "line": {
+   "say": "'{x}.' Achha hai. Khush raho.",
+   "en": "'{x}.' That is nice. Stay happy."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Aur ghar ki yaad aayi thi?",
+    "en": "And did you miss home?",
+    "replies": [
+     {
+      "text": "Aayi thi. Isliye toh der se hi sahi, aa gaye.",
+      "en": "I did. That is why I came, late but I came.",
+      "outcome": "heart",
+      "react": {
+       "say": "Aa gaye. Bas. Yahi bahut hai.",
+       "en": "You came. That is it. That is enough."
+      }
+     },
+     {
+      "text": "Haan, bahut!",
+      "en": "Yes, a lot!",
+      "outcome": "hole",
+      "react": {
+       "say": "Bahut? Ek message jitni bhi nahi?",
+       "en": "A lot? Not even one message worth?"
+      }
+     },
+     {
+      "text": "Do ghante mein kya yaad aayegi?",
+      "en": "How much can one miss home in two hours?",
+      "outcome": "hole",
+      "react": {
+       "say": "Mujhe toh do minute mein aa gayi thi.",
+       "en": "I started missing you in two minutes."
+      }
+     },
+     {
+      "text": "Party mein yaad kaun karta hai?",
+      "en": "Who misses home at a party?",
+      "outcome": "hole",
+      "react": {
+       "say": "Main. Party nahi thi, phir bhi.",
+       "en": "Me. And I did not even have a party."
+      }
+     }
+    ]
+   }
+  }
+ }
+]

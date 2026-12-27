@@ -1,11 +1,12 @@
 import cases from '../data/cases.json'
 import talks from '../data/talks.json'
+import traps from '../data/traps.json'
 import floors from '../data/floors.json'
 import forms from '../data/kabir.json'
 import smalls from '../data/small.json'
 import { start, question, answer } from './engine.js'
 import { HEARTS, begin, after, strike, doors, pick } from './house.js'
-import { clips, clip, quote, worded } from './lines.js'
+import { clips, clip, quote, worded, filled, rest } from './lines.js'
 import { WORDS } from './words.js'
 import { HEART, MIRCHI } from './signs.js'
 import { unlock, load, only, soon, speak, hush, noise } from './voice.js'
@@ -17,7 +18,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms))
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
 const url = new URLSearchParams(location.search)
 const asks = floor => floors[floor].who || kept.who
-const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
+const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id) || traps.find(t => t.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
 const SLOW = 4500 // she notices when an answer takes longer than this
 const LOWEST = floors.length - 1
 const DOOR = url.has('door') // she says 'Main theek hoon.' when you leave; not in every game yet
@@ -80,7 +81,7 @@ for (const b of document.querySelectorAll('[data-who]')) b.onclick = () => { if 
 // ---- one round
 async function say(id, key, line) { put('line', line); await speak(voiceOf(id, key), both(line)[0]) }
 
-function choose(r, q, signal) { // shows the four replies, waits for one, and knows how long it took
+function choose(r, q, signal, last) { // shows the four replies, waits for one, and knows how long it took
   const box = $('replies'), order = [0, 1, 2, 3]; box.className = 'replies'
   for (let i = 3; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]] } // the way through must not have a fixed place
   box.replaceChildren(...order.map((n, i) => { const b = el('button', 'reply'); b.style.setProperty('--i', i); b.append(el('span')); return draw(b, () => { b.firstChild.textContent = both(q.replies[n])[0] }) }))
@@ -91,6 +92,7 @@ function choose(r, q, signal) { // shows the four replies, waits for one, and kn
     ask()
     signal?.addEventListener('abort', () => { clearTimeout(slow); over.abort() })
     if (q.slow) slow = setTimeout(() => say(r.id, q.key + '-slow', q.slow).then(ask), SLOW)
+    const free = heard => { clearTimeout(slow); over.abort(); mic.disabled = true; box.className = 'quotes'; box.replaceChildren(slip({ text: heard.said, en: heard.said }, () => W.said)); done(heard) } // an answer of one's own
     const take = (i, heard) => {
       clearTimeout(slow); hush(); over.abort(); noise('pick', 0.5); mic.disabled = true
       const b = box.children[i]
@@ -110,7 +112,9 @@ function choose(r, q, signal) { // shows the four replies, waits for one, and kn
         if (over.signal.aborted) return
         mic.className = 'mic thinking'; $('mic-text').textContent = W.micWait
         if (audio) {
-          const a = await soon(fetch('api/hear?round=' + r.id + '&q=' + q.key + '&who=' + who, { method: 'POST', headers: { 'content-type': audio.type }, body: audio, signal: over.signal }), 14000)
+          const k = 'hmm-' + (1 + again++ % 2), form = new FormData(); speak(voiceOf(SMALL(), k), small(k).say) // she thinks aloud
+          form.set('audio', audio); form.set('talk', JSON.stringify({ round: r.id, q: q.key, who, past: told.slice(-12), used: used.slice(-30), clash: clashed, last }))
+          const a = await soon(fetch('api/hear', { method: 'POST', body: form, signal: over.signal }), 14000)
           if (over.signal.aborted) return
           if (!a || (!a.ok && a.status !== 413)) return closed() // 413: hardly anything was recorded
           if (a.ok) heard = await a.json()
@@ -122,27 +126,33 @@ function choose(r, q, signal) { // shows the four replies, waits for one, and kn
       if (over.signal.aborted) return
       back()
       if (heard?.pick != null) return take(order.indexOf(heard.pick), heard)
-      const n = heard?.said ? 1 + again++ % 2 : 3 // she heard you but it was no answer, or she heard nothing
-      await say(SMALL(), n, small(n)); ask()
+      if (heard?.trap || heard?.end) return free(heard)
+      const n = heard?.kind === 'sad' || heard?.kind === 'rude' ? heard.kind : 3 // 3: she heard nothing
+      await say(SMALL(), n, small(n)); if (n === 'sad') return help(box); ask()
     }
   })
 }
-let again = 0, deaf = false
+let again = 0, deaf = false, told = [], used = [], clashed = null // told: all answers of this game; used: the traps she has set; clashed: two sentences of this round that do not fit together
+const help = box => { const p = el('a', 'help'); p.href = 'tel:14416'; if (!box.querySelector('.help')) box.append(draw(p, () => { p.textContent = W.help })) } // somebody is really sad: the free helpline of the Government of India
 
 const slip = (l, note) => { const b = el('blockquote'); return draw(b, () => b.replaceChildren(both(l)[0], el('small', '', note()))) }
 const about = l => W.said + ': “' + both(l)[0] + '”'
 
 async function play(r, signal) {
+  clashed = null
   const live = async p => { const x = await p; return signal?.aborted ? new Promise(() => {}) : x } // a round that was left stands still for good
   let state = start(r), own = null, quoted = null, joke // own: what you said aloud and will hear again; quoted: that, in her voice, asked for at once
   $('replies').replaceChildren(); show('mic', false); show('down', false)
-  const lines = [...clips(r).map(c => voiceOf(r.id, c.key)), ...['1', '2', '3', ...(r.nodes ? ['won', 'lost'] : []), ...(DOOR ? Object.keys(smalls[SMALL()]).filter(k => k.includes('-')) : [])].map(k => voiceOf(SMALL(), k))]
+  const lines = [...clips(r).map(c => voiceOf(r.id, c.key)), ...['hmm-1', 'hmm-2', ...(r.nodes ? ['won', 'lost'] : []), '3', 'rude', 'sad', ...(DOOR ? Object.keys(smalls[SMALL()]).filter(k => k.includes('-')) : [])].map(k => voiceOf(SMALL(), k))]
   const lane = async () => { while (!state.end && !signal?.aborted && lines.length) await load(lines.shift()) } // three at a time, so that on a slow line the one that is needed now gets through
   only(lines); soon(load(voiceOf(r.id, question(r, state).key))).then(() => { lane(); lane(); lane() })
   while (!state.end) {
     const q = question(r, state)
     await live(say(r.id, q.key, q))
-    const { pick, said, seal } = await live(choose(r, q, signal)), a = answer(r, state, pick, said); state = a.state
+    const heard = await live(choose(r, q, signal)), { pick, said, seal } = heard
+    told.push({ round: r.id, q: q.key, ...(said ? { said, seal } : { pick }) })
+    if (pick == null) return duel(heard, r, signal, live)
+    const a = answer(r, state, pick, said); state = a.state
     if (said && (r.nodes ? !own : state.list.length === r.quote)) {
       own = state.list.at(-1)
       quoted = fetch('api/quote', { method: 'POST', body: JSON.stringify({ said, seal, who, lang: kept.lang }) }).then(x => x.ok ? x.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null)
@@ -162,6 +172,33 @@ async function play(r, signal) {
   if (read?.step !== finisher.step) slips.append(slip(finisher, () => won ? W.saved : W.question(finisher.step)))
   if (line) await live(say(r.id, key, joke = line))
   return { won, joke, about: first || finisher, who, round: r.id }
+}
+
+// The player said something of their own. She makes a trap of it, of the answer to that another one, and so on; then she counts together what was said.
+const DEPTH = () => who === 'mummy' ? 5 : game.floor ? 4 : 3 // so many answers of one's own in a row
+async function duel(heard, r, signal, live) {
+  const mine = b => b && URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))], { type: 'audio/mpeg' })), about = { text: heard.said, en: heard.said }
+  for (let n = 1; ; n++) {
+    clashed = heard.clash || clashed
+    const own = mine(heard.voice), { x, y } = heard
+    if (heard.end) {
+      const won = heard.end === 'won', k = 'end-' + heard.end + '-' + (1 + Math.floor(Math.random() * (who === 'mummy' ? 2 : 3))), l = small(k), pair = x && filled({ say: "'{y}'... aur ab, '{x}'.", en: "'{y}'... and now, '{x}'." }, x, y)
+      show('mic', false)
+      if (pair) { put('line', pair); $('replies').replaceChildren(...[y, x].map(l => slip(l, () => W.said))); await live(speak(own, both(pair)[0])) }
+      await live(say(SMALL(), k, l)); return { won, joke: pair || l, about, who, round: r.id }
+    }
+    const t = round(heard.trap), l = x ? filled(t.line, x, y) : { say: rest(t.line), en: rest({ say: t.line.en }) }, q = { ...t.nodes.n1, key: 'n1' }
+    used.push(t.id); for (const c of clips(t)) load(voiceOf(t.id, c.key))
+    put('line', l); if (own) await live(speak(own, x.say)); if (rest(t.line)) await live(speak(voiceOf(t.id, 'line'), rest(t.line)))
+    await live(say(t.id, 'n1', q))
+    heard = await live(choose(t, q, signal, n + 1 === DEPTH()))
+    told.push({ round: t.id, q: 'n1', ...(heard.said ? { said: heard.said, seal: heard.seal } : { pick: heard.pick }) })
+    if (heard.pick != null) { // a reply was tapped or read out: her last word on it is written
+      const reply = q.replies[heard.pick]; await live(wait(420)); show('mic', false); await live(say(t.id, 'n1-' + (heard.pick + 1), reply.react))
+      $('replies').className = 'quotes'; $('replies').replaceChildren(slip(reply, () => W.said))
+      return { won: reply.outcome === 'heart', joke: reply.react, about: reply, who, round: r.id }
+    }
+  }
 }
 
 // ---- the way down
@@ -212,7 +249,7 @@ async function visit() { // the last heart is broken: you fall through the house
 let playing = false // one game at a time, however often the button is tapped
 async function enter(floor, lost) { if (playing) return; playing = true; try { await descend(floor, lost) } finally { playing = false } }
 async function descend(floor, lost) { // lost: the round that broke the last heart; it is asked again, with three new hearts
-  unlock(); document.fonts.load('1em Kalam'); noise('knock', 0.6); game = begin(floor); deaf = false; trail()
+  unlock(); document.fonts.load('1em Kalam'); noise('knock', 0.6); game = begin(floor); deaf = false; told = []; trail()
   const says = DOOR ? doors(floor, LOWEST) : new Set()
   while (!game.over) {
     const was = game.floor, r = await room(was, lost); kept.reached = Math.max(kept.reached, was); keep()

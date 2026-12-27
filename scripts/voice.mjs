@@ -10,7 +10,8 @@ const at = p => new URL('../' + p, import.meta.url).pathname, read = f => JSON.p
 const { SARVAM_API_KEY, TTS_MODEL } = process.env, [lang, who, ...wanted] = process.argv.slice(2), kabir = who === 'kabir'
 const voice = id => process.env[/^m\d/.test(id) ? 'VOICE_MUMMY' : kabir ? 'VOICE_KABIR' : 'VOICE_RIYA']
 const spoken = read('data/spoken.json'), forms = kabir ? read('data/kabir.json') : {}
-if (kabir) { for (const id in spoken) if (/^m\d/.test(id)) delete spoken[id]; else Object.assign(spoken[id], read('data/spoken-kabir.json')[id]) }
+const dry = ([text, opt]) => /<happy>|\[LAUGH\]/.test(text) ? [text.replace(/<happy>|\[LAUGH\] ?/g, ''), opt || { pace: 0.97 }] : [text, opt] // Kabir does not giggle
+if (kabir) { for (const id in spoken) if (/^m\d/.test(id)) delete spoken[id]; else spoken[id] = Object.fromEntries(Object.entries({ ...spoken[id], ...read('data/spoken-kabir.json')[id] }).map(([k, l]) => [k, dry(l)])) }
 const english = Object.fromEntries([...read('data/cases.json'), ...read('data/talks.json')].map(r => [r.id, Object.fromEntries(clips(worded(r, forms[r.id])).map(c => [c.key, c.en]))]))
 const madeFile = at('data/recorded.json'), made = existsSync(madeFile) ? JSON.parse(readFileSync(madeFile)) : {}
 const todo = Object.entries(spoken).filter(([r]) => !wanted.length || wanted.includes(r)).flatMap(([r, lines]) => Object.entries(lines).map(([k, [text, opt]]) => {

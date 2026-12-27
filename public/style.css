@@ -97,6 +97,7 @@ header{view-transition-name:top}.panel{view-transition-name:words}
 .reply{display:block;width:100%;min-height:60px;padding:9px 16px 7px;border-radius:14px;background:linear-gradient(var(--paper),var(--paper-2));color:var(--ink);text-align:left;font-weight:600;line-height:1.2;box-shadow:0 1px 0 #fff inset,0 4px 0 #b98a4a,0 12px 22px #0007;transition:translate .08s,box-shadow .08s,opacity .25s}
 .replies.done .reply,.replies.done .soft{opacity:0;pointer-events:none}
 .replies.done .reply.picked{opacity:1;background:var(--marigold)}
+.help{padding:10px 16px 8px;border-radius:14px;background:var(--paper);color:var(--maroon);font-weight:600;line-height:1.25}
 .mic{--v:0;display:flex;align-items:center;gap:13px;margin:12px auto 0;padding:4px 18px 4px 4px;min-height:60px;font-weight:600;color:var(--paper)}
 .ring{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(#b32a3c,var(--maroon));box-shadow:0 1px 0 #fff5 inset,0 4px 0 #4d0d17,0 0 0 calc(var(--v)*16px) #ffb52e66}
 .mic.on .ring{background:linear-gradient(#ffc751,#f79d1a);color:var(--ink)}

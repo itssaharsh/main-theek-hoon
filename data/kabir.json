@@ -544,5 +544,345 @@
   "after": {
    "say": "Ek baje tak tayaar baitha tha. Kal le chalna. Paneer tum khilaogi."
   }
+ },
+ "t-ulti-baat": {
+  "n1-4": {
+   "say": "Nahi, yaad rakha tha. Note toh ab kar raha hoon."
+  }
+ },
+ "t-kuch-nahi": {
+  "r-n1-2": {
+   "say": "Tumhari shakal dekh ke darr gayi."
+  },
+  "r-n1-4": {
+   "say": "Main toh wahan thi hi nahi."
+  }
+ },
+ "t-pata-nahi": {
+  "n1-3": {
+   "say": "DAS? Main toh teen tak ki himmat leke baitha tha."
+  }
+ },
+ "t-baad-mein": {
+  "line": {
+   "say": "'{x}.' Theek hai. Likh leta hoon, jawaab dene se pehle taiyaari chahiye."
+  },
+  "r-n1-3": {
+   "say": "Kal tak tum bhool jaoge."
+  }
+ },
+ "t-ek-shabd": {
+  "r-n1-3": {
+   "say": "Soch rahi hoon."
+  },
+  "n1-3": {
+   "say": "Soch rahi ho? Sach yaad karna padta hai kya?"
+  }
+ },
+ "t-lambi-kahani": {
+  "r-n1-1": {
+   "say": "Pehle ghar aayi, phir nikli... ruko."
+  },
+  "n1-1": {
+   "say": "Pehle aayi, phir nikli? Ulti mein jhooth seedha dikh jaata hai."
+  }
+ },
+ "t-ulta-sawaal": {
+  "n1-1": {
+   "say": "Yahi toh main pooch raha hoon. Kis baat ka?"
+  },
+  "n1-3": {
+   "say": "Dekha? Sawaal bhi tumhara, aur jawaab sunke tum hi hil gayi."
+  },
+  "r-n1-4": {
+   "say": "Main sawaal wapas leti hoon."
+  }
+ },
+ "t-meetha": {
+  "line": {
+   "say": "'{x}.' Itna meetha? Bina maange? Jab bhi aisa bolti ho, ghar mein kuch toota hota hai."
+  },
+  "n1-1": {
+   "say": "ABHI TAK? Main kitchen mein jaa raha hoon."
+  }
+ },
+ "t-hamesha": {
+  "n1-2": {
+   "say": "Mangalwaar. Bas itna bolunga. Mangalwaar."
+  },
+  "n1-3": {
+   "say": "WOH wala? Main toh doosra bolne wala tha. Ab do ho gaye."
+  },
+  "r-n1-4": {
+   "say": "Tum hisaab rakhte ho?"
+  },
+  "n1-4": {
+   "say": "Nahi. Par tumne poocha, toh aaj se rakhunga."
+  }
+ },
+ "t-mazaak": {
+  "n1-1": {
+   "say": "Sirf joke hota toh tum bhi hasti. Tum darwaza dekh rahi thi."
+  },
+  "r-n1-3": {
+   "say": "Ghabrahat. Tum saamne baithe ho na."
+  }
+ },
+ "t-tulna": {
+  "n1-2": {
+   "say": "Sab bolte hain, tum bhi bol deti. Chalo, gulaab jama kar liya."
+  },
+  "r-n1-4": {
+   "say": "Bataya toh tum naraaz ho jaoge."
+  },
+  "n1-4": {
+   "say": "Ho JAUNGA? Abhi jo hoon, usko kya bolti ho?"
+  }
+ },
+ "t-sach-bola": {
+  "line": {
+   "say": "'{x}.' Sach bola? Main toh jhooth ke liye taiyaar baitha tha."
+  }
+ },
+ "t-sorry": {
+  "r-n1-1": {
+   "say": "Jo maine kiya. Aur chai main bana rahi hoon."
+  }
+ },
+ "t-hukum": {
+  "line": {
+   "say": "'{x}.' Rules bhi tumhare, jeet bhi tumhari. Toh main yahan kya kar raha hoon?"
+  },
+  "n1": {
+   "say": "Jeet gayi ho, toh ghabra kyun rahi ho?"
+  },
+  "r-n1-1": {
+   "say": "Main ghabra nahi rahi!"
+  },
+  "n1-2": {
+   "say": "Sofa pe. Aaj raat tum bhi wahin sogi."
+  },
+  "r-n1-3": {
+   "say": "Bas bol do ki main jeeti."
+  },
+  "n1-3": {
+   "say": "'Main jeeta.' Lo, bol diya. Khush?"
+  }
+ },
+ "t-ginti": {
+  "n1": {
+   "say": "Tum ghadi dekh rahi thi, ya intezaar kar rahi thi?"
+  },
+  "r-n1-2": {
+   "say": "Ghadi dekh rahi thi."
+  }
+ },
+ "t-koi-aur": {
+  "n1": {
+   "say": "Unko pata hai ki tum unka naam itne pyaar se leti ho?"
+  },
+  "n1-1": {
+   "say": "Normal? Mera naam toh aise leti ho, jaise attendance ho."
+  },
+  "r-n1-2": {
+   "say": "Pyaar se toh sirf tumhara leti hoon."
+  },
+  "n1-4": {
+   "say": "Abhi liya, abhi bhool gayi? Itni jaldi toh sirf guilty log bhoolte hain."
+  }
+ },
+ "t-inkaar": {
+  "n1": {
+   "say": "Safai kis cheez ki de rahi ho?"
+  },
+  "r-n1-1": {
+   "say": "Jo tum soch rahe ho, uski."
+  },
+  "n1-1": {
+   "say": "Main toh khaane ka soch raha tha. Tum kya soch rahi thi?"
+  },
+  "r-n1-2": {
+   "say": "Main safai nahi de rahi!"
+  },
+  "r-n1-4": {
+   "say": "Aadat hai. Tum poochte ho, main darr jaati hoon."
+  }
+ },
+ "t-plan": {
+  "r-n1-1": {
+   "say": "Har step mein. Bolna bhool gayi."
+  },
+  "n1-1": {
+   "say": "Bhool gayi, par bola toh sahi. Plan approved."
+  },
+  "r-n1-2": {
+   "say": "Tum end mein aate ho."
+  },
+  "r-n1-4": {
+   "say": "Tum toh plan ke boss ho."
+  }
+ },
+ "t-khud-ki-burai": {
+  "n1": {
+   "say": "Yeh chaalaki hai, ya sach mein maan rahi ho?"
+  },
+  "r-n1-1": {
+   "say": "Sach mein maan rahi hoon."
+  },
+  "n1-1": {
+   "say": "Theek hai. Dobara bolo, main record kar raha hoon."
+  },
+  "r-n1-4": {
+   "say": "Tum bhi toh aise ho."
+  },
+  "n1-4": {
+   "say": "Main kaisa hoon? Haan, bolo. Main ruka hua hoon."
+  }
+ },
+ "t-dil-ki-baat": {
+  "r-n1-1": {
+   "say": "Koi nahi. Ab se pehle tumhe hi bataungi."
+  },
+  "n1-1": {
+   "say": "Pehle mujhe? Yeh jawaab toh main frame karwaunga."
+  }
+ },
+ "t-kis-number-pe": {
+  "line": {
+   "say": "'{x}.' Achha. Pehle yeh, phir main. Samajh gaya."
+  }
+ },
+ "t-interesting": {
+  "line": {
+   "say": "'{x}.' Interesting. Main bas likh raha hoon, tum bolti raho."
+  },
+  "n1-1": {
+   "say": "Mujhe YEH sunna tha? Tum mujhe jaanti bhi ho?"
+  }
+ },
+ "t-neend": {
+  "n1-1": {
+   "say": "Phone ko. Woh takiye ke neeche tha. Main bagal mein tha."
+  },
+  "r-n1-2": {
+   "say": "Yaad nahi, neend mein thi."
+  },
+  "n1-2": {
+   "say": "Uthne ke BAAD poocha hai. Abhi bhi so rahi ho?"
+  },
+  "n1-3": {
+   "say": "Roz subah woh bolta hai, roz tum chup karati ho. Ab samjha."
+  }
+ },
+ "t-alag-duniya": {
+  "r-n1-2": {
+   "say": "Wahi jo yahan ho. Mere boss."
+  }
+ },
+ "t-abhi-baaki": {
+  "r-n1-3": {
+   "say": "Us din khatam ho gaya, jis din tum mile."
+  },
+  "r-n1-4": {
+   "say": "Tum help karoge?"
+  }
+ },
+ "t-shayad": {
+  "r-n1-3": {
+   "say": "Kal tak confirm karti hoon."
+  }
+ },
+ "t-shart": {
+  "r-n1-2": {
+   "say": "Itni jaldi maan gaye? Ab toh sach bolna padega."
+  },
+  "n1-3": {
+   "say": "Main jaaunga, aur tum tab tak kahani banaogi. Main yahin baitha hoon."
+  }
+ },
+ "u-pehle-kisko": {
+  "n1-1": {
+   "say": "Kasam? Maine toh sirf poocha tha. Kasam tum khud leke aayi."
+  },
+  "n1-3": {
+   "say": "Mere saamne hi? Theek hai. Phir main saamne hi rahunga."
+  }
+ },
+ "u-mummy-ke-saamne": {
+  "n1": {
+   "say": "Yeh meri Mummy ke saamne bhi bologi?"
+  },
+  "r-n1-2": {
+   "say": "Unko kyun beech mein la rahe ho?"
+  }
+ },
+ "u-meri-jagah": {
+  "n1": {
+   "say": "Agar main yahi bolta, toh tum maan leti?"
+  },
+  "r-n1-1": {
+   "say": "Haan, maan leti."
+  },
+  "n1-1": {
+   "say": "Achha? Toh kal main yahi bolunga. Shabd bhi yahi, time bhi yahi."
+  },
+  "r-n1-3": {
+   "say": "Tum aisa bolte hi nahi."
+  },
+  "r-n1-4": {
+   "say": "Nahi. Main bhi naraaz hoti. Sorry."
+  }
+ },
+ "u-best-friend": {
+  "line": {
+   "say": "'{x}.' Achha. Main confirm kar leta hoon."
+  }
+ },
+ "u-pehle-kyun-nahi": {
+  "r-n1-2": {
+   "say": "Sahi waqt dhoondh rahi thi. Galat waqt mil gaya."
+  },
+  "r-n1-3": {
+   "say": "Bataya tha, tum bhool gaye."
+  },
+  "n1-3": {
+   "say": "Main? Main sabzi ki list bhoolta hoon. Yeh nahi."
+  }
+ },
+ "u-jo-nahi-bola": {
+  "r-n1-2": {
+   "say": "Woh main baad mein bataungi."
+  }
+ },
+ "u-khush-ya-dukhi": {
+  "n1-2": {
+   "say": "Mera mood bhi main hi banaun? Tum kya karogi?"
+  },
+  "r-n1-3": {
+   "say": "Khush. Aur agar nahi ho, toh chai main bana deti hoon."
+  }
+ },
+ "u-kal-bhi": {
+  "r-n1-3": {
+   "say": "Kal isse bhi achha. Raat bhar sochungi."
+  }
+ },
+ "u-kisne-sikhaya": {
+  "n1-2": {
+   "say": "Tumhari? Tum toh 'hmm' mein poora din nikaal deti ho."
+  }
+ },
+ "u-haan-ya-na": {
+  "line": {
+   "say": "'{x}.' Bahut kuch bola. Jawaab main abhi bhi dhoondh raha hoon."
+  }
+ },
+ "u-beech-mein": {
+  "r-n1-4": {
+   "say": "Tumne ek aur sawaal poocha, aur main phas gayi."
+  },
+  "n1-4": {
+   "say": "Phas gayi, aur maan bhi liya. Itni imaandari pe chhod diya."
+  }
  }
 }

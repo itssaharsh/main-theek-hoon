@@ -3,14 +3,15 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { start, question, answer } from '../src/engine.js'
 import { HEARTS, begin, after, strike, doors, pick } from '../src/house.js'
-import { clips, worded } from '../src/lines.js'
+import { clips, worded, filled, rest } from '../src/lines.js'
+import { cut, aloud } from '../lib/live.js'
 import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
 import { spend, afford } from '../lib/limits.js'
-import { alike } from '../scripts/hear.mjs'
+import { alike } from '../lib/alike.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
-const cases = read('cases.json'), talks = read('talks.json')
+const cases = read('cases.json'), talks = read('talks.json'), traps = read('traps.json')
 
 // every way of answering a round, played to its end
 function* games(round, state = start(round), keys = []) {
@@ -55,11 +56,11 @@ test('every floor has rounds, and each of them has every line in both languages'
 test('Kabir asks the same rounds in his own forms, and every line of his is used', () => {
   const forms = read('kabir.json'), aloud = read('spoken-kabir.json'), spoken = read('spoken.json')
   for (const [id, own] of Object.entries(forms)) {
-    const his = worded([...cases, ...talks].find(r => r.id === id), own), text = JSON.stringify(his)
+    const his = worded([...cases, ...talks, ...traps].find(r => r.id === id), own), text = JSON.stringify(his)
     for (const [k, l] of Object.entries(own)) assert.ok(text.includes(JSON.stringify(l.say)), id + '/' + k)
     assert.ok(!/\bRiya\b|Tanvi/.test(text), id)
     for (const c of clips(his)) { // a line that is read otherwise is also spoken otherwise, and the other way round
-      const hers = clips([...cases, ...talks].find(r => r.id === id)).find(x => x.key === c.key)
+      const hers = clips([...cases, ...talks, ...traps].find(r => r.id === id)).find(x => x.key === c.key)
       assert.equal(c.say !== hers.say, Boolean(aloud[id]?.[c.key]), id + '/' + c.key)
     }
     for (const k in aloud[id]) assert.ok(spoken[id][k], id + '/' + k)
@@ -96,6 +97,24 @@ for (const t of talks) test(t.title + ': ends on every road', () => {
   assert.ok(all.every(g => g.list.length <= 6))
   if (read('floors.json')[0].rounds[0] === t.id) assert.ok(all.every(g => g.list.length >= 2), 'the first round of all is not over after one tap')
   assert.ok(all.some(g => g.end.won) && all.some(g => !g.end.won))
+})
+
+test('every trap: one reply of four saves the heart, every line is written and spoken, and only the player\'s own words are left open', () => {
+  const spoken = read('spoken.json')
+  for (const t of traps) {
+    const n = t.nodes.n1; assert.equal(n.replies.length, 4, t.id); assert.equal(n.replies.filter(r => r.outcome === 'heart').length, 1, t.id)
+    assert.deepEqual(Object.keys(spoken[t.id]).sort(), clips(t).map(c => c.key).sort(), t.id); assert.ok(t.when || t.line.say.includes('{y}'), t.id)
+    for (const c of clips(t)) assert.ok(c.say && c.en && !/[{}‘’]/.test(c.say + c.en), t.id + '/' + c.key)
+    const l = filled(t.line, { say: 'Kya', en: 'What' }, { say: 'Haan', en: 'Yes' }); assert.ok(l.say.includes('Kya') && l.en.includes('What') && !/[{}]/.test(l.say + l.en), t.id); assert.ok(l.say.endsWith(rest(t.line)), t.id)
+  }
+  assert.ok(traps.filter(t => /^m/.test(t.id)).length > 10 && traps.filter(t => !/^m/.test(t.id)).length > 30)
+})
+test('only words that were really said go into her mouth', () => {
+  const said = 'अरे, मैं तो घर पे सो रहा था, सच में।', ok = { x: 'घर पे सो रहा था,', say: 'ghar pe so raha tha', en: 'I was asleep at home' }
+  assert.deepEqual(cut(ok, said), { hi: 'घर पे सो रहा था', say: 'Ghar pe so raha tha', en: 'I was asleep at home' })
+  for (const bad of [{}, { ...ok, x: 'दफ़्तर में था' }, { ...ok, say: 'घर पे' }, { ...ok, x: 'पे सो रह' }, { ...ok, en: 7 }]) assert.equal(cut(bad, said), null)
+  assert.equal(aloud({ x: { hi: 'सो रहा था' } }), '‘सो रहा था’।'); assert.equal(aloud({ end: 'won' }), '')
+  assert.ok(aloud({ x: { hi: 'ब' }, y: { hi: 'अ' } }).indexOf('अ') < aloud({ x: { hi: 'ब' }, y: { hi: 'अ' } }).indexOf('ब'))
 })
 
 test('spoken words are kept as they were said', () => {
