@@ -372,7 +372,7 @@
  },
  {
   "id": "t-lambi-kahani",
-  "when": "a long explanation, or a story with several steps",
+  "when": "a long story with several steps, one after the other",
   "line": {
    "say": "'{x}...' Ruko. Itni detail sach mein nahi hoti, taiyaari mein hoti hai.",
    "en": "'{x}...' Wait. The truth never has this much detail. Preparation does."
@@ -478,10 +478,10 @@
  },
  {
   "id": "t-meetha",
-  "when": "tells the one who asks something sweet: \"I love you\", \"only you\", \"you are the best\", a compliment; nothing else",
+  "when": "tells the one who asks something sweet or full of praise: \"I love you\", \"only you\", \"you are the best\"; not a joke at her expense, not a plan, not a plain fact",
   "line": {
-   "say": "'{x}.' Itna meetha? Bina maange? Jab bhi aisa bolte ho, ghar mein kuch toota hota hai.",
-   "en": "'{x}.' This sweet? Without being asked? Whenever you talk like this, something at home is broken."
+   "say": "'{x}.' Itna meetha? Jab bhi aisa bolte ho, ghar mein kuch toota hota hai.",
+   "en": "'{x}.' This sweet? Whenever you talk like this, something at home is broken."
   },
   "start": "n1",
   "nodes": {
@@ -531,7 +531,7 @@
  },
  {
   "id": "t-hamesha",
-  "when": "a very big word: always, never, everyone, all, whole, a hundred percent, most in the world; {x} holds that word",
+  "when": "a very big word: always, never, everyone, all, whole, a hundred percent, most in the world; {x} holds that very word",
   "line": {
    "say": "'{x}'? Itna bada shabd? Maine toh chhota sa sawaal poocha tha.",
    "en": "'{x}'? Such a big word? I asked such a small question."
@@ -690,7 +690,7 @@
  },
  {
   "id": "t-sach-bola",
-  "when": "admits a fault openly, with no excuse: I forgot, I did not listen, I ate it; {x} is that admission",
+  "when": "admits a fault openly, with no excuse: I forgot, I did not listen, I ate it; {x} is that admission. Not when they only say that they speak the truth",
   "line": {
    "say": "'{x}.' Sach bola? Main toh jhooth ke liye taiyaar baithi thi.",
    "en": "'{x}.' You told the truth? I was sitting ready for a lie."
@@ -698,8 +698,8 @@
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Ab is taiyaari ka kya karun?",
-    "en": "Now what do I do with all this preparation?",
+    "say": "Aaj sach bola, toh baaki din kya bol rahe the?",
+    "en": "Today you told the truth, so what were you telling me on the other days?",
     "replies": [
      {
       "text": "Matlab sach bolna galat tha?",
@@ -729,12 +729,12 @@
       }
      },
      {
-      "text": "Rakh lo. Agle hafte kaam aayegi.",
-      "en": "Keep it. It will be useful next week.",
+      "text": "Practice kar raha tha. Aaj final tha.",
+      "en": "I was practising. Today was the final.",
       "outcome": "heart",
       "react": {
-       "say": "Haha! Advance booking. Chalo, sach pe discount mil gaya.",
-       "en": "Haha! Advance booking. Okay, you get a discount on truth."
+       "say": "Haha! Final mein pass. Chalo, sach pe discount mil gaya.",
+       "en": "Haha! Passed the final. Okay, you get a discount on truth."
       }
      }
     ]
@@ -849,7 +849,7 @@
  },
  {
   "id": "t-phone",
-  "when": "blames a phone, battery, network, app, alarm or some machine",
+  "when": "uses a phone, battery, network, app, alarm or machine as the excuse; {x} names that machine. Not when the phone is only mentioned",
   "line": {
    "say": "'{x}.' Bechara phone. Har baar usi ki galti.",
    "en": "'{x}.' Poor phone. Always its fault."
@@ -902,7 +902,7 @@
  },
  {
   "id": "t-ginti",
-  "when": "the answer holds a clock time, a number or an amount, and {x} too",
+  "when": "the answer holds an exact number, clock time, amount or percentage, and {x} too",
   "line": {
    "say": "{x}. Itna exact? Sach bolne wale 'lagbhag' bolte hain.",
    "en": "{x}. So exact? Truthful people say 'around'."
@@ -910,8 +910,8 @@
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Tum ghadi dekh rahe the, ya intezaar kar rahe the?",
-    "en": "Were you watching the clock, or waiting?",
+    "say": "Gin rahe the, ya abhi abhi banaya?",
+    "en": "Were you counting, or did you just make it up?",
     "replies": [
      {
       "text": "Bas andaaza hai.",
@@ -923,21 +923,21 @@
       }
      },
      {
-      "text": "Ghadi dekh raha tha.",
-      "en": "I was watching the clock.",
+      "text": "Gin raha tha.",
+      "en": "I was counting.",
       "outcome": "hole",
       "react": {
-       "say": "Mere saath baith ke ghadi? Train pakadni thi?",
-       "en": "Watching a clock while sitting with me? A train to catch?"
+       "say": "Mere saath baith ke ginti? Byaaj lagana tha?",
+       "en": "Counting while sitting with me? Did you want to charge interest?"
       }
      },
      {
-      "text": "Intezaar. Tumhara.",
-      "en": "Waiting. For you.",
+      "text": "Tumhare saath har second ginta hoon.",
+      "en": "With you I count every second.",
       "outcome": "heart",
       "react": {
-       "say": "Mera? Phir theek hai. Ghadi ki galti maaf.",
-       "en": "For me? Then it is fine. The clock is forgiven."
+       "say": "Har second? Phir theek hai. Ginti ki galti maaf.",
+       "en": "Every second? Then it is fine. The counting is forgiven."
       }
      },
      {
@@ -1061,7 +1061,7 @@
  },
  {
   "id": "t-plan",
-  "when": "tells what they would do, or a plan with steps",
+  "when": "tells what they would do or will do, a plan with steps",
   "line": {
    "say": "'{x}.' Plan itna clear hai. Pehle bhi kiya hai kya?",
    "en": "'{x}.' Such a clear plan. Done this before?"
@@ -1220,7 +1220,7 @@
  },
  {
   "id": "t-dil-ki-baat",
-  "when": "tells something real about themselves: a fear, a worry about work or money, a wish, a memory",
+  "when": "tells something real about themselves: a fear, a worry about work or money, a wish, a memory; not a joke",
   "line": {
    "say": "'{x}.' Yeh tumne pehle kabhi nahi bataya.",
    "en": "'{x}.' You never told me this before."
@@ -1432,7 +1432,7 @@
  },
  {
   "id": "t-alag-duniya",
-  "when": "imagines another life, a next birth, a dream, a film",
+  "when": "imagines another life, a next birth, a dream, a big purchase or an absurd future; not something that really happened",
   "line": {
    "say": "{x}? Achha. Poori duniya bana li tumne.",
    "en": "{x}? I see. You have built a whole world."
@@ -1440,8 +1440,8 @@
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Us duniya mein main kya hoon?",
-    "en": "What am I in that world?",
+    "say": "Us duniya mein bhi main sawaal poochti hoon, ya wahan shaanti hai?",
+    "en": "Do I ask questions in that world too, or is it peaceful there?",
     "replies": [
      {
       "text": "Tum wahan nahi ho.",
@@ -1453,8 +1453,8 @@
       }
      },
      {
-      "text": "Wahi jo yahan ho. Meri boss.",
-      "en": "What you are here. My boss.",
+      "text": "Poochti ho. Wahan bhi tum meri boss ho.",
+      "en": "You do. You are my boss there too.",
       "outcome": "heart",
       "react": {
        "say": "Promotion nahi mila, par naukri pakki hai. Chalega.",
@@ -1462,8 +1462,8 @@
       }
      },
      {
-      "text": "Tum bhi wahi ban jao.",
-      "en": "You also become that.",
+      "text": "Wahan bhi sab bilkul aisa hi hai.",
+      "en": "Everything is exactly like this there too.",
       "outcome": "hole",
       "react": {
        "say": "Copy paste? Apni duniya mein bhi mujhe photocopy banaya?",
@@ -1591,7 +1591,7 @@
  },
  {
   "id": "m11",
-  "when": "the answer is about food, eating or hunger",
+  "when": "says that they ate or did not eat something; not a joke with food in it",
   "line": {
    "say": "'{x}.' Isse pet nahi bharta, beta.",
    "en": "'{x}.' That won't fill your stomach, dear."
@@ -3181,7 +3181,7 @@
  },
  {
   "id": "m25",
-  "when": "anything at all, best when the player says that all is fine",
+  "when": "says that all is fine, that nothing happened, that Mummy need not worry",
   "line": {
    "say": "'{x}.' Achha, beta.",
    "en": "'{x}.' Okay, dear."
@@ -3393,7 +3393,7 @@
  },
  {
   "id": "m29",
-  "when": "words to somebody else, a sound test, something random; not a question to Mummy",
+  "when": "words to somebody else, a sound test, something with no sense at all; not a question to Mummy and not a joke",
   "line": {
    "say": "'{x}.' Kisse baat ho rahi hai, beta?",
    "en": "'{x}.' Who are you talking to, dear?"

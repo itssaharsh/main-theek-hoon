@@ -600,7 +600,7 @@
  },
  "t-meetha": {
   "line": {
-   "say": "'{x}.' Itna meetha? Bina maange? Jab bhi aisa bolti ho, ghar mein kuch toota hota hai."
+   "say": "'{x}.' Itna meetha? Jab bhi aisa bolti ho, ghar mein kuch toota hota hai."
   },
   "n1-1": {
    "say": "ABHI TAK? Main kitchen mein jaa raha hoon."
@@ -642,6 +642,12 @@
  "t-sach-bola": {
   "line": {
    "say": "'{x}.' Sach bola? Main toh jhooth ke liye taiyaar baitha tha."
+  },
+  "n1": {
+   "say": "Aaj sach bola, toh baaki din kya bol rahi thi?"
+  },
+  "r-n1-4": {
+   "say": "Practice kar rahi thi. Aaj final tha."
   }
  },
  "t-sorry": {
@@ -671,10 +677,13 @@
  },
  "t-ginti": {
   "n1": {
-   "say": "Tum ghadi dekh rahi thi, ya intezaar kar rahi thi?"
+   "say": "Gin rahi thi, ya abhi abhi banaya?"
   },
   "r-n1-2": {
-   "say": "Ghadi dekh rahi thi."
+   "say": "Gin rahi thi."
+  },
+  "r-n1-3": {
+   "say": "Tumhare saath har second ginti hoon."
   }
  },
  "t-koi-aur": {
@@ -775,8 +784,11 @@
   }
  },
  "t-alag-duniya": {
+  "n1": {
+   "say": "Us duniya mein bhi main sawaal poochta hoon, ya wahan shaanti hai?"
+  },
   "r-n1-2": {
-   "say": "Wahi jo yahan ho. Mere boss."
+   "say": "Poochte ho. Wahan bhi tum mere boss ho."
   }
  },
  "t-abhi-baaki": {
