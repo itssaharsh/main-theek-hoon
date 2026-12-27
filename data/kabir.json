@@ -588,11 +588,17 @@
   }
  },
  "t-ulta-sawaal": {
+  "r-n1-1": {
+   "say": "Bhaagi nahi. Bas poocha."
+  },
   "n1-1": {
-   "say": "Yahi toh main pooch raha hoon. Kis baat ka?"
+   "say": "Bas poocha? Jawaab se toh do kilometre door nikal gayi."
+  },
+  "r-n1-2": {
+   "say": "Darr lag gaya tha. Par wapas aa gayi."
   },
   "n1-3": {
-   "say": "Dekha? Sawaal bhi tumhara, aur jawaab sunke tum hi hil gayi."
+   "say": "Line mein main pehle tha. Tumne yahan bhi overtake kiya."
   },
   "r-n1-4": {
    "say": "Main sawaal wapas leti hoon."
@@ -657,13 +663,10 @@
  },
  "t-hukum": {
   "line": {
-   "say": "'{x}.' Rules bhi tumhare, jeet bhi tumhari. Toh main yahan kya kar raha hoon?"
-  },
-  "n1": {
-   "say": "Jeet gayi ho, toh ghabra kyun rahi ho?"
+   "say": "'{x}.' Order game ko de rahi ho, sun main raha hoon."
   },
   "r-n1-1": {
-   "say": "Main ghabra nahi rahi!"
+   "say": "Nahi! Main ghabra nahi rahi!"
   },
   "n1-2": {
    "say": "Sofa pe. Aaj raat tum bhi wahin sogi."
@@ -763,10 +766,19 @@
  },
  "t-interesting": {
   "line": {
-   "say": "'{x}.' Interesting. Main bas likh raha hoon, tum bolti raho."
+   "say": "'{x}.' Theek hai. Yeh main tumhari Mummy ko forward kar raha hoon."
   },
-  "n1-1": {
-   "say": "Mujhe YEH sunna tha? Tum mujhe jaanti bhi ho?"
+  "r-n1-2": {
+   "say": "Mummy ko kyun beech mein la rahe ho?"
+  },
+  "n1-2": {
+   "say": "Kyunki unse tum jhooth nahi bolti. Mujhse bol leti ho."
+  },
+  "r-n1-3": {
+   "say": "Ruko, thoda edit karti hoon."
+  },
+  "n1-4": {
+   "say": "Koi baat nahi. Main ghar jaake suna deta hoon. Acting ke saath."
   }
  },
  "t-neend": {

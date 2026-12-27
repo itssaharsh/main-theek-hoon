@@ -54,7 +54,7 @@
  },
  {
   "id": "t-kuch-nahi",
-  "when": "says that nothing happened, that they did or have nothing, \"nobody\", \"no one\"",
+  "when": "says that nothing happened, or that they did nothing",
   "line": {
    "say": "'{x}.' Jisne kuch nahi kiya hota, woh pehle poochta hai, 'hua kya?'",
    "en": "'{x}.' People who did nothing first ask, 'what happened?'"
@@ -433,21 +433,21 @@
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Achha, tumhare sawaal ka jawaab 'haan' hai. Ab darr lag raha hai?",
-    "en": "Okay, the answer to your question is 'yes'. Feeling scared now?",
+    "say": "Mere sawaal mein aisa kya tha, ki bhaagna pada?",
+    "en": "What was in my question that you had to run away?",
     "replies": [
      {
-      "text": "Darr? Kis baat ka?",
-      "en": "Scared? Of what?",
+      "text": "Bhaaga nahi. Bas poocha.",
+      "en": "I did not run. I only asked.",
       "outcome": "hole",
       "react": {
-       "say": "Yahi toh main pooch rahi hoon. Kis baat ka?",
-       "en": "That is what I am asking. Of what?"
+       "say": "Bas poocha? Jawaab se toh do kilometre door nikal gaye.",
+       "en": "Only asked? You are two kilometres away from the answer."
       }
      },
      {
-      "text": "Thoda. Par tum saath ho toh theek hai.",
-      "en": "A little. But with you here, it is okay.",
+      "text": "Darr lag gaya tha. Par wapas aa gaya.",
+      "en": "I got scared. But I came back.",
       "outcome": "heart",
       "react": {
        "say": "Thoda darr, thoda pyaar. Rishta isi ko kehte hain.",
@@ -455,12 +455,12 @@
       }
      },
      {
-      "text": "Ruko, 'haan' ka matlab kya?",
-      "en": "Wait, what does 'yes' mean?",
+      "text": "Pehle tum jawaab do.",
+      "en": "You answer first.",
       "outcome": "hole",
       "react": {
-       "say": "Dekha? Sawaal bhi tumhara, aur jawaab sunke tum hi hil gaye.",
-       "en": "See? Your own question, and the answer shook YOU."
+       "say": "Line mein main pehle thi. Tumne yahan bhi overtake kiya.",
+       "en": "I was first in line. You overtook here too."
       }
      },
      {
@@ -531,7 +531,7 @@
  },
  {
   "id": "t-hamesha",
-  "when": "a very big word: always, never, everyone, all, whole, a hundred percent, most in the world; {x} holds that very word",
+  "when": "a very big word about how things are: always, never, everyone, all, a hundred percent; {x} holds that very word. Not \"almost\", not \"the whole of it\"",
   "line": {
    "say": "'{x}'? Itna bada shabd? Maine toh chhota sa sawaal poocha tha.",
    "en": "'{x}'? Such a big word? I asked such a small question."
@@ -796,24 +796,24 @@
  },
  {
   "id": "t-hukum",
-  "when": "gives an order to the game or the machine, or claims to have won",
+  "when": "gives an order to the game or the machine, wants to stop or skip, or claims to have won",
   "line": {
-   "say": "'{x}.' Rules bhi tumhare, jeet bhi tumhari. Toh main yahan kya kar rahi hoon?",
-   "en": "'{x}.' Your rules, your win also. So what am I doing here?"
+   "say": "'{x}.' Order game ko de rahe ho, sun main rahi hoon.",
+   "en": "'{x}.' You order the game, and I am the one listening."
   },
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Jeet gaye ho, toh ghabra kyun rahe ho?",
-    "en": "You have won, so why are you nervous?",
+    "say": "Sawaal itna mushkil tha kya?",
+    "en": "Was the question that hard?",
     "replies": [
      {
-      "text": "Main ghabra nahi raha!",
-      "en": "I am not nervous!",
+      "text": "Nahi! Main ghabra nahi raha!",
+      "en": "No! I am not nervous!",
       "outcome": "hole",
       "react": {
-       "say": "Jeetne wale itni zor se nahi bolte.",
-       "en": "Winners do not say it so loudly."
+       "say": "Ghabrana? Maine toh yeh shabd bola hi nahi.",
+       "en": "Nervous? I never even said that word."
       }
      },
      {
@@ -835,12 +835,12 @@
       }
      },
      {
-      "text": "Kyunki referee tum ho.",
-      "en": "Because you are the referee.",
+      "text": "Sawaal nahi. Jawaab mushkil tha.",
+      "en": "Not the question. The answer was hard.",
       "outcome": "heart",
       "react": {
-       "say": "Sahi jawaab. Referee khush, match khatam.",
-       "en": "Right answer. Referee is happy, match over."
+       "say": "Yeh aaj ka pehla sach hai. Chalo, match khatam.",
+       "en": "That is the first truth today. Okay, match over."
       }
      }
     ]
@@ -902,7 +902,7 @@
  },
  {
   "id": "t-ginti",
-  "when": "the answer holds an exact number, clock time, amount or percentage, and {x} too",
+  "when": "the answer holds an exact number, clock time, amount or percentage that she did not ask for, and {x} too; not \"after nine\", not \"around ten\"",
   "line": {
    "say": "{x}. Itna exact? Sach bolne wale 'lagbhag' bolte hain.",
    "en": "{x}. So exact? Truthful people say 'around'."
@@ -955,7 +955,7 @@
  },
  {
   "id": "t-koi-aur",
-  "when": "names or mentions another person, by name, job or relation: friend, neighbour, colleague, cousin, \"she\", \"him\"",
+  "when": "says the name of another person, a friend, a colleague, a star; {x} is only that name. Not for the family",
   "line": {
    "say": "{x}. Naam kitne aaram se nikla.",
    "en": "{x}. How easily that name came out."
@@ -1220,16 +1220,16 @@
  },
  {
   "id": "t-dil-ki-baat",
-  "when": "tells something real about themselves: a fear, a worry about work or money, a wish, a memory; not a joke",
+  "when": "tells something real about themselves that she did not know: a fear, a shy feeling, a worry about work or money, a secret habit; not a joke and not something she did",
   "line": {
-   "say": "'{x}.' Yeh tumne pehle kabhi nahi bataya.",
-   "en": "'{x}.' You never told me this before."
+   "say": "'{x}.' Itne din se saath hain, aur yeh mujhe ek game se pata chala.",
+   "en": "'{x}.' All these days together, and I learn this from a game."
   },
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Aur kitni baatein hain jo mujhe game mein pata chalengi?",
-    "en": "How many more things will I find out in a game?",
+    "say": "Aur kya kya hai, jo sirf game ko pata hai?",
+    "en": "What else is there that only the game knows?",
     "replies": [
      {
       "text": "Koi nahi. Ab se pehle tumhe hi bataunga.",
@@ -1326,51 +1326,51 @@
  },
  {
   "id": "t-interesting",
-  "when": "anything else that is a real answer and fits none of the others",
+  "when": "a claim, an opinion or a quick answer that a mother would raise her eyebrows at",
   "line": {
-   "say": "'{x}.' Interesting. Main bas likh rahi hoon, tum bolte raho.",
-   "en": "'{x}.' Interesting. I am just writing, you keep talking."
+   "say": "'{x}.' Theek hai. Yeh main tumhari Mummy ko forward kar rahi hoon.",
+   "en": "'{x}.' Okay. I am forwarding this to your mummy."
   },
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Yeh sach hai, ya woh jo mujhe sunna tha?",
-    "en": "Is this the truth, or what I wanted to hear?",
+    "say": "Abhi bhi yahi jawaab hai?",
+    "en": "Is this still your answer?",
     "replies": [
      {
-      "text": "Jo tumhe sunna tha.",
-      "en": "What you wanted to hear.",
-      "outcome": "hole",
-      "react": {
-       "say": "Mujhe YEH sunna tha? Tum mujhe jaante bhi ho?",
-       "en": "I wanted to hear THIS? Do you even know me?"
-      }
-     },
-     {
-      "text": "Sach. Isliye toh bolne mein darr laga.",
-      "en": "The truth. That is why I was scared to say it.",
+      "text": "Haan. Bhej do.",
+      "en": "Yes. Send it.",
       "outcome": "heart",
       "react": {
-       "say": "Darr laga, phir bhi bola. Chalo, aaj ke liye kaafi hai.",
-       "en": "Scared, and still you said it. Fine, enough for today."
+       "say": "Pakka? Itna confidence hai, toh sach hi hoga.",
+       "en": "Sure? With this much confidence it must be true."
       }
      },
      {
-      "text": "Dono same hai.",
-      "en": "Both are the same.",
+      "text": "Mummy ko kyun beech mein la rahi ho?",
+      "en": "Why are you bringing Mummy into this?",
       "outcome": "hole",
       "react": {
-       "say": "Same? Toh bolte waqt aankhein kyun band ki?",
-       "en": "Same? Then why did you shut your eyes while saying it?"
+       "say": "Kyunki unse tum jhooth nahi bolte. Mujhse bol lete ho.",
+       "en": "Because you don't lie to her. To me you do."
       }
      },
      {
-      "text": "Sach hi samajh lo.",
-      "en": "Just take it as the truth.",
+      "text": "Ruko, thoda edit karta hoon.",
+      "en": "Wait, let me edit it a little.",
       "outcome": "hole",
       "react": {
-       "say": "'Samajh lo'? Sach ke saath kabhi 'samajh lo' nahi aata.",
-       "en": "'Take it as'? The truth never comes with 'take it as'."
+       "say": "EDIT? Sach mein edit nahi hota. Kahani mein hota hai.",
+       "en": "EDIT? You don't edit the truth. You edit a story."
+      }
+     },
+     {
+      "text": "Unka phone silent pe hota hai.",
+      "en": "Her phone is on silent.",
+      "outcome": "hole",
+      "react": {
+       "say": "Koi baat nahi. Main ghar jaake suna deti hoon. Acting ke saath.",
+       "en": "No problem. I will go over and tell her. With acting."
       }
      }
     ]
@@ -2121,7 +2121,7 @@
  },
  {
   "id": "m21",
-  "when": "gives orders to the game, claims to have won, speaks about the machine",
+  "when": "gives orders to the game or claims to have won; only then",
   "line": {
    "say": "'{x}.' Shabaash. Jeet ke bartan bhi dho dena.",
    "en": "'{x}.' Well done. Now wash the dishes you won."
@@ -2386,16 +2386,16 @@
  },
  {
   "id": "u-soch-ke",
-  "when": "anything at all, best for quick, short or odd answers",
+  "when": "a quick, short, odd or filmy answer",
   "line": {
-   "say": "'{x}.' Hmm. Interesting.",
-   "en": "'{x}.' Hmm. Interesting."
+   "say": "'{x}.' Soch ke bola, toh taiyaari thi. Bina soche bola, toh dhyaan kahin aur tha.",
+   "en": "'{x}.' If you thought first, it was rehearsed. If you did not, your mind was somewhere else."
   },
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Yeh soch ke bola, ya muh se nikal gaya?",
-    "en": "Did you think before saying that, or did it just slip out?",
+    "say": "Dono mein se kya tha?",
+    "en": "Which of the two was it?",
     "replies": [
      {
       "text": "Muh se nikla. Par dil se hoke aaya.",
@@ -2403,7 +2403,7 @@
       "outcome": "heart",
       "react": {
        "say": "Dil ke raaste aaya? Tabhi thoda late tha. Maan liya.",
-       "en": "Came by way of the heart? So that is why it was a bit late. Accepted."
+       "en": "It came by way of the heart? That is why it was a little late. Accepted."
       }
      },
      {
@@ -3181,7 +3181,7 @@
  },
  {
   "id": "m25",
-  "when": "says that all is fine, that nothing happened, that Mummy need not worry",
+  "when": "says that all is fine, that nothing happened, that Mummy need not worry; only then",
   "line": {
    "say": "'{x}.' Achha, beta.",
    "en": "'{x}.' Okay, dear."
