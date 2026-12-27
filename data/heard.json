@@ -9449,11 +9449,6 @@
   "back": "तुमने कहा था 2000 आखरी piece था।",
   "alike": 1
  },
- "voice/n4/close-1.mp3": {
-  "text": "Done. Headphones मेरे, bill तुम्हारा। Bill भी bag में था... ग्यारह हज़ार।",
-  "back": "None. Hentoldun मेरे, bill तुम्हारा, bill भी bag में था, 11,000.",
-  "alike": 0.75
- },
  "voice/n4/close-2.mp3": {
   "text": "Bill भी bag में था। ग्यारह हज़ार। दो के headphones, नौ का बहाना?",
   "back": "बिल बी बैग में था, 11002 के headphones, नौ का बहाना।",
@@ -11428,5 +11423,10 @@
   "text": "तुम्हारे wifi वाले rules... मैंने भी नहीं पढ़े थे। चलो, बर्तन साथ में।",
   "back": "तुम्हारे Wi-Fi वाले rules मैंने भी नहीं पढ़े थे। चलो, बर्तन साथ में।",
   "alike": 1
+ },
+ "voice/n4/close-1.mp3": {
+  "text": "Done. Headphones मेरे, bill तुम्हारा। Bill भी bag में था... ग्यारह हज़ार।",
+  "back": "Done. Headfold मेरे, bill तुम्हारा, bill भी bag में था, 11000.",
+  "alike": 0.9
  }
 }
