@@ -13,11 +13,11 @@ import { PRIVATE } from '../lib/mine.js'
 import { find, before, plain } from '../api/hear.js'
 import { POST as judge } from '../api/judge.js'
 import { alike } from '../lib/alike.js'
-import { ear, lift, clear, joined } from '../src/ear.js'
+import { ear, lift, clear, likely, joined } from '../src/ear.js'
 import { seconds, seal } from '../lib/sarvam.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
-const cases = read('cases.json'), talks = read('talks.json'), traps = read('traps.json'), twists = read('judge.json')
+const cases = read('cases.json'), talks = read('talks.json'), traps = read('traps.json'), bombs = read('bombs.json'), twists = read('judge.json')
 
 // every way of answering a round, played to its end
 function* games(round, state = start(round), keys = []) {
@@ -62,11 +62,11 @@ test('every floor has rounds, and each of them has every line in both languages'
 test('Kabir asks the same rounds in his own forms, and every line of his is used', () => {
   const forms = read('kabir.json'), aloud = read('spoken-kabir.json'), spoken = read('spoken.json')
   for (const [id, own] of Object.entries(forms)) {
-    const his = worded([...cases, ...talks, ...traps, ...twists].find(r => r.id === id), own), text = JSON.stringify(his)
+    const his = worded([...cases, ...talks, ...traps, ...bombs, ...twists].find(r => r.id === id), own), text = JSON.stringify(his)
     for (const [k, l] of Object.entries(own)) assert.ok(text.includes(JSON.stringify(l.say)), id + '/' + k)
     assert.ok(!/\bRiya\b|Tanvi/.test(text), id)
     for (const c of clips(his)) { // a line that is read otherwise is also spoken otherwise, and the other way round
-      const hers = clips([...cases, ...talks, ...traps, ...twists].find(r => r.id === id)).find(x => x.key === c.key)
+      const hers = clips([...cases, ...talks, ...traps, ...bombs, ...twists].find(r => r.id === id)).find(x => x.key === c.key)
       assert.equal(c.say !== hers.say, Boolean(aloud[id]?.[c.key]), id + '/' + c.key)
     }
     for (const k in aloud[id]) assert.ok(spoken[id][k], id + '/' + k)
@@ -141,6 +141,24 @@ test('only words that were really said go into her mouth', () => {
   assert.ok(aloud({ x: { hi: 'ब' }, y: { hi: 'अ' } }).indexOf('अ') < aloud({ x: { hi: 'ब' }, y: { hi: 'अ' } }).indexOf('ब'))
 })
 
+test('every explosion: two shouts, one way out, the same bombshells for Riya and Kabir, and "ex" is known without a model', async () => {
+  const spoken = read('spoken.json'), { BOMBS, bomb } = await import('../lib/bombs.js')
+  for (const b of bombs) {
+    const n = b.nodes.n1; assert.equal(b.bang.length, 2); assert.equal(n.replies.length, 4, b.id); assert.equal(n.replies.filter(r => r.outcome === 'heart').length, 1, b.id); assert.ok(BOMBS[b.when], b.id)
+    assert.deepEqual(Object.keys(spoken[b.id]).sort(), clips(b).map(c => c.key).sort(), b.id); assert.ok(spoken[b.id]['bang-1'][0].startsWith('<shout>') && spoken[b.id]['bang-2'][0].startsWith('<shout>'), b.id)
+    for (const c of clips(b)) assert.ok(c.say && c.en && !/[{}‘’]/.test(c.say + c.en), b.id + '/' + c.key)
+  }
+  assert.deepEqual(Object.keys(BOMBS).filter(k => k !== 'night'), bombs.filter(b => !/^m/.test(b.id)).map(b => b.when))
+  for (const said of ['ex', 'Ex.', 'meri ex', 'एक्स']) assert.equal(await bomb({ who: 'riya', question: 'Kaun hai?', said }), 'b-ex')
+  assert.equal(await bomb({ who: 'mummy', question: 'Kaun hai?', said: 'ex' }), 'm91')
+})
+
+test('a question that names a thing needs that thing in the answer', async () => {
+  const { fits } = await import('../lib/live.js')
+  for (const [id, yes, no] of [['t-phone', 'phone silent पे था', 'light चली गई थी, मैं तो पसीने में उठी'], ['m12', 'battery khatam thi', 'cab nahi mili'], ['t-shayad', 'शायद बारह बजे', 'around four thousand'], ['t-theek-thaak', 'theek tha', 'thoda thoda'], ['t-neend', 'सो रहा था', 'सोमवार को मिलते हैं'], ['m15', 'sorry Mummy', 'nahi Mummy']]) { assert.ok(fits(id, yes), id + ' ' + yes); assert.ok(!fits(id, no), id + ' ' + no) }
+  assert.equal(traps.filter(t => t.keep).length, 7); assert.ok(traps.filter(t => t.keep).every(t => rest(t.line)))
+})
+
 test('spoken words are kept as they were said', () => {
   const c = cases[0], s = answer(c, start(c), 0, 'main kuch bhi bolta').state
   assert.equal(s.list[0].text, 'main kuch bhi bolta')
@@ -189,6 +207,14 @@ test('a voice that is not clearly louder than the room is not sent', () => {
   const said = (room, voice, n = 60) => Array.from({ length: n }, (_, i) => i > n / 6 && i < n / 1.8 ? voice * (0.6 + 0.4 * Math.sin(i)) : room)
   assert.ok(clear(said(0.002, 0.05))); assert.ok(clear(said(0, 0.001))); assert.ok(clear(said(0.01, 0.08)))
   assert.ok(!clear(said(0.01, 0.02))); assert.ok(!clear(said(0.01, 0.01))); assert.ok(!clear([0, 0])); assert.ok(!clear([]))
+  assert.ok(clear([...Array(70).fill(0.002), 0.03, 0.05, 0.05, 0.04, 0.03]), 'one short word'); assert.ok(!clear([...Array(70).fill(0.002), 0.3, 0.3]), 'a knock')
+})
+
+test('"ex" is understood, however the ear writes it', () => {
+  for (const x of ['x', 'X', 'Ex.', 'एक्स', 'aks']) assert.equal(likely([x]), 'ex')
+  assert.equal(likely(['next', 'x']), 'ex'); assert.equal(likely(['एक'], 'Yeh Baad Mein kaun hai?'), 'ex'); assert.equal(likely(['eggs'], 'Who is it?'), 'ex')
+  assert.equal(likely(['एक'], 'Kitne the?'), 'एक'); assert.equal(likely(['नहीं'], 'Kaun hai?'), 'नहीं'); assert.equal(likely([]), '')
+  assert.equal(likely(['मेरी एक्स का फोन था, और कुछ नहीं']), 'मेरी ex का फोन था, और कुछ नहीं'); assert.equal(likely(['I ate eggs'], 'Who cooked?'), 'I ate eggs')
 })
 
 test('the parts of the browser\'s ear are put together, also when a phone sends the same words again and again', () => {

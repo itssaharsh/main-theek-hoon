@@ -11,7 +11,14 @@ export function ear() { // called 20 times a second with the volume and the time
   }
 }
 // Was the voice clearly louder than the room, four times or more? Else a speech model writes whole sentences that nobody said.
-export const clear = levels => { const l = [...levels].sort((a, b) => a - b), at = p => l[Math.floor(p * (l.length - 1))]; return l.length > 0 && at(0.9) > 4 * at(0.15) }
+export const clear = levels => { const l = [...levels].sort((a, b) => a - b); return l.length > 3 && l.at(-4) > 5 * l[Math.floor(0.15 * (l.length - 1))] } // the fourth loudest moment: one short word is enough, a knock is not
+// One short word is heard in many ways. The first guess counts, only 'ex' has no meaning for an ear: it comes as x, eggs or, after a question for somebody, as one.
+const X = /^(ex|x|aks|एक्स|एग्स|ऐक्स|इक्स)$/i, NEAR = /^(eggs?|ax|axe|acts|अक्स|एकस|एक)$/i, WHO = /\b(kaun\w*|kis|kise|kis[nks]\w|naam|who|whom|whose|name)\b/i, bare = w => w.replace(/[.,!?।\p{Cf}]/gu, '')
+export function likely(guesses, question = '') {
+  const all = guesses.map(g => g.trim()).filter(Boolean), words = (all[0] || '').split(/\s+/)
+  if (words.length === 1 && (all.some(g => X.test(bare(g))) || WHO.test(question) && all.some(g => NEAR.test(bare(g))))) return 'ex'
+  return words.map(w => X.test(bare(w)) ? 'ex' : w).join(' ')
+}
 export function joined(parts) { // the browser's ear gives words in parts; some phones send the same words again in every new part, only longer
   let out = ''; const first = t => t.split(' ', 1)[0]
   for (const p of parts.map(s => s.trim()).filter(Boolean)) out = p.startsWith(out) || first(p) === first(out) && p.length >= out.length ? p : out.endsWith(p) ? out : out + ' ' + p

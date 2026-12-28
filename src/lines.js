@@ -1,7 +1,7 @@
 // Every line of a round that has a sound clip: its name, the words in both languages, and what stands on the screen.
 // The page, the recording script and the test all ask here, so none of them can forget a line.
 export function clips(round) {
-  if (round.nodes) return [...(rest(round.line) ? [{ key: 'line', say: rest(round.line), en: rest({ say: round.line.en }) }] : []), ...Object.entries(round.nodes).flatMap(([k, n]) => [{ key: k, ...words(n) }, ...n.replies.map((r, i) => ({ key: k + '-' + (i + 1), ...words(r.react) })), ...(n.slow ? [{ key: k + '-slow', ...words(n.slow) }] : [])])]
+  if (round.nodes) return [...(round.bang || []).map((l, i) => ({ key: 'bang-' + (i + 1), ...words(l) })), ...(rest(round.line) ? [{ key: 'line', say: rest(round.line), en: rest({ say: round.line.en }) }] : []), ...Object.entries(round.nodes).flatMap(([k, n]) => [{ key: k, ...words(n) }, ...n.replies.map((r, i) => ({ key: k + '-' + (i + 1), ...words(r.react) })), ...(n.slow ? [{ key: k + '-slow', ...words(n.slow) }] : [])])]
   return [
     ...round.steps.flatMap((s, i) => (s.asks || [s]).map((a, j) => ({ key: 'q' + (i + 1) + (s.asks ? '-' + (j + 1) : ''), ...words(a) }))),
     ...round.steps.flatMap((s, i) => s.replies.flatMap((r, j) => r.react ? [{ key: back(s, i, j), ...words(r.react) }] : [])),
@@ -23,7 +23,7 @@ export function worded(round, forms) {
   if (!forms) return round
   const line = (key, l) => forms[key] ? { ...l, say: forms[key].say, en: forms[key].en || l.en } : l
   const reply = (key, r) => forms[key] ? { ...r, text: forms[key].say, en: forms[key].en || r.en } : r
-  if (round.nodes) return { ...round, ...(round.line && { line: line('line', round.line) }), nodes: Object.fromEntries(Object.entries(round.nodes).map(([k, n]) => [k, {
+  if (round.nodes) return { ...round, ...(round.line && { line: line('line', round.line) }), ...(round.bang && { bang: round.bang.map((l, i) => line('bang-' + (i + 1), l)) }), nodes: Object.fromEntries(Object.entries(round.nodes).map(([k, n]) => [k, {
     ...line(k, n), ...(n.slow && { slow: line(k + '-slow', n.slow) }),
     replies: n.replies.map((r, i) => ({ ...reply('r-' + k + '-' + (i + 1), r), react: line(k + '-' + (i + 1), r.react) })),
   }])) }

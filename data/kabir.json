@@ -1466,5 +1466,98 @@
   "r-n1-3": {
    "say": "Par main har baar aayi toh."
   }
+ },
+ "b-ex": {
+  "bang-2": {
+   "say": "Tum abhi bhi apne ex se baat karti ho?! Main apna phone kha jaunga!",
+   "en": "You still talk to your ex?! I am going to eat my phone!"
+  },
+  "n1-1": {
+   "say": "Itna exact yaad hai?! Mera birthday bhool jaati ho!"
+  }
+ },
+ "b-other": {
+  "n1-2": {
+   "say": "Main bhi hansta hoon! HA! HA! HA!"
+  },
+  "r-n1-3": {
+   "say": "Ek hi kami hai: tum door khade ho."
+  },
+  "n1-3": {
+   "say": "Hmm. Aa raha hoon. Phone mujhe do."
+  }
+ },
+ "b-looks": {
+  "n1": {
+   "say": "Toh main kaisa lag raha hoon? Aakhri mauka."
+  },
+  "r-n1-1": {
+   "say": "Thode thake hue."
+  },
+  "n1-1": {
+   "say": "Thaka hua?! Haan, TUMSE!"
+  },
+  "r-n1-3": {
+   "say": "Itne achhe ki zubaan phisal gayi."
+  }
+ },
+ "b-prettier": {
+  "r-n1-3": {
+   "say": "Utni hi der, jitni der tum dikhe nahi."
+  }
+ },
+ "b-forgot": {
+  "bang-1": {
+   "say": "BHOOL GAYI?! Cricket ka score yaad hai, yeh nahi?!"
+  },
+  "bang-2": {
+   "say": "Main bhi bhool sakta hoon! Ki tum KAUN ho!"
+  },
+  "n1": {
+   "say": "Aur kya kya bhooli ho?"
+  },
+  "r-n1-3": {
+   "say": "Sab. Tumhe dekh ke sab bhool jaati hoon."
+  }
+ },
+ "b-nolove": {
+  "bang-2": {
+   "say": "Toh main yahan kya kar raha hoon?! Timepass?!"
+  },
+  "n1-4": {
+   "say": "Toh socho! Main yahin khada hoon!"
+  }
+ },
+ "b-lied": {
+  "bang-1": {
+   "say": "JHOOTH?! Aur main, pagal, bharosa kar raha tha!"
+  },
+  "n1-3": {
+   "say": "Sazaa? Do hafte chai tum banaogi."
+  }
+ },
+ "b-breakup": {
+  "bang-1": {
+   "say": "BREAKUP?! Breakup MAIN karunga! Tum nahi!"
+  },
+  "n1-3": {
+   "say": "Mazaak?! Aao idhar. Maggi main banata hoon."
+  },
+  "r-n1-4": {
+   "say": "Soch ke bataungi."
+  }
+ },
+ "b-calm": {
+  "n1": {
+   "say": "Batao, main zyada bol raha hoon?"
+  }
+ },
+ "b-mummy": {
+  "r-n1-3": {
+   "say": "Jo poochh raha hai, wahi."
+  },
+  "n1-3": {
+   "say": "Smart. Bilkul Mummy pe gayi ho."
+  }
  }
 }

@@ -12643,5 +12643,930 @@
   "text": "कितना बनता है? मैं जोड़ूँ, या तुम?",
   "back": "कितना बनता है? मैं जोड़ूँ या तुम?",
   "alike": 1
+ },
+ "voice/m0/phir.mp3": {
+  "text": "<shout>फिर से?! पानी दो मुझे!",
+  "back": "फिर से! पानी दो मुझे!",
+  "alike": 1
+ },
+ "voice/b-ex/bang-1.mp3": {
+  "text": "<shout>ex?! तुम्हारी हिम्मत कैसे हुई!",
+  "back": "X! तुम्हारी हिम्मत कैसे हुई?",
+  "alike": 1
+ },
+ "voice/again/phir.mp3": {
+  "text": "<shout>फिर से?! एक बार कम था?!",
+  "back": "फिर से! एक बार कम था।",
+  "alike": 1
+ },
+ "voice/b-ex/bang-2.mp3": {
+  "text": "<shout>तुम अभी भी अपनी ex से बात करते हो?! मार डालूँगी मैं तुम्हें!",
+  "back": "तुम अभी भी अपनी ex से बात करते हो? मार डालूँगी मैं तुम्हें!",
+  "alike": 1
+ },
+ "voice/b-ex/n1-1.mp3": {
+  "text": "इतना exact याद है?! मेरा birthday भूल जाते हो!",
+  "back": "इतना exact याद है? मेरा birthday भूल जाते हो?",
+  "alike": 1
+ },
+ "voice/b-ex/n1-3.mp3": {
+  "text": "अच्छा। एक बार और block करो। मेरे सामने।",
+  "back": "अच्छा, एक बार और block करो, मेरे सामने।",
+  "alike": 1
+ },
+ "voice/b-ex/n1-4.mp3": {
+  "text": "दोस्त?! Titanic भी बस एक नाव थी!",
+  "back": "दोस्त, Titanic भी बस एक नाव थी।",
+  "alike": 1
+ },
+ "voice/b-ex/n1.mp3": {
+  "text": "last बात कब हुई थी?",
+  "back": "Last बात कब हुई थी?",
+  "alike": 1
+ },
+ "voice/b-ex/n1-2.mp3": {
+  "text": "उनका birthday याद है?!",
+  "back": "उनका birthday याद है?",
+  "alike": 1
+ },
+ "voice/b-other/bang-1.mp3": {
+  "text": "<shout>क्या?! कब से चल रहा है ये सब?!",
+  "back": "क्या? कब से चल रहा है ये सब?",
+  "alike": 1
+ },
+ "voice/b-other/bang-2.mp3": {
+  "text": "<shout>वाह! मैं यहाँ, और दिल वहाँ?!",
+  "back": "वाह! मैं यहाँ और दिल वहाँ।",
+  "alike": 1
+ },
+ "voice/b-other/n1-1.mp3": {
+  "text": "इतनी जल्दी?! रट्टा मारा है!",
+  "back": "इतनी जल्दी? रट्टा मारा है।",
+  "alike": 1
+ },
+ "voice/b-other/n1-2.mp3": {
+  "text": "मैं भी हँसती हूँ! हा! हा! हा!",
+  "back": "मैं भी हँसती हूँ। हा हा हा।",
+  "alike": 1
+ },
+ "voice/b-other/n1-3.mp3": {
+  "text": "हम्म। आ रही हूँ। phone मुझे दो।",
+  "back": "आ रही हूँ, phone मुझे दो।",
+  "alike": 0.86
+ },
+ "voice/b-other/n1.mp3": {
+  "text": "मुझमें क्या कमी है? एक चीज़ बताओ।",
+  "back": "मुझमें क्या कमी है? एक चीज़ बताओ।",
+  "alike": 1
+ },
+ "voice/b-other/n1-4.mp3": {
+  "text": "list?! list बना रखी है?!",
+  "back": "List, list बना रखी है।",
+  "alike": 1
+ },
+ "voice/b-looks/bang-1.mp3": {
+  "text": "<shout>क्या बोला?! फिर से बोलो। धीरे। सोच के।",
+  "back": "क्या बोला? फिर से बोलो। धीरे, सोच के।",
+  "alike": 1
+ },
+ "voice/b-looks/bang-2.mp3": {
+  "text": "<shout>बस! आज तुम sofa पे! और sofa भी नाराज़ है!",
+  "back": "बस, आज तुम sofa पे और sofa भी नाराज़ है।",
+  "alike": 1
+ },
+ "voice/b-looks/n1.mp3": {
+  "text": "तो मैं कैसी लग रही हूँ? आख़िरी मौका।",
+  "back": "तो मैं कैसी लग रही हूँ? आख़िरी मौक़ा।",
+  "alike": 1
+ },
+ "voice/b-looks/n1-1.mp3": {
+  "text": "थकी हुई?! हाँ, तुमसे!",
+  "back": "थकी हुई। हाँ, तुमसे।",
+  "alike": 1
+ },
+ "voice/b-looks/n1-2.mp3": {
+  "text": "ठीक ठाक तो सड़क होती है!",
+  "back": "ठीक-ठाक तो सड़क होती है।",
+  "alike": 1
+ },
+ "voice/b-looks/n1-3.mp3": {
+  "text": "ज़ुबान सँभालो। और हाँ, फिर से बोलो।",
+  "back": "ज़ुबान संभालो और हाँ, फिर से बोलो।",
+  "alike": 1
+ },
+ "voice/b-looks/n1-4.mp3": {
+  "text": "हाँ हाँ, ग़लती bulb की है!",
+  "back": "हाँ हाँ, गलती bulb की है।",
+  "alike": 1
+ },
+ "voice/b-prettier/bang-1.mp3": {
+  "text": "<shout>तो उन्हीं के पास जाओ ना! जाओ!",
+  "back": "तो उन्हीं के पास जाओ ना। जाओ।",
+  "alike": 1
+ },
+ "voice/b-prettier/n1.mp3": {
+  "text": "उनको कितनी देर देखा तुमने?",
+  "back": "उनको कितनी देर देखा तुमने?",
+  "alike": 1
+ },
+ "voice/b-prettier/bang-2.mp3": {
+  "text": "<shout>मेरे मुँह पे?! मेरे ही मुँह पे?!",
+  "back": "मेरे मुँह पे। मेरे ही मुँह पे।",
+  "alike": 1
+ },
+ "voice/b-prettier/n1-1.mp3": {
+  "text": "timer लगाया था?!",
+  "back": "timer लगाया था।",
+  "alike": 1
+ },
+ "voice/b-prettier/n1-2.mp3": {
+  "text": "ज़्यादा नहीं! मतलब देखा तो था!",
+  "back": "ज़्यादा नहीं, मतलब देखा तो था।",
+  "alike": 1
+ },
+ "voice/b-prettier/n1-3.mp3": {
+  "text": "ये line कहाँ से सीखी? चलो, माफ़।",
+  "back": "ये line कहाँ से सीखी? चलो माफ़।",
+  "alike": 1
+ },
+ "voice/b-prettier/n1-4.mp3": {
+  "text": "मेरी photo में भी उन्हें देखा?!",
+  "back": "मेरी photo में भी उन्हें देखा?",
+  "alike": 1
+ },
+ "voice/b-forgot/bang-2.mp3": {
+  "text": "<shout>मैं भी भूल सकती हूँ! कि तुम कौन हो!",
+  "back": "मैं भी भूल सकती हूँ कि तुम कौन हो।",
+  "alike": 1
+ },
+ "voice/b-forgot/bang-1.mp3": {
+  "text": "<shout>भूल गए?! cricket का score याद है, ये नहीं?!",
+  "back": "भूल गए! cricket का score याद है, यह नहीं।",
+  "alike": 1
+ },
+ "voice/b-forgot/n1.mp3": {
+  "text": "और क्या क्या भूले हो?",
+  "back": "और क्या-क्या भूले हो?",
+  "alike": 1
+ },
+ "voice/b-forgot/n1-1.mp3": {
+  "text": "बस यही?! यही तो सब कुछ था!",
+  "back": "बस यही? यही तो सब कुछ था?",
+  "alike": 1
+ },
+ "voice/b-forgot/n1-3.mp3": {
+  "text": "चालाक। calendar लाओ। अभी लिखो।",
+  "back": "चालाक! calendar लाओ, अभी लिखो।",
+  "alike": 1
+ },
+ "voice/b-forgot/n1-2.mp3": {
+  "text": "ये भी नहीं?! मेरा नाम याद है?!",
+  "back": "ये भी नहीं, मेरा नाम याद है।",
+  "alike": 1
+ },
+ "voice/b-nolove/bang-1.mp3": {
+  "text": "<shout>क्या?! ये प्यार है या मौसम का हाल?!",
+  "back": "क्या? यह प्यार है या मौसम का हाल?",
+  "alike": 1
+ },
+ "voice/b-forgot/n1-4.mp3": {
+  "text": "reminder?! मैं बिजली का bill हूँ क्या?!",
+  "back": "Reminder, मैं बिजली का bill हूँ क्या?",
+  "alike": 1
+ },
+ "voice/b-nolove/n1.mp3": {
+  "text": "सीधा बोलो। प्यार है? हाँ या ना?",
+  "back": "सीधा बोलो, प्यार है, हाँ या ना?",
+  "alike": 1
+ },
+ "voice/b-nolove/n1-1.mp3": {
+  "text": "थोड़ा?! नमक है क्या?!",
+  "back": "थोड़ा नमक है क्या?",
+  "alike": 1
+ },
+ "voice/b-nolove/bang-2.mp3": {
+  "text": "<shout>तो मैं यहाँ क्या कर रही हूँ?! timepass?!",
+  "back": "तो मैं यहाँ क्या कर रही हूँ? Time pass.",
+  "alike": 1
+ },
+ "voice/b-nolove/n1-2.mp3": {
+  "text": "किस पे?! match के result पे?!",
+  "back": "किस पे? Match के result पे?",
+  "alike": 1
+ },
+ "voice/b-nolove/n1-3.mp3": {
+  "text": "और उसके बाद?! अच्छा, ठीक है। बैठो।",
+  "back": "और उसके बाद, अच्छा, ठीक है, बैठो।",
+  "alike": 1
+ },
+ "voice/b-nolove/n1-4.mp3": {
+  "text": "तो सोचो! मैं यहीं खड़ी हूँ!",
+  "back": "तो सोचो मैं यहीं खड़ी हूँ।",
+  "alike": 1
+ },
+ "voice/b-lied/bang-1.mp3": {
+  "text": "<shout>झूठ?! और मैं, पागल, भरोसा कर रही थी!",
+  "back": "झूठ और मैं पागल भरोसा कर रही थी।",
+  "alike": 1
+ },
+ "voice/b-lied/bang-2.mp3": {
+  "text": "<shout>मुझसे झूठ?! मेरी आँखों में देख के?!",
+  "back": "मुझसे झूठ मेरी आँखों में देख के।",
+  "alike": 1
+ },
+ "voice/b-lied/n1.mp3": {
+  "text": "कितने झूठ बोले हैं अब तक?",
+  "back": "कितने झूठ बोले हैं अब तक?",
+  "alike": 1
+ },
+ "voice/b-lied/n1-1.mp3": {
+  "text": "तो ये दूसरा है!",
+  "back": "तो ये दूसरा है।",
+  "alike": 1
+ },
+ "voice/b-lied/n1-2.mp3": {
+  "text": "गिनती भी छूट गयी?!",
+  "back": "गिनती भी छूट गई।",
+  "alike": 1
+ },
+ "voice/b-lied/n1-4.mp3": {
+  "text": "छोटे?! कितने किलो के?!",
+  "back": "छोटे? कितने kg के?",
+  "alike": 0.88
+ },
+ "voice/b-lied/n1-3.mp3": {
+  "text": "सज़ा? दो हफ़्ते चाय तुम बनाओगे।",
+  "back": "सज़ा, 2 हफ़्ते चाय तुम बनाओगे।",
+  "alike": 1
+ },
+ "voice/b-breakup/bang-2.mp3": {
+  "text": "<shout>क्या?! इतनी मेहनत से मैंने तुम्हें सुधारा है!",
+  "back": "क्या? इतनी मेहनत से मैंने तुम्हें सुधारा है?",
+  "alike": 1
+ },
+ "voice/b-breakup/n1.mp3": {
+  "text": "वजह बताओ। एक line में।",
+  "back": "वजह बताओ, 1 line में।",
+  "alike": 0.89
+ },
+ "voice/b-breakup/bang-1.mp3": {
+  "text": "<shout>breakup?! breakup मैं करूँगी! तुम नहीं!",
+  "back": "Breakup. Breakup मैं करूंगी, तुम नहीं।",
+  "alike": 1
+ },
+ "voice/b-breakup/n1-1.mp3": {
+  "text": "space?! तो इसरो join करो!",
+  "back": "Space तो ISRO join करो।",
+  "alike": 1
+ },
+ "voice/b-breakup/n1-2.mp3": {
+  "text": "वो तो मुझे पता है!",
+  "back": "वो तो मुझे पता है।",
+  "alike": 1
+ },
+ "voice/b-breakup/n1-3.mp3": {
+  "text": "मज़ाक?! आओ इधर। Maggi मैं बनाती हूँ।",
+  "back": "मज़ाक? आओ इधर, Maggi मैं बनाती हूँ।",
+  "alike": 1
+ },
+ "voice/b-breakup/n1-4.mp3": {
+  "text": "पहले breakup, फिर सोचना?!",
+  "back": "पहले breakup, फिर सोचना।",
+  "alike": 1
+ },
+ "voice/b-calm/bang-1.mp3": {
+  "text": "<shout>शांत?! मैं शांत हूँ! ये मेरी शांत आवाज़ है!",
+  "back": "शांत! मैं शांत हूँ। यह मेरी शांत आवाज़ है।",
+  "alike": 1
+ },
+ "voice/b-calm/n1.mp3": {
+  "text": "बताओ, मैं ज़्यादा बोल रही हूँ?",
+  "back": "बताओ, मैं ज़्यादा बोल रही हूँ?",
+  "alike": 1
+ },
+ "voice/b-calm/bang-2.mp3": {
+  "text": "<shout>drama?! drama अभी शुरू कहाँ हुआ है!",
+  "back": "Drama! Drama अभी शुरू कहाँ हुआ है?",
+  "alike": 1
+ },
+ "voice/b-calm/n1-1.mp3": {
+  "text": "थोड़ा?! पूरा वाला दिखाऊँ?!",
+  "back": "थोड़ा, पूरा वाला दिखाऊँ?",
+  "alike": 1
+ },
+ "voice/b-calm/n1-2.mp3": {
+  "text": "डर के बोला ना?!",
+  "back": "डर के बोला ना।",
+  "alike": 1
+ },
+ "voice/b-calm/n1-3.mp3": {
+  "text": "हाँ तो... अब क्या बोलूँ। mood ख़राब कर दिया।",
+  "back": "हाँ तो अब क्या बोलूँ? Mood खराब कर दिया।",
+  "alike": 1
+ },
+ "voice/b-calm/n1-4.mp3": {
+  "text": "अच्छा है! उनसे पूछते हैं!",
+  "back": "अच्छा है, उनसे पूछते हैं।",
+  "alike": 1
+ },
+ "voice/b-mummy/bang-1.mp3": {
+  "text": "<shout>मम्मी?! तो खाना भी वहीं खाओ! हर रोज़!",
+  "back": "मम्मी, तो खाना भी वहीं खाओ हर रोज़।",
+  "alike": 1
+ },
+ "voice/b-mummy/n1.mp3": {
+  "text": "मैं या मम्मी? एक नाम बोलो।",
+  "back": "मैं या मम्मी, एक नाम बोलो।",
+  "alike": 1
+ },
+ "voice/b-mummy/bang-2.mp3": {
+  "text": "<shout>हर बात में मम्मी! phone लगाओ उनको! अभी!",
+  "back": "हर बात में मम्मी, phone लगाओ उनको अभी।",
+  "alike": 1
+ },
+ "voice/b-mummy/n1-1.mp3": {
+  "text": "बहुत अच्छा! सामान pack करो!",
+  "back": "बहुत अच्छा। सामान pack करो।",
+  "alike": 1
+ },
+ "voice/b-mummy/n1-2.mp3": {
+  "text": "अच्छा? ये मम्मी को बताऊँ?!",
+  "back": "अच्छा, ये मम्मी को बताऊँ?",
+  "alike": 1
+ },
+ "voice/b-mummy/n1-3.mp3": {
+  "text": "smart। बिल्कुल मम्मी पे गए हो।",
+  "back": "Smart. बिल्कुल मम्मी पे गए हो।",
+  "alike": 1
+ },
+ "voice/b-mummy/n1-4.mp3": {
+  "text": "अच्छा?! तो number दो! दस में से!",
+  "back": "अच्छा, तो number 2, 10 में से।",
+  "alike": 1
+ },
+ "voice/b-nobody/bang-2.mp3": {
+  "text": "<shout>मुझे सब दिख रहा है! सब!",
+  "back": "मुझे सब दिख रहा है, सब।",
+  "alike": 1
+ },
+ "voice/b-nobody/n1-1.mp3": {
+  "text": "दो बार बोला! मतलब दो लोग हैं!",
+  "back": "2 बार बोला, मतलब 2 लोग हैं।",
+  "alike": 1
+ },
+ "voice/b-nobody/n1.mp3": {
+  "text": "तो इस ‘कोई नहीं’ का नाम क्या है?",
+  "back": "तो इस कोई नहीं का नाम क्या है?",
+  "alike": 1
+ },
+ "voice/b-nobody/n1-2.mp3": {
+  "text": "तो pizza कहाँ है?!",
+  "back": "तो pizza कहाँ है?",
+  "alike": 1
+ },
+ "voice/b-nobody/bang-1.mp3": {
+  "text": "<shout>अच्छा, कुछ नहीं?! तो पसीना क्यों आ रहा है?!",
+  "back": "अच्छा, कुछ नहीं? तो पसीना क्यों आ रहा है?",
+  "alike": 1
+ },
+ "voice/b-nobody/n1-4.mp3": {
+  "text": "कोई बात नहीं! number बताओ!",
+  "back": "कोई बात नहीं, number बताओ।",
+  "alike": 1
+ },
+ "voice/b-nobody/n1-3.mp3": {
+  "text": "surprise?! मेरा?! मैंने कुछ नहीं सुना।",
+  "back": "Surprise? मेरा? मैंने कुछ नहीं सुना।",
+  "alike": 1
+ },
+ "voice/m91/bang-1.mp3": {
+  "text": "<shout>ex? कौनसी ex? तुमने तो कहा था कोई थी ही नहीं!",
+  "back": "X? कौन सी X? तुमने तो कहा था कोई थी ही नहीं।",
+  "alike": 1
+ },
+ "voice/m91/n1.mp3": {
+  "text": "<whisper>मैं उनकी मम्मी को जानती हूँ क्या?",
+  "back": "मैं उनकी मम्मी को जानती हूँ क्या?",
+  "alike": 1
+ },
+ "voice/m91/bang-2.mp3": {
+  "text": "<shout>ex?! पापा! उठो! ... नहीं नहीं, सो जाओ आप।",
+  "back": "X! पापा, उठो। नहीं नहीं, सो जाओ आप।",
+  "alike": 1
+ },
+ "voice/m91/n1-1.mp3": {
+  "text": "<whisper>colony का नाम बोलो। मैं ढूँढ लूँगी।",
+  "back": "Colony का नाम बोलो, मैं ढूंढ लूंगी।",
+  "alike": 1
+ },
+ "voice/m91/n1-2.mp3": {
+  "text": "तभी वो yoga में मुस्कुराती है!",
+  "back": "तभी वो yoga में मुस्कुराती है।",
+  "alike": 1
+ },
+ "voice/m91/n1-3.mp3": {
+  "text": "<whisper>अचार भी पुराना ही तेज़ होता है।",
+  "back": "अचार भी पुराना ही तेज़ होता है।",
+  "alike": 1
+ },
+ "voice/m92/bang-1.mp3": {
+  "text": "<shout>किसके साथ?! खाना खाया था उन्होंने?!",
+  "back": "किसके साथ खाना खाया था उन्होंने?",
+  "alike": 1
+ },
+ "voice/m92/bang-2.mp3": {
+  "text": "<shout>हाय! और मैं सबको बोलती हूँ, मेरा बच्चा सो रहा है!",
+  "back": "Hi! और मैं सबको बोलती हूँ, मेरा बच्चा सो रहा है।",
+  "alike": 1
+ },
+ "voice/m91/n1-4.mp3": {
+  "text": "<whisper>अच्छा? बड़े समझदार थे। हलवा खाओगे?",
+  "back": "अच्छा, बड़े समझदार थे। हलवा खाओगे?",
+  "alike": 1
+ },
+ "voice/m92/n1.mp3": {
+  "text": "<whisper>घर कब ला रहे हो?",
+  "back": "घर कब ला रहे हो?",
+  "alike": 1
+ },
+ "voice/m92/n1-1.mp3": {
+  "text": "अभी नहीं? मतलब कभी तो!",
+  "back": "अभी नहीं, मतलब कभी तो।",
+  "alike": 1
+ },
+ "voice/m92/n1-2.mp3": {
+  "text": "<whisper>हमसे शर्म आती है क्या?",
+  "back": "हमसे शर्म आती है क्या?",
+  "alike": 1
+ },
+ "voice/m94/bang-1.mp3": {
+  "text": "<shout>breakup?! मैंने तो साड़ी भी ख़रीद ली थी!",
+  "back": "Breakup! मैंने तो साड़ी भी खरीद ली थी।",
+  "alike": 1
+ },
+ "voice/m92/n1-3.mp3": {
+  "text": "<whisper>पापा और मैं भी बस दोस्त थे।",
+  "back": "पापा और मैं भी बस दोस्त थे।",
+  "alike": 1
+ },
+ "voice/m92/n1-4.mp3": {
+  "text": "Sunday?! हाय, पर्दे धोने पड़ेंगे!",
+  "back": "Sunday. हाय, पर्दे धोने पड़ेंगे।",
+  "alike": 1
+ },
+ "voice/m94/bang-2.mp3": {
+  "text": "<shout>क्या?! अब मैं बुआ को क्या बोलूँ?!",
+  "back": "क्या? अब मैं बुआ को क्या बोलूं?",
+  "alike": 1
+ },
+ "voice/m94/n1.mp3": {
+  "text": "<whisper>पहले रोना है या खाना है?",
+  "back": "पहले रोना है या खाना है?",
+  "alike": 1
+ },
+ "voice/m94/n1-1.mp3": {
+  "text": "<whisper>दिल टूटा है, पेट नहीं। बैठो।",
+  "back": "दिल टूटा है, पेट नहीं। बैठो।",
+  "alike": 1
+ },
+ "voice/m94/n1-3.mp3": {
+  "text": "<whisper>मैं? ज़रा सी। दिख रहा है क्या?",
+  "back": "मैं, ज़रा सी, दिख रहा है क्या?",
+  "alike": 1
+ },
+ "voice/m94/n1-2.mp3": {
+  "text": "<whisper>ठीक? रात के दो बजे?",
+  "back": "ठीक रात के 2 बजे।",
+  "alike": 1
+ },
+ "voice/m94/n1-4.mp3": {
+  "text": "<whisper>आ जाओ। रोटी मैं सेंकती हूँ, तुम रोना।",
+  "back": "आ जाओ, वो रोटी मैं सेंकती हूँ। तुम रोना।",
+  "alike": 0.93
+ },
+ "voice/m95/bang-1.mp3": {
+  "text": "<shout>relax?! बीस साल से relax नहीं किया मैंने!",
+  "back": "Relax! 20 साल से relax नहीं किया मैंने।",
+  "alike": 1
+ },
+ "voice/m95/bang-2.mp3": {
+  "text": "<shout>शांत?! तुम पैदा हुए, उस दिन से शांति बंद है!",
+  "back": "शांत, तुम पैदा हुए उस दिन से शांति बंद है।",
+  "alike": 1
+ },
+ "voice/m95/n1.mp3": {
+  "text": "<whisper>मैं ज़्यादा बोलती हूँ क्या?",
+  "back": "मैं ज़्यादा बोलती हूँ क्या?",
+  "alike": 1
+ },
+ "voice/m95/n1-1.mp3": {
+  "text": "<whisper>तो ये मुँह क्यों बनाया?",
+  "back": "तो ये मुँह क्यों बनाया?",
+  "alike": 1
+ },
+ "voice/m95/n1-2.mp3": {
+  "text": "<whisper>ठीक है। कल से चुप। देखना।",
+  "back": "ठीक है। कल से चुप, देखना।",
+  "alike": 1
+ },
+ "voice/m95/n1-3.mp3": {
+  "text": "पापा?! कब?! क्या बोला उन्होंने?!",
+  "back": "पापा। कब? क्या बोला उन्होंने?",
+  "alike": 1
+ },
+ "voice/m95/n1-4.mp3": {
+  "text": "<whisper>अच्छा? सो जाओ। मैं बोलती रहूँगी।",
+  "back": "अच्छा, सो जाओ। मैं बोलती रहूँगी।",
+  "alike": 1
+ },
+ "voice/kabir/b-ex/n1.mp3": {
+  "text": "last बात कब हुई थी?",
+  "back": "Last बात कब हुई थी?",
+  "alike": 1
+ },
+ "voice/kabir/b-ex/bang-2.mp3": {
+  "text": "<shout>तुम अभी भी अपने ex से बात करती हो?! मैं अपना phone खा जाऊँगा!",
+  "back": "तुम अभी भी अपने ex से बात करती हो। मैं अपना phone खा जाऊँगा।",
+  "alike": 1
+ },
+ "voice/kabir/b-ex/bang-1.mp3": {
+  "text": "<shout>ex?! तुम्हारी हिम्मत कैसे हुई!",
+  "back": "X, तुम्हारी हिम्मत कैसे हुई?",
+  "alike": 1
+ },
+ "voice/kabir/again/phir.mp3": {
+  "text": "<shout>फिर से?! एक बार कम था?!",
+  "back": "फिर से! एक बार कम था।",
+  "alike": 1
+ },
+ "voice/kabir/b-ex/n1-2.mp3": {
+  "text": "उनका birthday याद है?!",
+  "back": "उनका birthday याद है?",
+  "alike": 1
+ },
+ "voice/kabir/b-ex/n1-3.mp3": {
+  "text": "अच्छा। एक बार और block करो। मेरे सामने।",
+  "back": "अच्छा, एक बार और block करो, मेरे सामने।",
+  "alike": 1
+ },
+ "voice/kabir/b-ex/n1-4.mp3": {
+  "text": "दोस्त?! Titanic भी बस एक नाव थी!",
+  "back": "दोस्त, Titanic भी बस एक नाव थी।",
+  "alike": 1
+ },
+ "voice/kabir/b-other/bang-1.mp3": {
+  "text": "<shout>क्या?! कब से चल रहा है ये सब?!",
+  "back": "क्या? कब से चल रहा है ये सब?",
+  "alike": 1
+ },
+ "voice/kabir/b-ex/n1-1.mp3": {
+  "text": "इतना exact याद है?! मेरा birthday भूल जाती हो!",
+  "back": "इतना exact याद है, मेरा birthday भूल जाती हो?",
+  "alike": 1
+ },
+ "voice/kabir/b-other/n1.mp3": {
+  "text": "मुझमें क्या कमी है? एक चीज़ बताओ।",
+  "back": "मुझमें क्या कमी है? 1 चीज़ बताओ।",
+  "alike": 0.91
+ },
+ "voice/kabir/b-other/bang-2.mp3": {
+  "text": "<shout>वाह! मैं यहाँ, और दिल वहाँ?!",
+  "back": "वाह! मैं यहाँ और दिल वहाँ।",
+  "alike": 1
+ },
+ "voice/kabir/b-other/n1-1.mp3": {
+  "text": "इतनी जल्दी?! रट्टा मारा है!",
+  "back": "इतनी जल्दी? रट्टा मारा है।",
+  "alike": 1
+ },
+ "voice/kabir/b-other/n1-2.mp3": {
+  "text": "मैं भी हँसता हूँ! हा! हा! हा!",
+  "back": "मैं भी हँसता हूँ। हा हा हा।",
+  "alike": 1
+ },
+ "voice/kabir/b-other/n1-3.mp3": {
+  "text": "हम्म। आ रहा हूँ। phone मुझे दो।",
+  "back": "हम्म, आ रहा हूँ। phone मुझे दो।",
+  "alike": 1
+ },
+ "voice/kabir/b-other/n1-4.mp3": {
+  "text": "list?! list बना रखी है?!",
+  "back": "list list बना रखी है।",
+  "alike": 1
+ },
+ "voice/kabir/b-looks/bang-1.mp3": {
+  "text": "<shout>क्या बोला?! फिर से बोलो। धीरे। सोच के।",
+  "back": "क्या बोला? फिर से बोलो। धीरे, सोच के।",
+  "alike": 1
+ },
+ "voice/kabir/b-looks/bang-2.mp3": {
+  "text": "<shout>बस! आज तुम sofa पे! और sofa भी नाराज़ है!",
+  "back": "बस, आज तुम sofa पे और sofa भी नाराज़ है।",
+  "alike": 1
+ },
+ "voice/kabir/b-looks/n1.mp3": {
+  "text": "तो मैं कैसा लग रहा हूँ? आख़िरी मौका।",
+  "back": "तो, मैं कैसा लग रहा हूँ? आखरी मौका।",
+  "alike": 1
+ },
+ "voice/kabir/b-looks/n1-2.mp3": {
+  "text": "ठीक ठाक तो सड़क होती है!",
+  "back": "ठीक-ठाक तो सड़क होती है।",
+  "alike": 1
+ },
+ "voice/kabir/b-looks/n1-1.mp3": {
+  "text": "थका हुआ?! हाँ, तुमसे!",
+  "back": "थका हुआ, हाँ, तुमसे।",
+  "alike": 1
+ },
+ "voice/kabir/b-looks/n1-4.mp3": {
+  "text": "हाँ हाँ, ग़लती bulb की है!",
+  "back": "हाँ हाँ, गलती bulb की है।",
+  "alike": 1
+ },
+ "voice/kabir/b-looks/n1-3.mp3": {
+  "text": "ज़ुबान सँभालो। और हाँ, फिर से बोलो।",
+  "back": "ज़ुबान संभालो और हाँ, फिर से बोलो।",
+  "alike": 1
+ },
+ "voice/kabir/b-prettier/n1-1.mp3": {
+  "text": "timer लगाया था?!",
+  "back": "timer लगाया था।",
+  "alike": 1
+ },
+ "voice/kabir/b-prettier/n1.mp3": {
+  "text": "उनको कितनी देर देखा तुमने?",
+  "back": "उनको कितनी देर देखा तुमने?",
+  "alike": 1
+ },
+ "voice/kabir/b-prettier/bang-1.mp3": {
+  "text": "<shout>तो उन्हीं के पास जाओ ना! जाओ!",
+  "back": "तो उन्हीं के पास जाओ ना, जाओ।",
+  "alike": 1
+ },
+ "voice/kabir/b-prettier/bang-2.mp3": {
+  "text": "<shout>मेरे मुँह पे?! मेरे ही मुँह पे?!",
+  "back": "मेरे मुँह पे। मेरे ही मुँह पे।",
+  "alike": 1
+ },
+ "voice/kabir/b-prettier/n1-2.mp3": {
+  "text": "ज़्यादा नहीं! मतलब देखा तो था!",
+  "back": "ज़्यादा नहीं, मतलब देखा तो था।",
+  "alike": 1
+ },
+ "voice/kabir/b-prettier/n1-4.mp3": {
+  "text": "मेरी photo में भी उन्हें देखा?!",
+  "back": "मेरी photo में भी उन्हें देखा।",
+  "alike": 1
+ },
+ "voice/kabir/b-prettier/n1-3.mp3": {
+  "text": "ये line कहाँ से सीखी? चलो, माफ़।",
+  "back": "ये line कहाँ से सीखी? चलो, माफ़।",
+  "alike": 1
+ },
+ "voice/kabir/b-forgot/bang-2.mp3": {
+  "text": "<shout>मैं भी भूल सकता हूँ! कि तुम कौन हो!",
+  "back": "मैं भी भूल सकता हूँ कि तुम कौन हो।",
+  "alike": 1
+ },
+ "voice/kabir/b-forgot/bang-1.mp3": {
+  "text": "<shout>भूल गयी?! cricket का score याद है, ये नहीं?!",
+  "back": "भूल गई, cricket का score याद है, ये नहीं।",
+  "alike": 1
+ },
+ "voice/kabir/b-forgot/n1.mp3": {
+  "text": "और क्या क्या भूली हो?",
+  "back": "और क्या-क्या भूली हो?",
+  "alike": 1
+ },
+ "voice/kabir/b-forgot/n1-2.mp3": {
+  "text": "ये भी नहीं?! मेरा नाम याद है?!",
+  "back": "यह भी नहीं, मेरा नाम याद है।",
+  "alike": 1
+ },
+ "voice/kabir/b-forgot/n1-3.mp3": {
+  "text": "चालाक। calendar लाओ। अभी लिखो।",
+  "back": "चालाक, calendar लाओ, अभी लिखो।",
+  "alike": 1
+ },
+ "voice/kabir/b-forgot/n1-4.mp3": {
+  "text": "reminder?! मैं बिजली का bill हूँ क्या?!",
+  "back": "Reminder, मैं बिजली का bill हूँ क्या?",
+  "alike": 1
+ },
+ "voice/kabir/b-nolove/bang-1.mp3": {
+  "text": "<shout>क्या?! ये प्यार है या मौसम का हाल?!",
+  "back": "क्या? यह प्यार है या मौसम का हाल?",
+  "alike": 1
+ },
+ "voice/kabir/b-nolove/n1.mp3": {
+  "text": "सीधा बोलो। प्यार है? हाँ या ना?",
+  "back": "सीधा बोलो, प्यार है, हाँ या ना?",
+  "alike": 1
+ },
+ "voice/kabir/b-nolove/bang-2.mp3": {
+  "text": "<shout>तो मैं यहाँ क्या कर रहा हूँ?! timepass?!",
+  "back": "तो मैं यहाँ क्या कर रहा हूँ? Time pass.",
+  "alike": 1
+ },
+ "voice/kabir/b-forgot/n1-1.mp3": {
+  "text": "बस यही?! यही तो सब कुछ था!",
+  "back": "बस यही, यही तो सब कुछ था।",
+  "alike": 1
+ },
+ "voice/kabir/b-nolove/n1-1.mp3": {
+  "text": "थोड़ा?! नमक है क्या?!",
+  "back": "थोड़ा, नमक है क्या?",
+  "alike": 1
+ },
+ "voice/kabir/b-nolove/n1-2.mp3": {
+  "text": "किस पे?! match के result पे?!",
+  "back": "किस पे? Match के result पे?",
+  "alike": 1
+ },
+ "voice/kabir/b-nolove/n1-3.mp3": {
+  "text": "और उसके बाद?! अच्छा, ठीक है। बैठो।",
+  "back": "और उसके बाद अच्छा, ठीक है, बैठो।",
+  "alike": 1
+ },
+ "voice/kabir/b-nolove/n1-4.mp3": {
+  "text": "तो सोचो! मैं यहीं खड़ा हूँ!",
+  "back": "तो सोचो, मैं यहीं खड़ा हूँ।",
+  "alike": 1
+ },
+ "voice/kabir/b-lied/bang-1.mp3": {
+  "text": "<shout>झूठ?! और मैं, पागल, भरोसा कर रहा था!",
+  "back": "झूठ! और मैं पागल भरोसा कर रहा था।",
+  "alike": 1
+ },
+ "voice/kabir/b-lied/n1-1.mp3": {
+  "text": "तो ये दूसरा है!",
+  "back": "तो यह दूसरा है।",
+  "alike": 1
+ },
+ "voice/kabir/b-lied/n1.mp3": {
+  "text": "कितने झूठ बोले हैं अब तक?",
+  "back": "कितने झूठ बोले हैं अब तक?",
+  "alike": 1
+ },
+ "voice/kabir/b-lied/bang-2.mp3": {
+  "text": "<shout>मुझसे झूठ?! मेरी आँखों में देख के?!",
+  "back": "मुझसे झूठ मेरी आँखों में देख के।",
+  "alike": 1
+ },
+ "voice/kabir/b-lied/n1-2.mp3": {
+  "text": "गिनती भी छूट गयी?!",
+  "back": "गिनती भी छूट गई।",
+  "alike": 1
+ },
+ "voice/kabir/b-lied/n1-4.mp3": {
+  "text": "छोटे?! कितने किलो के?!",
+  "back": "छोटे कितने kg के?",
+  "alike": 0.88
+ },
+ "voice/kabir/b-lied/n1-3.mp3": {
+  "text": "सज़ा? दो हफ़्ते चाय तुम बनाओगी।",
+  "back": "सज़ा, 2 हफ़्ते चाय तुम बनाओगी।",
+  "alike": 1
+ },
+ "voice/kabir/b-breakup/bang-1.mp3": {
+  "text": "<shout>breakup?! breakup मैं करूँगा! तुम नहीं!",
+  "back": "Breakup. Breakup मैं करूँगा, तुम नहीं।",
+  "alike": 1
+ },
+ "voice/kabir/b-breakup/bang-2.mp3": {
+  "text": "<shout>क्या?! इतनी मेहनत से मैंने तुम्हें सुधारा है!",
+  "back": "क्या? इतनी मेहनत से मैंने तुम्हें सुधारा है।",
+  "alike": 1
+ },
+ "voice/kabir/b-breakup/n1-2.mp3": {
+  "text": "वो तो मुझे पता है!",
+  "back": "वो तो मुझे पता है।",
+  "alike": 1
+ },
+ "voice/kabir/b-breakup/n1.mp3": {
+  "text": "वजह बताओ। एक line में।",
+  "back": "वजह बताओ, 1 line में।",
+  "alike": 0.89
+ },
+ "voice/kabir/b-breakup/n1-1.mp3": {
+  "text": "space?! तो इसरो join करो!",
+  "back": "Space तो ISRO join करो।",
+  "alike": 1
+ },
+ "voice/kabir/b-breakup/n1-3.mp3": {
+  "text": "मज़ाक?! आओ इधर। Maggi मैं बनाता हूँ।",
+  "back": "मज़ाक? आओ इधर, Maggi मैं बनाता हूँ।",
+  "alike": 1
+ },
+ "voice/kabir/b-breakup/n1-4.mp3": {
+  "text": "पहले breakup, फिर सोचना?!",
+  "back": "पहले breakup, फिर सोचना।",
+  "alike": 1
+ },
+ "voice/kabir/b-calm/bang-1.mp3": {
+  "text": "<shout>शांत?! मैं शांत हूँ! ये मेरी शांत आवाज़ है!",
+  "back": "शांत! मैं शांत हूँ। यह मेरी शांत आवाज़ है।",
+  "alike": 1
+ },
+ "voice/kabir/b-calm/bang-2.mp3": {
+  "text": "<shout>drama?! drama अभी शुरू कहाँ हुआ है!",
+  "back": "Drama! Drama अभी शुरू कहाँ हुआ है?",
+  "alike": 1
+ },
+ "voice/kabir/b-calm/n1.mp3": {
+  "text": "बताओ, मैं ज़्यादा बोल रहा हूँ?",
+  "back": "बताओ, मैं ज़्यादा बोल रहा हूँ?",
+  "alike": 1
+ },
+ "voice/kabir/b-calm/n1-1.mp3": {
+  "text": "थोड़ा?! पूरा वाला दिखाऊँ?!",
+  "back": "थोड़ा, पूरा वाला दिखाऊँ?",
+  "alike": 1
+ },
+ "voice/kabir/b-calm/n1-2.mp3": {
+  "text": "डर के बोला ना?!",
+  "back": "डर के बोला ना।",
+  "alike": 1
+ },
+ "voice/kabir/b-calm/n1-4.mp3": {
+  "text": "अच्छा है! उनसे पूछते हैं!",
+  "back": "अच्छा है, उनसे पूछते हैं।",
+  "alike": 1
+ },
+ "voice/kabir/b-calm/n1-3.mp3": {
+  "text": "हाँ तो... अब क्या बोलूँ। mood ख़राब कर दिया।",
+  "back": "हाँ तो, अब क्या बोलूँ? Mood ख़राब कर दिया।",
+  "alike": 1
+ },
+ "voice/kabir/b-mummy/bang-1.mp3": {
+  "text": "<shout>मम्मी?! तो खाना भी वहीं खाओ! हर रोज़!",
+  "back": "मम्मी, तो खाना भी वहीं खाओ हर रोज़।",
+  "alike": 1
+ },
+ "voice/kabir/b-mummy/bang-2.mp3": {
+  "text": "<shout>हर बात में मम्मी! phone लगाओ उनको! अभी!",
+  "back": "हर बात में मम्मी, phone लगाओ उनको, अभी।",
+  "alike": 1
+ },
+ "voice/kabir/b-mummy/n1.mp3": {
+  "text": "मैं या मम्मी? एक नाम बोलो।",
+  "back": "मैं या मम्मी, एक नाम बोलो।",
+  "alike": 1
+ },
+ "voice/kabir/b-mummy/n1-1.mp3": {
+  "text": "बहुत अच्छा! सामान pack करो!",
+  "back": "बहुत अच्छा सामान pack करो।",
+  "alike": 1
+ },
+ "voice/kabir/b-mummy/n1-2.mp3": {
+  "text": "अच्छा? ये मम्मी को बताऊँ?!",
+  "back": "अच्छा, यह मम्मी को बताऊँ?",
+  "alike": 1
+ },
+ "voice/kabir/b-mummy/n1-3.mp3": {
+  "text": "smart। बिल्कुल मम्मी पे गयी हो।",
+  "back": "Smart. बिल्कुल मम्मी पे गई हो।",
+  "alike": 1
+ },
+ "voice/kabir/b-mummy/n1-4.mp3": {
+  "text": "अच्छा?! तो number दो! दस में से!",
+  "back": "अच्छा, तो number 2, 10 में से।",
+  "alike": 1
+ },
+ "voice/kabir/b-nobody/bang-1.mp3": {
+  "text": "<shout>अच्छा, कुछ नहीं?! तो पसीना क्यों आ रहा है?!",
+  "back": "अच्छा, कुछ नहीं, तो पसीना क्यों आ रहा है?",
+  "alike": 1
+ },
+ "voice/kabir/b-nobody/n1.mp3": {
+  "text": "तो इस ‘कोई नहीं’ का नाम क्या है?",
+  "back": "तो इस कोई नहीं का नाम क्या है?",
+  "alike": 1
+ },
+ "voice/kabir/b-nobody/n1-1.mp3": {
+  "text": "दो बार बोला! मतलब दो लोग हैं!",
+  "back": "2 बार बोला, मतलब 2 लोग हैं।",
+  "alike": 1
+ },
+ "voice/kabir/b-nobody/bang-2.mp3": {
+  "text": "<shout>मुझे सब दिख रहा है! सब!",
+  "back": "मुझे सब दिख रहा है, सब।",
+  "alike": 1
+ },
+ "voice/kabir/b-nobody/n1-4.mp3": {
+  "text": "कोई बात नहीं! number बताओ!",
+  "back": "कोई बात नहीं, number बताओ।",
+  "alike": 1
+ },
+ "voice/kabir/b-nobody/n1-2.mp3": {
+  "text": "तो pizza कहाँ है?!",
+  "back": "तो pizza कहाँ है?",
+  "alike": 1
+ },
+ "voice/kabir/b-nobody/n1-3.mp3": {
+  "text": "surprise?! मेरा?! मैंने कुछ नहीं सुना।",
+  "back": "surprise! मेरा, मैंने कुछ नहीं सुना।",
+  "alike": 1
  }
 }
