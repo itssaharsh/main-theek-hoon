@@ -19,7 +19,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const url = new URLSearchParams(location.search)
 const asks = floor => floors[floor].who || kept.who
 const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id) || traps.find(t => t.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
-const PIC = '.webp?5' // raise the number whenever a picture changes: a phone keeps the old one for a day, and then the room would jump
+const PIC = '.webp?6' // raise the number whenever a picture changes: a phone keeps the old one for a day, and then the room would jump
 const SLOW = 4500 // she notices when an answer takes longer than this
 const LOWEST = floors.length - 1
 const DOOR = url.has('door') // she says 'Main theek hoon.' when you leave; not in every game yet

@@ -4,6 +4,6 @@
  {"id":"rasoi","figure":{"riya":1,"kabir":1},"hi":"Rasoi","se":"Rasoi","en":"The kitchen","mirchi":2,"rounds":["a3","b2","s13","s15","n3","n15","n1"]},
  {"id":"tv","figure":{"riya":1,"kabir":1},"hi":"TV wala kamra","se":"TV wale kamre","en":"The TV room","mirchi":2,"rounds":["a2","s2","s23","s21","n6","n12","n22"]},
  {"id":"cafe","figure":{"riya":1,"kabir":1},"hi":"Cafe","se":"Cafe","en":"The cafe","mirchi":3,"rounds":["b3","s12","s11","s5","b4","n16","n23","n4"]},
- {"id":"thana","hi":"Thana","se":"Thane","en":"The interrogation room","mirchi":3,"rounds":["b1","a4","a5","n24","n2","n11"]},
+ {"id":"thana","figure":{"riya":1,"kabir":1},"hi":"Thana","se":"Thane","en":"The interrogation room","mirchi":3,"rounds":["b1","a4","a5","n24","n2","n11"]},
  {"id":"mummy","figure":{"mummy":2},"hi":"Mummy, raat 2 baje","se":"Mummy","en":"Mummy, 2 AM","mirchi":4,"who":"mummy","rounds":["m2","m1","m3","m4","m7","m6","m5"]}
 ]

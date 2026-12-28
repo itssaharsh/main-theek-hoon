@@ -154,6 +154,7 @@ header{view-transition-name:top}.paper{view-transition-name:paper}.panel{view-tr
  .paper{inset-inline:6vw auto;width:430px;margin:0;top:104px}.paper.open{width:min(44vw,540px);max-width:none;top:22vh;padding:24px 28px}.paper.open h2 button{font-size:34px}.paper.open .ask{font-size:21px}
 }
 @media (orientation:landscape) and (max-height:520px){ /* a phone lying on its side */
+ .talk::after{background:linear-gradient(90deg,#120b0800 38%,#120b08d9 46%,#120b08f5 62%)} /* the words begin further left here: nothing of the room shines through them */
  .panel{inset:0 max(14px,env(safe-area-inset-right)) 0 auto;width:min(55vw,540px);max-width:none;margin:0;padding:54px 6px 8px;align-content:safe center;overflow-y:auto}
  .line,.end .line{margin-top:0;font-size:19px}.talk .small,.end .small{min-height:0;margin-top:2px;font-size:13px}
  .replies:has(.reply){grid-template-columns:1fr 1fr;min-height:112px}.replies{gap:9px;margin-top:8px;min-height:auto}.reply{min-height:50px;padding:5px 12px 3px;font-size:15px}.help{grid-column:1/-1}
