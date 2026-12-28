@@ -205,10 +205,10 @@ test('the pots: one visitor, one day, and a link with a word of its own', async 
   assert.ok(Object.values(POTS).reduce((n, p) => n + p.all, 0) <= 64)
 })
 test('the stop for the whole time: a mark before each part, and an end', async () => {
-  const marks = [23, 24], store = { count: async () => 23, mark: async (_, n) => marks.push(n) } // the cache has forgotten: 23 parts count as used
+  const all = POTS.public.all, marks = [all - 2, all - 1], store = { count: async () => all - 2, mark: async (_, n) => marks.push(n) } // the cache has forgotten: all parts but two count as used
   await assert.rejects(ever('public', 5, { count: async () => { throw new Error('away') } }))
-  assert.deepEqual([await ever('public', 10, store), await ever('public', 85.5, store), marks.at(-1)], [true, true, 24])
-  assert.deepEqual([await ever('public', 20, store), marks.at(-1), await ever('public', 90, store), await ever('public', 1, store)], [true, 25, false, true])
+  assert.deepEqual([await ever('public', 10, store), await ever('public', 85.5, store), marks.at(-1)], [true, true, all - 1])
+  assert.deepEqual([await ever('public', 20, store), marks.at(-1), await ever('public', 90, store), await ever('public', 1, store)], [true, all, false, true])
 })
 
 test('a question of the player: nothing with a number, a link or an account in it is sent, and only a sealed one is asked', () => {
