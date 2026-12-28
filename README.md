@@ -6,9 +6,9 @@ It is two in the morning. Your phone lights up in front of Mummy: 'Baad Mein', e
 
 Her questions are easy. Your answers are not.
 
-[Watch Mummy, 28 seconds with sound](https://main-theek-hoon.vercel.app/mummy.mp4)
+[Say "ex" to Mummy: 35 seconds, with sound](https://main-theek-hoon.vercel.app/mummy.mp4)
 
-<img src="docs/1.jpg" width="19%" alt="The first screen"> <img src="docs/2.jpg" width="19%" alt="The roof: Riya answers a reply"> <img src="docs/3.jpg" width="19%" alt="The kitchen after a lost round: she is gone, your own words are left"> <img src="docs/4.jpg" width="19%" alt="Mummy at two in the morning, with your own words in her hand"> <img src="docs/5.jpg" width="19%" alt="After every game: which question trapped you?">
+<img src="docs/1.jpg" width="19%" alt="The first screen"> <img src="docs/2.jpg" width="19%" alt="The roof: Riya answers a reply"> <img src="docs/3.jpg" width="19%" alt="The bedroom: the judge breaks in, your phone is on a video call with the whole family group"> <img src="docs/4.jpg" width="19%" alt="Mummy at two in the morning, with your own words in her hand"> <img src="docs/5.jpg" width="19%" alt="After every game: which question trapped you?">
 
 A house with seven floors, cut open from the side, and you start on the roof. On every floor Riya, or Kabir if you prefer, asks you something harmless in Hinglish and remembers what you said. You do not talk her round. She catches you contradicting yourself. And whoever falls lands at the very bottom, far below the street, where Mummy is still awake.
 
