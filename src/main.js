@@ -356,7 +356,7 @@ function paper(show_, note) { // shut: only its title; ask: tell what happened; 
   if (sheet === 'wait') return box.replaceChildren(p('', W.mineWait))
   if (sheet === 'done') return box.replaceChildren(...(note ? [p('note', note)] : []), ...(trap.mine.send ? [p('', W.mineSend), p('fine', W.mineRule), button('go', W.mineLink, link)] : [p('', W.mineOnly)]), button('soft', W.mineMore, () => { wrote = ''; paper('ask') }))
   if (sheet === 'sent') { const i = el('input'); i.readOnly = true; i.value = trap.link; i.setAttribute('aria-label', W.share); i.onfocus = () => i.select(); return box.replaceChildren(p('', note || W.mineSend), i, el('div', 'row')), box.lastChild.append(button('soft', W.share, pass), button('soft', W.del, async () => { const a = await fetch('api/mine?id=' + trap.id, { method: 'DELETE' }).catch(() => null); if (a?.ok) { wrote = ''; paper('ask', W.gone) } else paper('sent', W.mineFail) })) }
-  const t = el('textarea'), row = el('div', 'row'); t.maxLength = 200; t.rows = 2; t.value = wrote; t.placeholder = W.mineHint; t.setAttribute('aria-label', W.mineTitle); t.oninput = () => { wrote = t.value }
+  const t = el('textarea'), row = el('div', 'row'); t.maxLength = 200; t.rows = 2; t.spellcheck = false; t.value = wrote; t.placeholder = W.mineHint; t.setAttribute('aria-label', W.mineTitle); t.oninput = () => { wrote = t.value }
   const say_ = button('soft', W.mineMic, async () => {
     if (say_.busy) return enough(); say_.busy = true; hush(); say_.textContent = W.micSoon
     const audio = await listen({ onLevel: () => { say_.textContent = W.micOn } }).catch(() => null)
