@@ -19,6 +19,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const url = new URLSearchParams(location.search)
 const asks = floor => floors[floor].who || kept.who
 const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id) || traps.find(t => t.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
+const PIC = '.webp?2' // raise the number whenever a picture changes: a phone keeps the old one for a day, and then the room would jump
 const SLOW = 4500 // she notices when an answer takes longer than this
 const LOWEST = floors.length - 1
 const DOOR = url.has('door') // she says 'Main theek hoon.' when you leave; not in every game yet
@@ -44,7 +45,7 @@ const SMALL = () => who === 'mummy' ? 'm0' : 'again', small = key => ({ ...small
 // ---- the house
 $('floors').append(...floors.map((f, i) => {
   const li = el('li'), b = el('button', 'room'), img = el('img'), m = el('span', 'mirchi'); const num = el('b', 'num', i + 1), sign = el('i'); sign.innerHTML = HEART; num.append(sign); li.append(num, b)
-  img.src = 'floors/' + f.id + '-map.webp'; img.alt = ''; img.loading = i < 3 ? 'eager' : 'lazy'; img.onerror = () => img.remove()
+  img.src = 'floors/' + f.id + '-map' + PIC; img.alt = ''; img.loading = i < 3 ? 'eager' : 'lazy'; img.onerror = () => img.remove()
   m.innerHTML = MIRCHI.repeat(f.mirchi); b.append(img, el('span', 'name'), m); b.onclick = () => enter(i); return li
 }))
 function hearts(n, broke) {
@@ -228,8 +229,8 @@ async function room(floor, id) { // you come into this floor's room; the round t
   return r
 }
 // Somebody stands in the room, always still. 1: with the back to you, 2: turned round, 0: gone, only the room. "figure" in floors.json says how many such pictures a floor has of whom; without any it shows its room.
-const side = () => $('tall').currentSrc.includes('-wide') ? '-wide.webp' : '-tall.webp', shot = (floor, n, by = who) => 'floors/' + floors[floor].id + ((n = Math.min(n, floors[floor].figure?.[by] || 0)) ? '-' + by + '-' + n : '')
-function pose(n, floor = game.floor) { const s = shot(floor, n); if ($('tall').getAttribute('src') !== s + '-tall.webp') { $('wide').srcset = s + '-wide.webp'; $('tall').src = s + '-tall.webp' } }
+const side = () => $('tall').currentSrc.includes('-wide') ? '-wide' + PIC : '-tall' + PIC, shot = (floor, n, by = who) => 'floors/' + floors[floor].id + ((n = Math.min(n, floors[floor].figure?.[by] || 0)) ? '-' + by + '-' + n : '')
+function pose(n, floor = game.floor) { const s = shot(floor, n); if ($('tall').getAttribute('src') !== s + '-tall' + PIC) { $('wide').srcset = s + '-wide' + PIC; $('tall').src = s + '-tall' + PIC } }
 let ahead = [] // the next pictures of this room wait ready, so that the cut has no gap
 async function light(floor) {
   pose(1, floor)
