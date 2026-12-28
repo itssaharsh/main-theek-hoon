@@ -20,7 +20,7 @@ const $ = id => document.getElementById(id)
 const show = (id, on = true) => { $(id).hidden = !on }
 const wait = ms => new Promise(r => setTimeout(r, ms))
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
-const url = new URLSearchParams(location.search)
+const url = new URLSearchParams(location.search), FROM = url.has('from') ? '?from=' + encodeURIComponent(url.get('from')) : '' // some links have a pot of their own, see lib/limits.js
 const asks = floor => floors[floor].who || kept.who
 const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id) || traps.find(t => t.id === id) || bombs.find(b => b.id === id) || twists.find(t => t.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
 const PIC = '.webp?6' // raise the number whenever a picture changes: a phone keeps the old one for a day, and then the room would jump
@@ -100,7 +100,7 @@ async function listened({ tell, onWords, signal, question }) {
   }
   const audio = beside || await listen({ signal, onLevel: v => tell('micOn', v) }); if (signal.aborted || audio === '') return ''; if (!audio) return null
   tell('micWait'); const form = new FormData(); form.set('audio', audio)
-  const a = await soon(fetch('api/hear', { method: 'POST', body: form, signal }), 14000)
+  const a = await soon(fetch('api/hear' + FROM, { method: 'POST', body: form, signal }), 14000)
   if (a?.status === 413) return '' // hardly anything was recorded
   if (!a?.ok) throw new Error(a?.status)
   return likely([(await a.json()).heard], question)
@@ -143,7 +143,7 @@ async function spoken(form, signal, question) { // the answer; null: no micropho
 async function understood(form, text, signal) { // a phone on the move loses a call now and then, so it is made twice
   const body = new FormData(); for (const [k, v] of form) body.set(k, v); body.set('words', text)
   for (let i = 0; ; i++) {
-    const a = await soon(fetch('api/hear', { method: 'POST', body, signal }).catch(() => null), i ? 14000 : 8000)
+    const a = await soon(fetch('api/hear' + FROM, { method: 'POST', body, signal }).catch(() => null), i ? 14000 : 8000)
     if (a?.ok) return a.json()
     if (i || signal.aborted || a && a.status !== 502) throw new Error(a?.status)
   }
@@ -231,7 +231,7 @@ async function through(r, signal, back) {
     const a = answer(r, state, pick, said); state = a.state
     if (said && (r.nodes ? !own : state.list.length === r.quote)) {
       own = state.list.at(-1)
-      quoted = fetch('api/quote', { method: 'POST', body: JSON.stringify({ said, seal, who, lang: kept.lang }) }).then(x => x.ok ? x.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null)
+      quoted = fetch('api/quote' + FROM, { method: 'POST', body: JSON.stringify({ said, seal, who, lang: kept.lang }) }).then(x => x.ok ? x.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null)
     }
     await live(wait(420))
     if (a.reply.react) { if (a.reply.outcome !== 'heart') pose(2); await live(say(r.id, q.key + '-' + (pick + 1), joke = a.reply.react)) }
@@ -449,7 +449,7 @@ async function theirs(l) {
       const at = here(); let heard = await live(choose(r, q, signal, false, back)); if (heard.said) mark = at
       if (heard.pick != null) { // a tapped reply is an answer too: she makes a trap of it
         const form = new FormData(); form.set('talk', JSON.stringify({ round: 'mine', q: 'q', tap: heard.pick, who, past: [], used, own: letter })); speak(voiceOf(SMALL(), 'hmm-1'), hmm.say)
-        const a = await live(soon(fetch('api/hear', { method: 'POST', body: form }).catch(() => null), 14000)); heard = { end: 'won', said: both(q.replies[heard.pick])[0], ...(a?.ok && await a.json()) }; if (heard.trap || heard.bomb) delete heard.end // when nothing comes back, nobody loses
+        const a = await live(soon(fetch('api/hear' + FROM, { method: 'POST', body: form }).catch(() => null), 14000)); heard = { end: 'won', said: both(q.replies[heard.pick])[0], ...(a?.ok && await a.json()) }; if (heard.trap || heard.bomb) delete heard.end // when nothing comes back, nobody loses
       }
       told.push({ round: 'mine', q: 'q', said: heard.said, seal: heard.seal })
       return duel(heard, r, signal, live)
@@ -479,15 +479,15 @@ function paper(show_, note) { // shut: only its title; ask: tell what happened; 
 }
 async function tell(what) { // off it goes, and she asks it
   unlock(); paper('wait'); const form = new FormData(); form.set('who', kept.who); form.set('words', what)
-  const a = await soon(fetch('api/mine', { method: 'POST', body: form }).catch(() => null), 25000), l = a?.ok ? await a.json().catch(() => null) : null
+  const a = await soon(fetch('api/mine' + FROM, { method: 'POST', body: form }).catch(() => null), 25000), l = a?.ok ? await a.json().catch(() => null) : null
   if (sheet !== 'wait') return // closed in the meantime
-  if (!l?.mine) return paper('ask', !l ? W.mineFail : { sad: W.help, no: W.mineNo, nothing: W.mineNothing }[l.kind])
+  if (!l?.mine) return paper('ask', !l ? a?.status === 429 ? W.mineFull : W.mineFail : { sad: W.help, no: W.mineNo, nothing: W.mineNothing }[l.kind])
   trap = l; await theirs(l); paper('done'); await walk(1, () => screen('end'))?.finished
 }
 async function link() {
   const form = new FormData(); form.set('keep', JSON.stringify({ mine: trap.mine, sealOf: trap.sealOf })); paper('wait')
-  const a = await soon(fetch('api/mine', { method: 'POST', body: form }).catch(() => null), 20000), l = a?.ok ? await a.json().catch(() => null) : null
-  if (!l?.id) return paper('done', W.mineFail)
+  const a = await soon(fetch('api/mine' + FROM, { method: 'POST', body: form }).catch(() => null), 20000), l = a?.ok ? await a.json().catch(() => null) : null
+  if (!l?.id) return paper('done', a?.status === 429 ? W.mineFull : W.mineFail)
   trap = { ...trap, id: l.id, link: location.origin + location.pathname + '?mine=' + l.id }; paper('sent')
 }
 async function pass() { try { if (navigator.share) return await navigator.share({ text: W.mineBrag, url: trap.link }); await navigator.clipboard.writeText(W.mineBrag + ' ' + trap.link); paper('sent', W.copied) } catch {} }
