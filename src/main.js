@@ -269,7 +269,7 @@ async function duel(heard, r, signal, live, back) {
         if (!twice || !own) await live(say(t.id, 'bang-' + v, t.bang[v - 1])); if (own) { put('line', heard.react); await live(speak(own, heard.react.say)) } else await live(wait(350))
       } else {
         const r = heard.react, more = { say: rest(t.line), en: rest({ say: t.line.en }) }
-        put('line', r || (x ? filled(t.line, x, y) : more)); if (own) await live(speak(own, (r || x).say)); if (more.say && !r) await live(speak(voiceOf(t.id, 'line'), more.say))
+        put('line', r || (x ? filled(t.line, x, y) : more)); if (own) await live(speak(own, (r || x).say)); if (more.say && (!r || t.keep)) { if (r) put('line', more); await live(speak(voiceOf(t.id, 'line'), more.say)) }
       }
       await live(say(t.id, 'n1', q))
     }

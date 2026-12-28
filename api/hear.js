@@ -42,8 +42,8 @@ export async function POST(req) {
   if (!await spend('hear', [[visitor(req), 300], ['all', 1500]]) || !await afford(8)) return new Response(null, { status: 429 })
   const voiced = (text, pace) => afford(text.length * 0.3).then(ok => ok ? speak((who === 'mummy' ? '<whisper>' : '') + text, pace, 'hi', who) : null).catch(e => console.log(e.message)) // without her voice the words stand on the screen
   try {
-    const { sound, ...a } = await hearOut({ who, speak: text => voiced(text, 1), question: q.say, replies: talk.round === 'mine' ? [] : q.replies, said, past, used: Array.isArray(talk.used) ? talk.used : [], clash: talk.clash?.pair && sealed(JSON.stringify(talk.clash.pair), talk.clash.seal) ? talk.clash.pair : null, last: talk.last === true }), line = aloud(a)
-    if (!sound) delete a.react // not spoken: her recorded line
+    const { sound, ...a } = await hearOut({ who, speak: text => voiced(text, 1), question: q.say, replies: talk.round === 'mine' ? [] : q.replies, said, past, used: Array.isArray(talk.used) ? talk.used : [], clash: talk.clash?.pair && sealed(JSON.stringify(talk.clash.pair), talk.clash.seal) ? talk.clash.pair : null, last: talk.last === true }), line = a.y || a.end ? aloud(a) : ''
+    if (!sound) delete a.react // too late: her recorded line plays alone
     const voice = sound || line && await voiced(line, 0.95)
     return Response.json({ ...a, ...(a.clash && { clash: { pair: a.clash, seal: seal(JSON.stringify(a.clash)) } }), ...(a.kind ? {} : { said, seal: seal(said) }), ...(voice && { voice: voice.toString('base64') }) })
   } catch (e) { console.log(e.message); return new Response(null, { status: 502 }) }

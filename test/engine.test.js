@@ -130,7 +130,13 @@ test('every explosion: two shouts, one way out, the same bombshells for Riya and
   }
   assert.deepEqual(Object.keys(BOMBS).filter(k => k !== 'night'), bombs.filter(b => !/^m/.test(b.id)).map(b => b.when))
   for (const said of ['ex', 'Ex.', 'meri ex', 'एक्स']) assert.equal(await bomb({ who: 'riya', question: 'Kaun hai?', said }), 'b-ex')
-  assert.equal(await bomb({ who: 'mummy', question: 'Kaun hai?', said: 'ex' }), 'm41')
+  assert.equal(await bomb({ who: 'mummy', question: 'Kaun hai?', said: 'ex' }), 'm91')
+})
+
+test('a question that names a thing needs that thing in the answer', async () => {
+  const { fits } = await import('../lib/live.js')
+  for (const [id, yes, no] of [['t-phone', 'phone silent पे था', 'light चली गई थी, मैं तो पसीने में उठी'], ['m12', 'battery khatam thi', 'cab nahi mili'], ['t-shayad', 'शायद बारह बजे', 'around four thousand'], ['t-theek-thaak', 'theek tha', 'thoda thoda'], ['t-neend', 'सो रहा था', 'सोमवार को मिलते हैं'], ['m15', 'sorry Mummy', 'nahi Mummy']]) { assert.ok(fits(id, yes), id + ' ' + yes); assert.ok(!fits(id, no), id + ' ' + no) }
+  assert.equal(traps.filter(t => t.keep).length, 7); assert.ok(traps.filter(t => t.keep).every(t => rest(t.line)))
 })
 
 test('spoken words are kept as they were said', () => {
