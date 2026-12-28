@@ -29,7 +29,7 @@ export async function POST(req) {
 export async function GET(req) {
   const name = at(new URL(req.url).searchParams.get('id')); if (!name) return no(400)
   if (!await spend('mine-open', [[visitor(req), 60], ['all', 500]])) return no(429)
-  const b = await get(name, { access: 'private', abortSignal: soon() }).catch(() => null); if (!b?.stream || old(b.blob)) return no(404)
+  const b = await get(name, { access: 'private', useCache: false, abortSignal: soon() }).catch(() => null); if (!b?.stream || old(b.blob)) return no(404)
   const { mine, voice } = await new Response(b.stream).json()
   return Response.json({ mine, voice, sealOf: seal(JSON.stringify(mine)) }, { headers: { 'cache-control': 'no-store' } })
 }
