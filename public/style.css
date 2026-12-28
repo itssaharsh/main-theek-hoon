@@ -142,6 +142,7 @@ header{view-transition-name:top}.paper{view-transition-name:paper}.panel{view-tr
  .sky{height:clamp(150px,25vh,260px)}h1{font-size:min(7.6vw,16vh)}h1 br{display:none}.door .lead{font-size:27px}.door .small{font-size:16px}
  ol li{grid-template-columns:46px min(58vw,104vh)}
  .panel::before{display:none}
+ .paper{top:max(12px,env(safe-area-inset-top));width:calc(39vw - var(--gap));margin-inline:0}
  .talk::after,.end::after{height:auto;inset:0;background:linear-gradient(90deg,#120b0800 38%,#120b08d1 62%,#120b08f5)}
  .panel{inset:0 6vw 0 auto;width:440px;padding:0;display:grid;align-content:center}
  .door{inset:0 0 0 auto;width:min(38vw,480px);padding:0 5vw 0 0;align-content:center;justify-items:start;text-align:left;background:none}
