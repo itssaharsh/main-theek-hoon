@@ -252,7 +252,7 @@ const mine = b => b && URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c 
 const DEPTH = () => who === 'mummy' ? 5 : game.floor ? 4 : 3 // so many answers of one's own in a row
 async function duel(heard, r, signal, live, back) {
   const about = back?.about || { text: heard.said, en: heard.said }
-  if (!back && court?.rounds && !thrown && !heard.end) court.next = bench('twist', {}) // made while she sets her trap, thrown in after the next answer
+  if (LIVE && !back && court?.rounds && !thrown && !heard.end) court.next = bench('twist', {}) // made while she sets her trap, thrown in after the next answer
   for (let n = back?.n || 1; ; n++) {
     if (back?.twist || !back && court?.rounds && !thrown && !heard.end && n === 2) { heard = await twist(r, { text: heard.said }, signal, live, { n, about, heard }, back) || heard; back = null }
     let { t, q } = back || {}
@@ -281,6 +281,7 @@ async function duel(heard, r, signal, live, back) {
 }
 
 // ---- the judge: from the second round on she throws something into it, and at the end of each round she gives marks
+const LIVE = false // curveballs made on the spot: 28 of 40 were good for both readers, 32 were asked for; true lets them in again
 let court = null, thrown = false, since = 0 // court: for this game, how many rounds are over and the best marks; null where she has no say. thrown: something has happened in this round; since: where this round begins in told
 const rule = (key, l, sound = voiceOf('judge', key, 'riya')) => { put('line', { ...l, judge: true }); return speak(sound, both(l)[0]) }
 const bench = (job, more) => fetch('api/judge', { method: 'POST', body: JSON.stringify({ job, who, floor: floors[game.floor].id, past: told.slice(job === 'marks' ? since : 0).slice(-12), ...more }) }).then(a => a.status === 200 ? a.json() : null).catch(() => null) // live, out of what was really said; null: a recorded line is there at once
