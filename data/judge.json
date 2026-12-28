@@ -178,7 +178,7 @@
   "nodes": {
    "n1": {
     "say": "Ghar ka khaana saamne hai. Pizza kisne mangwaya?",
-    "en": "Home food is right here. Who ordered pizza?",
+    "en": "There is home-cooked food right here. Who ordered pizza?",
     "replies": [
      {
       "text": "Padosi ka hoga. Naam milta hai.",
@@ -192,15 +192,15 @@
       "text": "Tumhare haathon ko aaraam dena tha.",
       "en": "I wanted to give your hands a rest.",
       "react": {
-       "say": "Haathon ko aaraam hai. Dil ko nahi.",
-       "en": "My hands are at rest. My heart is not."
+       "say": "Khaana banne ke baad? Kitna khayal hai.",
+       "en": "After the cooking was done? How thoughtful."
       }
      },
      {
       "text": "Galat ghar hai. Par wapas mat karna.",
       "en": "Wrong flat. But do not send it back.",
       "react": {
-       "say": "Do pizza aaye the. Ab dedh kyun hain?",
+       "say": "Do pizza aaye the. Ab dedh kyun hai?",
        "en": "Two pizzas came. Why is it one and a half now?"
       }
      },
@@ -254,16 +254,16 @@
       "text": "Mummy, aap toh jaanti ho na.",
       "en": "Mummy, you know the answer.",
       "react": {
-       "say": "Unhone kaha, 'Haan.' Maine bhi kaha, 'Achha.'",
-       "en": "She said, 'Yes.' And I said, 'I see.'"
+       "say": "Unhone kaha, 'Haan.' Ab mujhe bhi pata hai.",
+       "en": "She said, 'Yes.' Now I know too."
       }
      },
      {
       "text": "Mera. Meri Maggi ka koi jawaab nahi.",
       "en": "Mine. Nobody beats my Maggi.",
       "react": {
-       "say": "Dono ne phone rakh diya. Maggi thandi ho rahi hai.",
-       "en": "Both of us hung up. Your Maggi is getting cold."
+       "say": "Mummy ne phone rakh diya. Ab Maggi hi khaana.",
+       "en": "Your mother hung up. From now on you eat only Maggi."
       }
      }
     ]
@@ -298,7 +298,7 @@
      },
      {
       "text": "Bulao. Mera bhi ek gawah hona chahiye.",
-      "en": "Do. I need a witness too.",
+      "en": "Yes, ask her in. I need a witness too.",
       "react": {
        "say": "Gawah ne mujhe namaste kiya. Tumhe nahi.",
        "en": "The witness greeted me. Not you."
@@ -316,7 +316,7 @@
       "text": "Aunty, aap hi bacha lo.",
       "en": "Aunty, please save me.",
       "react": {
-       "say": "Aunty kursi saath laayi hain. Woh nahi jaane wali.",
+       "say": "Aunty kursi saath laayi hain. Woh jaane wali nahi hain.",
        "en": "Aunty has brought her own chair. She is not leaving."
       }
      }
@@ -388,7 +388,7 @@
    "phone"
   ],
   "judge": {
-   "say": "Padosi ke ghar se shor aaya: chhakka! Aur tumhari aankhein seedha band TV pe gayi.",
+   "say": "Padosi ke ghar se shor aaya: chhakka! Aur tumhari aankhein seedha band TV pe gayin.",
    "en": "A roar from next door: a six! And your eyes went straight to the switched off TV."
   },
   "start": "n1",
@@ -409,7 +409,7 @@
       "text": "Do sau chaar pe teen. Matlab, pata nahi.",
       "en": "Two hundred and four for three. I mean, no idea.",
       "react": {
-       "say": "Itna detail mein 'pata nahi' pehli baar suna.",
+       "say": "Itni detail mein 'pata nahi' pehli baar suna.",
        "en": "I never heard such a detailed 'no idea'."
       }
      },
@@ -425,7 +425,7 @@
       "text": "Tumhara reflection. TV mein achhi lagti ho.",
       "en": "Your reflection. You look good on TV.",
       "react": {
-       "say": "Hmm. Yeh achha tha. Chhakka nahi, par chaar.",
+       "say": "Hmm. Yeh achha tha. Chhakka nahi, par chauka.",
        "en": "Hmm. That was good. Not a six, but a four."
       }
      }
@@ -464,7 +464,7 @@
       "text": "Tumhare messages. Pyaar se rakhe hain.",
       "en": "Your messages. I keep them with love.",
       "react": {
-       "say": "Pyaar se? File ka naam 'saboot' hai.",
+       "say": "Pyaar se? Folder ka naam 'saboot' hai.",
        "en": "With love? The folder is called 'evidence'."
       }
      },
@@ -551,7 +551,7 @@
    "nobody"
   ],
   "judge": {
-   "say": "Paas wali table pe tumhari school ki maths teacher baithi hain. Unhone tumhe pehchaan liya.",
+   "say": "Paas wali table pe tumhare school ki maths teacher baithi hain. Unhone tumhe pehchaan liya.",
    "en": "Your maths teacher from school is at the next table. She has recognised you."
   },
   "start": "n1",
@@ -572,8 +572,8 @@
       "text": "Ma'am, homework sach mein kho gaya tha!",
       "en": "Ma'am, the homework really did get lost!",
       "react": {
-       "say": "Unhone kaha, 'Kal laana.' Ab bhi.",
-       "en": "She says, 'Bring it tomorrow.' Still."
+       "say": "Unhone kaha, 'Theek hai. Kal laana.'",
+       "en": "She says, 'Fine. Bring it tomorrow.'"
       }
      },
      {
@@ -608,7 +608,7 @@
   ],
   "judge": {
    "say": "Coffee aa gayi. Jhaag pe dil hona tha, barista ne question mark bana diya.",
-   "en": "The coffee is here. There should be a heart in the foam, but the barista drew a question mark."
+   "en": "The coffee is here. It was meant to have a heart in the foam, but the barista drew a question mark."
   },
   "start": "n1",
   "nodes": {
@@ -628,8 +628,8 @@
       "text": "Cheeni ke baare mein pooch raha hai.",
       "en": "He is asking about sugar.",
       "react": {
-       "say": "Cheeni kitni bhi do. Jawaab kadwa tha.",
-       "en": "No amount of sugar helps. The answer was bitter."
+       "say": "Cheeni kitni bhi daalo, jawaab kadwa hi rahega.",
+       "en": "Add all the sugar you like, the answer stays bitter."
       }
      },
      {
@@ -724,8 +724,8 @@
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Woh ruk hi nahi raha. Kuch badalna hai?",
-    "en": "He cannot stop. Do you want to change anything?",
+    "say": "Uski hasi ruk hi nahi rahi. Kuch badalna hai?",
+    "en": "He cannot stop laughing. Do you want to change anything?",
     "replies": [
      {
       "text": "Haan. Aage 'kasam se' jod do.",
@@ -833,7 +833,7 @@
   "nodes": {
    "n1": {
     "say": "Yeh 'do minute' kisne kisko sikhaya?",
-    "en": "Who taught whom these 'two minutes'?",
+    "en": "This 'two minutes': who taught it to whom?",
     "replies": [
      {
       "text": "Khandani hai, Mummy.",
@@ -863,8 +863,8 @@
       "text": "Do minute mein batate hain.",
       "en": "I will tell you in two minutes.",
       "react": {
-       "say": "Dekha? Do ho gaye ghar mein.",
-       "en": "See? Now there are two of them."
+       "say": "Dekha? Ghar mein do Papa ho gaye.",
+       "en": "See? Now there are two Papas in this house."
       }
      }
     ]
@@ -883,13 +883,13 @@
    "friend"
   ],
   "judge": {
-   "say": "Tumhara phone chamka. Screen pe likha hai: 'Pahunch gaye? Mummy ko pata toh nahi chala?'",
-   "en": "Your phone lit up. The screen says: 'Home yet? Mummy did not find out, did she?'"
+   "say": "Tumhare phone pe message aaya: 'Pahunch gaye? Mummy ko pata toh nahi chala?'",
+   "en": "A message on your phone: 'Home yet? Mummy did not find out, did she?'"
   },
   "start": "n1",
   "nodes": {
    "n1": {
-    "say": "Kya pata nahi chala mujhe?",
+    "say": "Mujhe kya pata nahi chala?",
     "en": "What did I not find out?",
     "replies": [
      {
@@ -978,7 +978,7 @@
       "text": "Aapse milwana tha. Kisi din.",
       "en": "I meant to introduce you. Some day.",
       "react": {
-       "say": "Kal naashte pe bulao. Brownie leke aaye.",
+       "say": "Kal naashte pe bulao. Bolo, brownie leke aaye.",
        "en": "Breakfast tomorrow. Tell them to bring a brownie."
       }
      }
@@ -1003,14 +1003,14 @@
   "nodes": {
    "n1": {
     "say": "Yeh bhi wahin tha, jahan tum the?",
-    "en": "Was he also where you were?",
+    "en": "Was he there too, where you were?",
     "replies": [
      {
       "text": "Haan. Isse poochh lo, sab sach hai.",
       "en": "Yes. Ask him, it is all true.",
       "react": {
-       "say": "Isne toh aate hi so ke dikhaya. Tum?",
-       "en": "He came in and went straight to sleep. And you?"
+       "say": "Poochha. Sone ka naatak kar raha hai.",
+       "en": "I asked. He is pretending to be asleep."
       }
      },
      {
@@ -1115,7 +1115,7 @@
       "text": "Bolo, yoga chal raha hai.",
       "en": "Say we are doing yoga.",
       "react": {
-       "say": "Aunty boli, 'Ruko, main bhi mat laati hoon.'",
+       "say": "Aunty boli, 'Ruko, main bhi chatai laati hoon.'",
        "en": "Aunty says, 'Wait, I will bring my mat.'"
       }
      },
@@ -1123,8 +1123,8 @@
       "text": "Bolo, chor aaya tha. Chala gaya.",
       "en": "Say there was a thief. He left.",
       "react": {
-       "say": "Chor ne tumhare joote pehne hain?",
-       "en": "And the thief is wearing your shoes?"
+       "say": "Chala gaya? Woh toh mere saamne khada hai.",
+       "en": "He left? He is standing right in front of me."
       }
      },
      {

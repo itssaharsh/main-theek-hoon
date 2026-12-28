@@ -101,36 +101,36 @@
    "en": "Fine. Back to my question."
   },
   "back-b5": {
-   "say": "Khair. Hum Kavya pe the.",
-   "en": "Anyway. We were at Kavya."
+   "say": "Khair. Baat Kavya ki thi.",
+   "en": "Anyway. Back to Kavya."
   },
   "back-n3": {
-   "say": "Khair. Hum Moti pe the.",
-   "en": "Anyway. We were at Moti."
+   "say": "Khair. Baat Moti ki thi.",
+   "en": "Anyway. Back to Moti."
   },
   "back-n1": {
-   "say": "Khair. Hum kitaab pe the.",
-   "en": "Anyway. We were at the book."
+   "say": "Khair. Baat kitaab ki thi.",
+   "en": "Anyway. Back to the book."
   },
   "back-n6": {
-   "say": "Khair. Hum Aunty ke phone pe the.",
-   "en": "Anyway. We were at Aunty's call."
+   "say": "Khair. Baat Aunty ke phone ki thi.",
+   "en": "Anyway. Back to Aunty's call."
   },
   "back-b3": {
-   "say": "Khair. Hum Bunty ke gift pe the.",
-   "en": "Anyway. We were at Bunty's gift."
+   "say": "Khair. Baat Bunty ke gift ki thi.",
+   "en": "Anyway. Back to Bunty's gift."
   },
   "back-n4": {
-   "say": "Khair. Hum headphones pe the.",
-   "en": "Anyway. We were at the headphones."
+   "say": "Khair. Baat headphones ki thi.",
+   "en": "Anyway. Back to the headphones."
   },
   "back-n2": {
-   "say": "Khair. Hum voice note pe the.",
-   "en": "Anyway. We were at the voice note."
+   "say": "Khair. Baat voice note ki thi.",
+   "en": "Anyway. Back to the voice note."
   },
   "back-n11": {
-   "say": "Khair. Hum ghar ke rules pe the.",
-   "en": "Anyway. We were at the house rules."
+   "say": "Khair. Baat ghar ke rules ki thi.",
+   "en": "Anyway. Back to the house rules."
   }
  },
  "kabir": {
@@ -242,12 +242,12 @@
    "en": "Well. Back to what I was saying."
   },
   "back-m3": {
-   "say": "Khair. Tumhare dost ke ghar ki baat thi.",
-   "en": "Anyway. This was about your friend's home."
+   "say": "Khair. Baat tumhare dost ke ghar ki thi.",
+   "en": "Anyway. Back to your friend's home."
   },
   "back-m5": {
-   "say": "Khair. Hum naye sweater pe the.",
-   "en": "Anyway. We were at the new sweater."
+   "say": "Khair. Baat naye sweater ki thi.",
+   "en": "Anyway. Back to the new sweater."
   }
  },
  "judge": {
@@ -266,8 +266,8 @@
   },
   "lost-2": {
    "marks": 3,
-   "say": "Teen. Jawaab kamzor the, confidence poora tha.",
-   "en": "Three. Weak answers, full confidence."
+   "say": "Teen. OTP mein bhi zyada number hote hain.",
+   "en": "Three. Even an OTP has more numbers."
   },
   "lost-3": {
    "marks": 1,
@@ -281,13 +281,13 @@
   },
   "lost-5": {
    "marks": 2,
-   "say": "Do. Isse achhe bahane toh TT roz sunta hai, bina ticket walon se.",
-   "en": "Two. Ticket inspectors hear better excuses every day."
+   "say": "Do. Bina ticket wale bhi isse achhe bahane laate hain.",
+   "en": "Two. Even ticketless travellers have better excuses."
   },
   "lost-6": {
    "marks": 3,
    "say": "Teen. Gaddha bhi tumhara, chhalaang bhi tumhari.",
-   "en": "Three. Your own pit, and your own jump."
+   "en": "Three. You dug the pit, and you jumped in too."
   },
   "lost-7": {
    "marks": 0,
@@ -296,8 +296,8 @@
   },
   "lost-8": {
    "marks": 5,
-   "say": "Paanch. Aadha sach sun liya. Baaki aadha kahan hai?",
-   "en": "Five. I heard half the truth. Where is the other half?"
+   "say": "Paanch. Sach aadha tha, toh number bhi aadhe.",
+   "en": "Five. Half the truth, half the marks."
   },
   "won-1": {
    "marks": 8,
@@ -311,13 +311,13 @@
   },
   "won-3": {
    "marks": 7,
-   "say": "Saat. Dil bach gaya. Kaise, yeh mujhe bhi samajhna hai.",
-   "en": "Seven. The heart survived. How, I would like to know too."
+   "say": "Saat. Dil bach gaya. Doctor bhi hairaan hain.",
+   "en": "Seven. The heart survived. Even the doctors are amazed."
   },
   "won-4": {
    "marks": 8,
-   "say": "Aath. Aakhri jawaab sahi tha. Pehle wale bhool jaate hain.",
-   "en": "Eight. The last answer was right. Let us forget the ones before."
+   "say": "Aath. Achha jhooth tha. Maaf karna, achha jawaab.",
+   "en": "Eight. A good lie. Sorry, a good answer."
   },
   "won-5": {
    "marks": 6,
@@ -336,8 +336,8 @@
   },
   "won-8": {
    "marks": 10,
-   "say": "Das. Kahin likh lo, yeh roz nahi hota.",
-   "en": "Ten. Write it down, this does not happen daily."
+   "say": "Das. Screenshot le lo, mukar jaungi.",
+   "en": "Ten. Take a screenshot. I will deny it."
   }
  }
 }
