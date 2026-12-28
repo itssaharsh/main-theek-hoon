@@ -234,8 +234,8 @@ test('the live judge: only for words that were heard here, sealed only after the
     const a = await (await post('twist', said)).json(); assert.ok(sealed(JSON.stringify(a.mine), a.sealOf)); assert.ok(!('send' in a.mine)); assert.equal(a.voices.length, 2)
     fine = 'no'; assert.equal((await post('twist', said)).status, 204, 'the filter said no'); fine = 'yes'; hit = 2; assert.equal((await post('twist', said)).status, 204, 'it does not catch the player'); hit = 3
     made.replies.pop(); assert.equal((await post('twist', said)).status, 204, 'three replies')
-    made = { marks: 3, ...l('‘Traffic tha’, sach mein?') }; assert.equal((await (await post('marks', said, { won: false })).json()).say, 'Teen. ‘Traffic tha’, sach mein?')
-    assert.equal((await post('marks', said, { won: true })).status, 204, 'three marks are not for somebody who got through'); made.hi = '‘Metro thi’, sach mein?'; assert.equal((await post('marks', said, { won: false })).status, 204, 'never said')
+    made = { wit: 1, nerve: 2, ...l('‘Traffic tha’, sach mein?') }; assert.equal((await (await post('marks', said, { won: false })).json()).say, 'Teen. ‘Traffic tha’, sach mein?')
+    assert.equal((await (await post('marks', said, { won: true })).json()).marks, 9); made.hi = '‘Metro thi’, sach mein?'; assert.equal((await post('marks', said, { won: false })).status, 204, 'never said')
     calls = 0; assert.equal((await post('twist', [{ ...said[0], said: 'Metro thi' }])).status, 400); assert.equal((await post('twist', [{ round: 'a2', q: 'q1', pick: 0 }])).status, 400); assert.equal(calls, 0)
   } finally { globalThis.fetch = was; Date.now = now }
 })
