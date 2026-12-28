@@ -6,7 +6,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "functions": {
-    "api/{hear,mine}.js": {
+    "api/{hear,judge,mine}.js": {
       "includeFiles": "data/*.json"
     }
   },

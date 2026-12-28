@@ -3,7 +3,7 @@ import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
 import { worded } from '../src/lines.js'
 const [out, w, h, floor, lang, plan, wav] = process.argv.slice(2), read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
-const hers = process.env.WHO === 'kabir' ? read('kabir.json') : {}, [cases, talks] = ['cases', 'talks'].map(f => read(f + '.json').map(r => worded(r, hers[r.id]))), t0 = Date.now(), say = (...x) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...x)
+const hers = process.env.WHO === 'kabir' ? read('kabir.json') : {}, [cases, talks, twists] = ['cases', 'talks', 'judge'].map(f => read(f + '.json').map(r => worded(r, hers[r.id]))), t0 = Date.now(), say = (...x) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...x)
 const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(wav ? ['--use-file-for-fake-audio-capture=' + wav + '%noloop'] : [])] })
 const p = await (await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: +(process.env.DPR || 1), hasTouch: +w < 800 })).newPage()
 p.on('pageerror', e => say('ERROR', e.message)); p.on('response', r => { if (r.status() >= 400) say(r.status(), r.url().split('/').slice(3).join('/')) })
@@ -22,6 +22,8 @@ for (const how of plan) {
     await p.waitForFunction(() => document.querySelector('.replies:not(.done) .reply') || !document.querySelector('#down').hidden, null, { polling: 60, timeout: 60000 })
     if (await p.isVisible('#down')) break
     const line = await p.textContent('#line'), texts = await p.$$eval('.reply span', x => x.map(e => e.textContent)), key = lang === 'en' ? 'en' : 'text'
+    const twist = twists.find(t => t.nodes.n1.replies.every(r => texts.includes(r[key])))
+    if (twist) { await shot('twist'); say(twist.id, '|', line, '|', texts[0]); await press(p.locator('.reply').first()); await p.waitForFunction(() => document.querySelector('.replies.done')); continue } // the judge's; the round goes on after it
     round ||= [...cases, ...talks.map(t => ({ ...t, steps: [t.nodes[t.start]] }))].find(c => c.steps[0].replies.every(r => texts.includes(r[key])))
     if (!round) { say('unknown round', line); process.exit(1) }
     step++; const want = round.way?.[step], node = round.nodes && Object.values(round.nodes).find(q => q.replies.every(r => texts.includes(r[key])))

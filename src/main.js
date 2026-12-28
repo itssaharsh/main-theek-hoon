@@ -156,7 +156,7 @@ async function redoable(run, signal) { // an answer that was heard wrongly can b
   }
 }
 const here = more => ({ told: told.length, used: used.length, clashed, thrown, ...more })
-const play = (r, signal) => { clashed = letter = null; thrown = false; return redoable((off, back) => through(r, off, back), signal) }
+const play = (r, signal) => { clashed = letter = null; thrown = false; since = told.length; return redoable((off, back) => through(r, off, back), signal) }
 async function through(r, signal, back) {
   const live = hold(signal); if (back?.about) return duel(back.heard, r, signal, live, back)
   let { state, own, quoted } = back || { state: start(r), own: null, quoted: null }, joke // own: what you said aloud and will hear again; quoted: that, in her voice, asked for at once
@@ -202,6 +202,7 @@ const mine = b => b && URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c 
 const DEPTH = () => who === 'mummy' ? 5 : game.floor ? 4 : 3 // so many answers of one's own in a row
 async function duel(heard, r, signal, live, back) {
   const about = back?.about || { text: heard.said, en: heard.said }
+  if (!back && court?.rounds && !thrown && !heard.end) court.next = bench('twist', {}) // made while she sets her trap, thrown in after the next answer
   for (let n = back?.n || 1; ; n++) {
     if (back?.twist || !back && court?.rounds && !thrown && !heard.end && n === 2) { heard = await twist(r, { text: heard.said }, signal, live, { n, about, heard }, back) || heard; back = null }
     let { t, q } = back || {}
@@ -230,8 +231,9 @@ async function duel(heard, r, signal, live, back) {
 }
 
 // ---- the judge: from the second round on she throws something into it, and at the end of each round she gives marks
-let court = null, thrown = false // court: for this game, how many rounds are over and the best marks; null where she has no say. thrown: something has happened in this round
-const rule = (key, l) => { put('line', { ...l, judge: true }); return speak(voiceOf('judge', key, 'riya'), both(l)[0]) }
+let court = null, thrown = false, since = 0 // court: for this game, how many rounds are over and the best marks; null where she has no say. thrown: something has happened in this round; since: where this round begins in told
+const rule = (key, l, sound = voiceOf('judge', key, 'riya')) => { put('line', { ...l, judge: true }); return speak(sound, both(l)[0]) }
+const bench = (job, more) => fetch('api/judge', { method: 'POST', body: JSON.stringify({ job, who, floor: floors[game.floor].id, past: told.slice(job === 'marks' ? since : 0).slice(-12), ...more }) }).then(a => a.status === 200 ? a.json() : null).catch(() => null) // live, out of what was really said; null: a recorded line is there at once
 const stamp = text => { const s = $('stamp'); s.textContent = text; show('stamp', false); s.offsetWidth; show('stamp') } // read once, so that it lands anew
 const hers = r => { // what she may need in this round is there before it is needed
   if (!court) return []
@@ -241,24 +243,26 @@ const hers = r => { // what she may need in this round is there before it is nee
 const homeward = (r, about) => 'back-' + (!about && smalls[SMALL()]['back-' + r.id] ? r.id : 1 + again++ % 2) // back to the round; where her next question would hang in the air she names what it was about
 const spare = kind => pick(Object.keys(smalls.judge).filter(k => k.startsWith(kind)), kept.seen)
 async function twist(r, last, signal, live, more, back) { // gives back what was said of one's own to it, and nothing when a reply was tapped: then the round goes on where it was
-  const t = back?.twist || round(choice(twists, floors[game.floor].id, r.id, last.text + ' ' + (last.en || ''), kept.seen)?.id); thrown = true; if (!t) return
-  const q = { ...t.nodes.n1, key: 'n1' }
+  const b = !back && more.n && await live(soon(court.next, 60)), made = b && { id: 'mine', judge: b.mine.judge, nodes: { n1: { ...b.mine.ask, replies: b.mine.replies } }, own: { mine: b.mine, sealOf: b.sealOf }, sounds: b.voices.map(mine) }
+  const t = back?.twist || made || round(choice(twists, floors[game.floor].id, r.id, last.text + ' ' + (last.en || ''), kept.seen)?.id); thrown = true; if (!t) return
+  const q = { ...t.nodes.n1, key: t.own ? 'q' : 'n1' }
   if (!back) {
-    kept.seen[t.id] = (kept.seen[t.id] || 0) + 1; keep(); for (const c of clips(t)) load(voiceOf(t.id, c.key))
-    show('mic', false); noise('knock'); stamp(W.twist); await live(rule('ruko', smalls.judge.ruko)); await live(rule(t.id, t.judge)); show('stamp', false)
-    await live(say(t.id, 'n1', q))
+    if (!made) { kept.seen[t.id] = (kept.seen[t.id] || 0) + 1; keep(); for (const c of clips(t)) load(voiceOf(t.id, c.key)) }
+    show('mic', false); noise('knock'); stamp(W.twist); await live(speak(voiceOf('judge', 'ruko', 'riya'), W.twist)); await live(rule(t.id, t.judge, made?.sounds[0])); show('stamp', false)
+    if (made) { put('line', q); await live(speak(made.sounds[1], both(q)[0])) } else await live(say(t.id, 'n1', q))
   }
-  const at = here({ ...more, twist: t }), heard = await live(choose(t, q, signal, false, back)); if (heard.said) mark = at
-  told.push({ round: t.id, q: 'n1', ...(heard.said ? { said: heard.said, seal: heard.seal } : { pick: heard.pick }) })
+  const at = here({ ...more, twist: t }), heard = await live((letter = t.own || null, choose(t, q, signal, false, back))); letter = null; if (heard.said) mark = at
+  told.push({ round: t.id, q: q.key, ...(t.own && { own: t.own }), ...(heard.said ? { said: heard.said, seal: heard.seal } : { pick: heard.pick }) })
   if (heard.pick == null) return heard
-  await live(wait(420)); await live(say(t.id, 'n1-' + (heard.pick + 1), q.replies[heard.pick].react))
+  await live(wait(420)); if (!t.own) await live(say(t.id, 'n1-' + (heard.pick + 1), q.replies[heard.pick].react))
   const k = homeward(r, more.about); await live(say(SMALL(), k, small(k)))
 }
-const ruling = won => { if (court) court.now = court.spare[won] }
+const ruling = won => { if (court) { court.now = court.spare[won]; court.live = bench('marks', { won }) } } // asked while she still has the last word
 async function marks(live) { // the best of a game stand on the end card
-  const k = court.now, m = smalls.judge[k]; court.rounds++; kept.seen[k] = (kept.seen[k] || 0) + 1; keep(); if (!(court.best?.marks > m.marks)) court.best = m
+  const k = court.now; court.rounds++
   noise('knock'); if (!court.met) { court.met = true; await live(rule('intro', smalls.judge.intro)) }
-  stamp(m.marks + '/10'); await live(rule(k, m)); await live(wait(300))
+  const now = await live(soon(court.live, 700)), m = now || smalls.judge[k]; if (!now) { kept.seen[k] = (kept.seen[k] || 0) + 1; keep() } if (!(court.best?.marks > m.marks)) court.best = m
+  stamp(m.marks + '/10'); await live(rule(k, m, now ? mine(now.voice) : undefined)); await live(wait(300))
 }
 
 // ---- the way down
