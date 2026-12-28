@@ -10,6 +10,7 @@ import { clips, clip, quote, worded, filled, rest } from './lines.js'
 import { WORDS } from './words.js'
 import { HEART, MIRCHI } from './signs.js'
 import { unlock, load, only, soon, speak, hush, noise } from './voice.js'
+import { likely } from './ear.js'
 import { canHear, writesAlong, dictate, listen, enough } from './mic.js'
 
 const $ = id => document.getElementById(id)
@@ -86,25 +87,25 @@ for (const b of document.querySelectorAll('[data-who]')) b.onclick = () => { if 
 async function say(id, key, line) { put('line', line); await speak(voiceOf(id, key), both(line)[0]) }
 
 const whoHears = () => writesAlong() ? W.earBrowser : W.earSarvam
-// Words out of the microphone. The browser's own ear writes along; when there is none, or it gives nothing, Sarvam's ear listens at once, without a second tap. '' when nobody heard anything, null when the microphone gave no sound
-async function listened({ tell, onWords, signal }) {
-  tell('micSoon')
+// Words out of the microphone. The browser's own ear writes along; when there is none, or it fails, Sarvam's ear listens at once, without a second tap. '' when nobody heard anything (then the other ear has the next try), null when the microphone gave no sound
+async function listened({ tell, onWords, signal, question }) {
+  let beside = null; tell('micSoon')
   if (writesAlong()) {
-    const words = await dictate({ lang: kept.lang, signal, onOpen: () => tell('micOn'), onWords: t => { tell('micOn', 1); onWords(t) } })
-    if (words || signal.aborted) return words
-    tell('micSoon')
+    const { words, audio } = await dictate({ lang: kept.lang, signal, onOpen: () => tell('micOn'), onWords: t => { tell('micOn', 1); onWords(likely(t, question)) } })
+    if (signal.aborted || words?.length || words && !audio) return likely(words || [], question)
+    beside = audio; tell('micSoon')
   }
-  const audio = await listen({ signal, onLevel: v => tell('micOn', v) }); if (signal.aborted || audio === '') return ''; if (!audio) return null
+  const audio = beside || await listen({ signal, onLevel: v => tell('micOn', v) }); if (signal.aborted || audio === '') return ''; if (!audio) return null
   tell('micWait'); const form = new FormData(); form.set('audio', audio)
   const a = await soon(fetch('api/hear', { method: 'POST', body: form, signal }), 14000)
   if (a?.status === 413) return '' // hardly anything was recorded
   if (!a?.ok) throw new Error(a?.status)
-  return (await a.json()).heard
+  return likely([(await a.json()).heard], question)
 }
 // What was heard stands large on a slip before it counts. It goes by itself after two quiet seconds; one touch stops the clock, and then it can be said again or typed.
 let hurry = null // the second tap, while the slip waits
-async function spoken(form, signal) {
-  const mic = $('mic'), field = $('heard-words'); field.setAttribute('aria-label', W.heardIt); const clock = $('heard-clock'), fixing = on => { $('heard').classList.toggle('fixing', on); $('heard-fix').textContent = on ? W.send : W.typeIt; mic.disabled = on }
+async function spoken(form, signal, question) { // the answer; null: no microphone; false: the player goes back to the four replies
+  const mic = $('mic'), field = $('heard-words'); field.setAttribute('aria-label', W.heardIt); $('heard-x').setAttribute('aria-label', W.close); const clock = $('heard-clock'), fixing = on => { $('heard').classList.toggle('fixing', on); $('heard-fix').textContent = on ? W.send : W.typeIt; mic.disabled = on }
   const tell = (key, v = 0) => { mic.className = 'mic ' + { micSoon: 'thinking', micOn: 'on', micWait: 'thinking' }[key]; mic.style.setProperty('--v', v); $('mic-text').textContent = W[key]; $('mic-who').textContent = whoHears() }
   const fit = () => { field.style.height = 0; field.style.height = field.scrollHeight + 'px' }
   const write = (text, ms) => { if ($('heard').hidden) { show('heard'); fixing(false) } field.value = text; fit(); for (const a of clock.getAnimations()) a.cancel(); clock.animate([{ scale: '1 1' }, { scale: '0 1' }], { duration: ms, fill: 'forwards' }) }
@@ -116,20 +117,22 @@ async function spoken(form, signal) {
     const tapped = new Promise(ok => { $('heard-again').onclick = () => ok('again'); field.onfocus = () => ok('fix'); $('heard-fix').onclick = () => field.focus() })
     const heard = (async () => {
       let early
-      const text = await listened({ tell, signal: off.signal, onWords: t => { write(t, 2000); clearTimeout(early); early = setTimeout(() => { if (!off.signal.aborted) ask(t) }, 1000) } }).finally(() => clearTimeout(early))
+      const text = await listened({ tell, question, signal: off.signal, onWords: t => { write(t, 2000); clearTimeout(early); early = setTimeout(() => { if (!off.signal.aborted) ask(t) }, 1000) } }).finally(() => clearTimeout(early))
       if (off.signal.aborted || text == null) return null
-      if (!text) return { kind: 'nothing' }
+      if (!text) return ''
       const answer = ask(text); tell('micWait'); if ($('heard').hidden) { write(text, 1500); await Promise.race([wait(1500), new Promise(ok => { hurry = ok })]); hurry = null } // Sarvam's ear shows its words only now
       return off.signal.aborted ? null : think(answer)
     })()
     heard.catch(() => {})
     const r = await Promise.race([heard, tapped]); if (signal.aborted) return null
-    if (r !== 'again' && r !== 'fix') return r
+    if (r !== 'again' && r !== 'fix' && r !== '') return r
     stop(); for (const a of clock.getAnimations()) a.cancel()
-    if (r === 'fix') {
-      fixing(true); fit(); field.oninput = fit; const said = await new Promise(ok => { $('heard-again').onclick = () => ok(null); $('heard-fix').onclick = () => field.value.trim() ? ok(field.value.trim()) : field.focus(); field.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('heard-fix').click() } }; signal.addEventListener('abort', () => ok(null)) })
+    if (r !== 'again') {
+      if (r === '') { show('heard'); field.value = ''; speak(voiceOf(SMALL(), 3), small(3).say) } // never silence: she says so, and the field stands open
+      field.placeholder = r === '' ? W.nothing : ''; fixing(true); fit(); if (!field.value) field.style.height = '2.5em'; field.oninput = fit; const said = await new Promise(ok => { $('heard-again').onclick = () => ok(null); $('heard-x').onclick = () => ok(false); $('heard-fix').onclick = () => field.value.trim() ? ok(field.value.trim()) : field.focus(); field.onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('heard-fix').click() } }; signal.addEventListener('abort', () => ok(null)) })
       field.onkeydown = null; fixing(false); if (signal.aborted) return null
-      if (said) { field.blur(); tell('micWait'); return think(ask(said)) }
+      if (said === false) { hush(); return false }
+      if (said) { hush(); field.blur(); tell('micWait'); return think(ask(said)) }
     }
     show('heard', false)
   }
@@ -171,13 +174,13 @@ function choose(r, q, signal, last, now) { // shows the four replies, waits for 
       let heard = null
       try {
         const form = new FormData(); form.set('talk', JSON.stringify({ round: r.id, q: q.key, who, past: told.slice(-12), used: used.slice(-30), clash: clashed, last, ...(letter && { own: letter }) }))
-        heard = await spoken(form, over.signal); if (!over.signal.aborted) failed = 0
+        heard = await spoken(form, over.signal, both(q)[0]); if (!over.signal.aborted) failed = 0
       } catch (e) {
         if (over.signal.aborted) return
         return /^Not/.test(e.name) ? back(W.micNone) : e.message === '429' || ++failed > 1 ? closed() : back(W.micAgain) // Not...: the browser has no microphone for us
       }
       if (over.signal.aborted) return
-      if (!heard) return back(W.micNone)
+      if (!heard) return back(heard === false ? W.mic : W.micNone)
       back(heard.kind ? W.unclear : W.mic)
       if (heard?.pick != null) return take(order.indexOf(heard.pick), heard)
       if (heard?.trap || heard?.end) return free(heard)
@@ -411,7 +414,7 @@ function paper(show_, note) { // shut: only its title; ask: tell what happened; 
     if (say_.busy) return enough(); say_.busy = true; hush()
     const words = await listened({ signal: new AbortController().signal, tell: k => { say_.textContent = W[k] }, onWords: x => { t.value = wrote = x } }).catch(() => null)
     if (sheet !== 'ask') return
-    if (words) wrote = words; paper('ask', words ? '' : W.micNone)
+    if (words) wrote = words; paper('ask', words ? '' : words === '' ? W.nothing : W.micNone)
   }); say_.hidden = !canHear()
   row.append(say_, button('go', W.mineAsk, () => { if (wrote.trim()) tell(wrote); else t.focus() }))
   const n = p('note', note || ''); n.setAttribute('role', 'status'); box.replaceChildren(p('ask', W.mineSub(name)), ...(note ? [n] : []), t, row, p('fine', W.mineNote + (canHear() ? ' ' + whoHears() + '.' : '')))

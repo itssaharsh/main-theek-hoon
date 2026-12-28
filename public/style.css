@@ -113,6 +113,8 @@ header{view-transition-name:top}.paper{view-transition-name:paper}.panel{view-tr
 .slip{position:relative;overflow:hidden;padding:14px 16px 12px;border-radius:4px;background:linear-gradient(var(--paper),var(--paper-2));box-shadow:0 0 0 3px var(--marigold),0 18px 44px #000a;rotate:-.6deg}
 .slip textarea{display:block;width:100%;max-height:5em;padding:0;border:0;outline:0;background:none;color:var(--ink);font:400 29px/1.22 Kalam,cursive;resize:none;scrollbar-width:none}
 .slip i{position:absolute;inset:auto 0 0;height:5px;background:var(--marigold);transform-origin:0 0}.fixing .slip i{display:none}
+.heard .x{display:none}.fixing .x{position:absolute;z-index:1;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;color:var(--ink-2)}.fixing .slip{padding-right:52px}
+.slip textarea::placeholder{color:var(--ink-2);opacity:1}
 .fixing #heard-fix{background:var(--marigold);color:var(--ink);box-shadow:none}
 .heard.fixing{position:fixed;z-index:5;inset:calc(max(12px,env(safe-area-inset-top)) + 58px) var(--gap) auto;max-width:430px;margin-inline:auto;padding:12px;border-radius:14px;background:#120b08;box-shadow:0 0 0 100vmax #0b0705e0} /* above the keyboard */
 .skip{position:absolute;z-index:2;top:calc(max(12px,env(safe-area-inset-top)) + 52px);right:var(--gap);min-height:44px;padding:2px 16px 0;border-radius:12px;background:#0b1020b3;box-shadow:0 0 0 1px #fff1d640 inset;font-size:14px;font-weight:600}

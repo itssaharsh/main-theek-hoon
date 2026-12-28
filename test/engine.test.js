@@ -11,7 +11,7 @@ import { spend, afford, ever } from '../lib/limits.js'
 import { PRIVATE } from '../lib/mine.js'
 import { find, before, plain } from '../api/hear.js'
 import { alike } from '../lib/alike.js'
-import { ear, lift, clear, joined } from '../src/ear.js'
+import { ear, lift, clear, likely, joined } from '../src/ear.js'
 import { seconds, seal } from '../lib/sarvam.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
@@ -169,6 +169,14 @@ test('a voice that is not clearly louder than the room is not sent', () => {
   const said = (room, voice, n = 60) => Array.from({ length: n }, (_, i) => i > n / 6 && i < n / 1.8 ? voice * (0.6 + 0.4 * Math.sin(i)) : room)
   assert.ok(clear(said(0.002, 0.05))); assert.ok(clear(said(0, 0.001))); assert.ok(clear(said(0.01, 0.08)))
   assert.ok(!clear(said(0.01, 0.02))); assert.ok(!clear(said(0.01, 0.01))); assert.ok(!clear([0, 0])); assert.ok(!clear([]))
+  assert.ok(clear([...Array(70).fill(0.002), 0.03, 0.05, 0.05, 0.04, 0.03]), 'one short word'); assert.ok(!clear([...Array(70).fill(0.002), 0.3, 0.3]), 'a knock')
+})
+
+test('"ex" is understood, however the ear writes it', () => {
+  for (const x of ['x', 'X', 'Ex.', 'एक्स', 'aks']) assert.equal(likely([x]), 'ex')
+  assert.equal(likely(['next', 'x']), 'ex'); assert.equal(likely(['एक'], 'Yeh Baad Mein kaun hai?'), 'ex'); assert.equal(likely(['eggs'], 'Who is it?'), 'ex')
+  assert.equal(likely(['एक'], 'Kitne the?'), 'एक'); assert.equal(likely(['नहीं'], 'Kaun hai?'), 'नहीं'); assert.equal(likely([]), '')
+  assert.equal(likely(['मेरी एक्स का फोन था, और कुछ नहीं']), 'मेरी ex का फोन था, और कुछ नहीं'); assert.equal(likely(['I ate eggs'], 'Who cooked?'), 'I ate eggs')
 })
 
 test('the parts of the browser\'s ear are put together, also when a phone sends the same words again and again', () => {
