@@ -13,8 +13,8 @@ export function ear() { // called 20 times a second with the volume and the time
 // Was the voice clearly louder than the room, four times or more? Else a speech model writes whole sentences that nobody said.
 export const clear = levels => { const l = [...levels].sort((a, b) => a - b), at = p => l[Math.floor(p * (l.length - 1))]; return l.length > 0 && at(0.9) > 4 * at(0.15) }
 export function joined(parts) { // the browser's ear gives words in parts; some phones send the same words again in every new part, only longer
-  let out = ''
-  for (const p of parts.map(s => s.trim()).filter(Boolean)) out = p.startsWith(out) ? p : out.endsWith(p) ? out : out + ' ' + p
+  let out = ''; const first = t => t.split(' ', 1)[0]
+  for (const p of parts.map(s => s.trim()).filter(Boolean)) out = p.startsWith(out) || first(p) === first(out) && p.length >= out.length ? p : out.endsWith(p) ? out : out + ' ' + p
   return out
 }
 export function lift(x) { // x: the recording at 16 kHz. Gives back a WAV in which the voice is loud enough; null when there is no sound at all

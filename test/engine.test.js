@@ -174,6 +174,7 @@ test('a voice that is not clearly louder than the room is not sent', () => {
 test('the parts of the browser\'s ear are put together, also when a phone sends the same words again and again', () => {
   assert.equal(joined([' मैं सो', ' गया था']), 'मैं सो गया था')
   assert.equal(joined(['मैं', 'मैं सो', 'मैं सो गया था']), 'मैं सो गया था')
+  assert.equal(joined(['मैं सोना', 'मैं सो गया था']), 'मैं सो गया था', 'the later part has thought again')
   assert.equal(joined(['मैं सो गया था', 'गया था', '', ' ']), 'मैं सो गया था'); assert.equal(joined([]), '')
 })
 
