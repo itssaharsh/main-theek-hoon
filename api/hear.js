@@ -1,4 +1,4 @@
-// The player answered out loud: what was said, and what she makes of it.
+// The player answered out loud. With a recording: only what was said, so that the player sees it before it counts. With the words: what she makes of them.
 import { readFileSync } from 'node:fs'
 import { hear, seconds, speak, seal, sealed } from '../lib/sarvam.js'
 import { hearOut, aloud } from '../lib/live.js'
@@ -14,25 +14,34 @@ export function find(id, key, who, own) {
   const m = /^q(\d)(?:-(\d))?$/.exec(key), step = m && talk.steps[m[1] - 1]
   return step ? { ...step, ...step.asks?.[m[2] - 1] } : null
 }
+const open = o => o?.mine && sealed(JSON.stringify(o.mine), o.sealOf) ? o.mine : null // a question that was made for this player comes back with the seal it got; a forged one is none
+// One key seals the words of a player and the questions made for them. What could make an object of words goes out, so nobody can say or type a question and get a seal for it.
+export const plain = t => String(t || '').replace(/[<>{}[\]"\\]|\p{Cc}/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 300)
 // What was said before in this game comes back from the page: replies by their number, spoken words with the seal they got here.
 export const before = (past, who, own) => (Array.isArray(past) ? past.slice(-12) : []).flatMap(p => {
-  const q = p && find(p.round, String(p.q), who, own); if (!q) return []
+  const q = p && find(p.round, String(p.q), who, p.own ? open(p.own) : own); if (!q) return []
   if (typeof p.said === 'string' && p.said && sealed(p.said, p.seal)) return [{ question: q.say, said: p.said }]
   return q.replies[p.pick] ? [{ question: q.say, pick: q.replies[p.pick].text }] : []
 })
 
+async function listen(req, sound) { // 0.82 paise a second
+  const type = (sound.type || '').split(';')[0], no = status => new Response(null, { status })
+  if (!/^audio\/(webm|mp4|ogg|wav)$/.test(type)) return no(400)
+  if (sound.size < 800 || sound.size > 600_000) return no(413)
+  const audio = await sound.arrayBuffer()
+  if (!await spend('ear', [[visitor(req), 300], ['all', 1500]]) || !await afford(seconds(audio, type) * 0.82)) return no(429)
+  return hear(audio, type).then(t => Response.json({ heard: plain(t) }), e => { console.log(e.message); return no(502) })
+}
 export async function POST(req) {
   const form = await req.formData().catch(() => null), sound = form?.get('audio'); let talk = {}
+  if (sound?.size != null) return listen(req, sound)
   try { talk = JSON.parse(form.get('talk')) || {} } catch {}
-  const who = ['riya', 'kabir', 'mummy'].includes(talk.who) ? talk.who : 'riya', own = talk.own && sealed(JSON.stringify(talk.own.mine), talk.own.sealOf) ? talk.own.mine : null, q = find(talk.round, String(talk.q), who, own), tapped = talk.round === 'mine' && q?.replies[talk.tap]?.hi, type = (sound?.type || '').split(';')[0]
-  if (!q || !tapped && !/^audio\/(webm|mp4|ogg|wav)$/.test(type)) return new Response(null, { status: 400 })
-  if (!tapped && (sound.size < 800 || sound.size > 600_000)) return new Response(null, { status: 413 })
-  // hearing costs 0.82 paise a second, the language models 4 to 13, her voice 0.3 for a letter
-  const audio = tapped ? null : await sound.arrayBuffer(), past = before(talk.past, who, own)
-  if (!await spend('hear', [[visitor(req), 300], ['all', 1500]]) || !await afford((audio ? seconds(audio, type) * 0.82 : 0) + 8)) return new Response(null, { status: 429 })
+  const who = ['riya', 'kabir', 'mummy'].includes(talk.who) ? talk.who : 'riya', own = open(talk.own), q = find(talk.round, String(talk.q), who, own), said = talk.round === 'mine' && q?.replies[talk.tap]?.hi || plain(form?.get('words'))
+  if (!q || !said) return new Response(null, { status: 400 })
+  const past = before(talk.past, who, own) // the language models cost 4 to 13 paise, her voice 0.3 for a letter
+  if (!await spend('hear', [[visitor(req), 300], ['all', 1500]]) || !await afford(8)) return new Response(null, { status: 429 })
   try {
-    const said = tapped || (await hear(audio, type)).slice(0, 300); if (!said) return Response.json({ kind: 'nothing' })
-    const a = await hearOut({ who, question: q.say, replies: talk.round === 'mine' ? [] : q.replies, said, past, used: Array.isArray(talk.used) ? talk.used : [], clash: sealed(JSON.stringify(talk.clash?.pair), talk.clash?.seal) ? talk.clash.pair : null, last: talk.last === true }), line = aloud(a)
+    const a = await hearOut({ who, question: q.say, replies: talk.round === 'mine' ? [] : q.replies, said, past, used: Array.isArray(talk.used) ? talk.used : [], clash: talk.clash?.pair && sealed(JSON.stringify(talk.clash.pair), talk.clash.seal) ? talk.clash.pair : null, last: talk.last === true }), line = aloud(a)
     const voice = line && await afford(line.length * 0.3) ? await speak((who === 'mummy' ? '<whisper>' : '') + line, 0.95, 'hi', who).catch(e => console.log(e.message)) : null // without her voice the words stand on the screen
     return Response.json({ ...a, ...(a.clash && { clash: { pair: a.clash, seal: seal(JSON.stringify(a.clash)) } }), ...(a.kind ? {} : { said, seal: seal(said) }), ...(voice && { voice: voice.toString('base64') }) })
   } catch (e) { console.log(e.message); return new Response(null, { status: 502 }) }

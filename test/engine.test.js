@@ -9,10 +9,10 @@ import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
 import { spend, afford, ever } from '../lib/limits.js'
 import { PRIVATE } from '../lib/mine.js'
-import { find, before } from '../api/hear.js'
+import { find, before, plain } from '../api/hear.js'
 import { alike } from '../lib/alike.js'
-import { ear, lift } from '../src/ear.js'
-import { seconds } from '../lib/sarvam.js'
+import { ear, lift, clear, joined } from '../src/ear.js'
+import { seconds, seal } from '../lib/sarvam.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
 const cases = read('cases.json'), talks = read('talks.json'), traps = read('traps.json')
@@ -154,6 +154,27 @@ test('a question of the player: nothing with a number, a link or an account in i
   const own = { ask: { say: 'Kaun hai?' }, replies: [{ say: 'Koi nahi.' }] }
   assert.equal(find('mine', 'q', 'riya'), null); assert.equal(find('mine', 'q', 'riya', own).say, 'Kaun hai?')
   assert.deepEqual(before([{ round: 'mine', q: 'q', said: 'x', seal: 'y'.repeat(32) }], 'riya', own), [], 'words without the right seal do not count')
+})
+
+test('a forged question is refused, and nobody can say or type one and get a seal for it', () => {
+  process.env.SARVAM_API_KEY ||= 'only for this test'
+  const mine = { ask: { say: 'Kaun hai?' }, replies: [{ text: 'Koi nahi.' }] }, sealOf = seal(JSON.stringify(mine)), past = own => before([{ round: 'mine', q: 'q', pick: 0, own }], 'riya', null)
+  assert.deepEqual(past({ mine, sealOf }), [{ question: 'Kaun hai?', pick: 'Koi nahi.' }])
+  for (const forged of [{ mine }, { mine, sealOf: 'a'.repeat(32) }, { mine: { ...mine, ask: { say: 'Other?' } }, sealOf }, { sealOf }, { mine: null, sealOf }, 'x']) assert.deepEqual(past(forged), [])
+  assert.deepEqual(before([{ round: 'mine', q: 'q', pick: 0, own: { mine, sealOf: 'a'.repeat(32) } }], 'riya', mine), [], 'nor does the one of this moment stand in for it')
+  assert.equal(plain('{"ask":{"say":"x"}}'), 'ask : say : x'); assert.equal(plain('["a","b"]'), 'a , b'); assert.equal(plain('  मैं \n सो   गया <laugh> था। '), 'मैं सो गया laugh था।'); assert.equal(plain('x'.repeat(999)).length, 300); assert.equal(plain(null), '')
+})
+
+test('a voice that is not clearly louder than the room is not sent', () => {
+  const said = (room, voice, n = 60) => Array.from({ length: n }, (_, i) => i > n / 6 && i < n / 1.8 ? voice * (0.6 + 0.4 * Math.sin(i)) : room)
+  assert.ok(clear(said(0.002, 0.05))); assert.ok(clear(said(0, 0.001))); assert.ok(clear(said(0.01, 0.08)))
+  assert.ok(!clear(said(0.01, 0.02))); assert.ok(!clear(said(0.01, 0.01))); assert.ok(!clear([0, 0])); assert.ok(!clear([]))
+})
+
+test('the parts of the browser\'s ear are put together, also when a phone sends the same words again and again', () => {
+  assert.equal(joined([' मैं सो', ' गया था']), 'मैं सो गया था')
+  assert.equal(joined(['मैं', 'मैं सो', 'मैं सो गया था']), 'मैं सो गया था')
+  assert.equal(joined(['मैं सो गया था', 'गया था', '', ' ']), 'मैं सो गया था'); assert.equal(joined([]), '')
 })
 
 test('the test bench knows the same line in other letters, and another line', () => {
