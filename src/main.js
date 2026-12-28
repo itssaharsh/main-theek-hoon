@@ -294,7 +294,7 @@ async function descend(floor, lost) { // lost: the round that broke the last hea
     if (game.over) {
       tally('games', [floor + 1, was + 1, game.hearts])
       const mummy = falls() ? await visit() : null
-      refresh = () => card(end, mummy); return void walk(was, () => { refresh(); screen('end'); paper('shut') })
+      refresh = () => card(end, mummy); return void walk(was, () => { refresh(); screen('end'); paper('shut'); setTimeout(() => { if (sheet === 'shut' && document.body.dataset.screen === 'end') { paper('ask'); noise('knock', 0.5); $('paper').focus({ preventScroll: true }) } }, 2200) })
     }
     if (game.floor !== was) { await walk(was, () => { lookAt(was); show('door', false); screen('house') })?.finished; lookAt(game.floor); words(); noise('drop'); await wait(1900) }
   }
@@ -348,9 +348,9 @@ async function theirs(l) {
   } finally { letter = null; game = was; who = by; playing = false; words(); hearts(game.hearts); refresh?.() }
 }
 function paper(show_, note) { // shut: only its title; ask: tell what happened; done: make a link; sent: the link
-  sheet = show_; $('paper').hidden = !sheet; if (!sheet) return
+  sheet = show_; $('paper').hidden = !sheet; if (!sheet) return; $('paper').classList.toggle('open', sheet !== 'shut'); show('paper-x', sheet !== 'shut')
   const box = $('paper-in'), name = NAME[kept.who], button = (cls, text, on) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = on; return b }, p = (cls, text) => el('p', cls, text)
-  $('paper-title').textContent = W.mineTitle; $('paper-title').onclick = () => { if (sheet === 'shut') paper('ask') }; $('paper-title').setAttribute('aria-expanded', sheet !== 'shut'); $('paper-x').setAttribute('aria-label', W.close); $('paper-x').onclick = () => { hush(); paper(null) }
+  $('paper-title').textContent = W.mineTitle; $('paper-title').onclick = () => { if (sheet === 'shut') paper('ask') }; $('paper-title').setAttribute('aria-expanded', sheet !== 'shut'); $('paper-x').setAttribute('aria-label', W.close); $('paper-x').onclick = () => { hush(); paper('shut') }
   if (sheet === 'shut') return box.replaceChildren(p('', W.mineSub(name)))
   if (sheet === 'wait') return box.replaceChildren(p('', W.mineWait))
   if (sheet === 'done') return box.replaceChildren(...(note ? [p('note', note)] : []), ...(trap.mine.send ? [p('', W.mineSend), p('fine', W.mineRule), button('go', W.mineLink, link)] : [p('', W.mineOnly)]), button('soft', W.mineMore, () => { wrote = ''; paper('ask') }))
@@ -363,7 +363,7 @@ function paper(show_, note) { // shut: only its title; ask: tell what happened; 
     if (audio) tell('audio', audio); else paper('ask', W.micNone)
   }); say_.hidden = !canHear()
   row.append(say_, button('go', W.mineAsk, () => { if (wrote.trim()) tell('words', wrote); else t.focus() }))
-  const n = p('note', note || ''); n.setAttribute('role', 'status'); box.replaceChildren(...(note ? [n] : []), t, row, p('fine', W.mineNote))
+  const n = p('note', note || ''); n.setAttribute('role', 'status'); box.replaceChildren(p('ask', W.mineSub(name)), ...(note ? [n] : []), t, row, p('fine', W.mineNote))
   if (note === W.help) { const a = el('a', '', note); a.href = 'tel:14416'; n.replaceChildren(a) }
 }
 async function tell(kind, what) { // off it goes, and she asks it
