@@ -10,11 +10,11 @@ import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
 import { spend, afford, ever } from '../lib/limits.js'
 import { PRIVATE } from '../lib/mine.js'
-import { find, before } from '../api/hear.js'
+import { find, before, plain } from '../api/hear.js'
 import { POST as judge } from '../api/judge.js'
 import { alike } from '../lib/alike.js'
-import { ear, lift } from '../src/ear.js'
-import { seconds } from '../lib/sarvam.js'
+import { ear, lift, clear, joined } from '../src/ear.js'
+import { seconds, seal } from '../lib/sarvam.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
 const cases = read('cases.json'), talks = read('talks.json'), traps = read('traps.json'), twists = read('judge.json')
@@ -111,20 +111,6 @@ test('the judge: every curveball is written and spoken, and every round off the 
   for (const kind of ['won', 'lost']) assert.equal(Object.keys(small).filter(k => k.startsWith(kind)).length, 8)
   for (const [k, m] of Object.entries(small)) if (/^(won|lost)/.test(k)) assert.ok(m.marks >= 0 && m.marks <= 10 && words(m) <= 16 && m.en, k)
 })
-test('the live judge: only for words that were heard here, sealed only after the filter, and nothing that could be shared', async () => {
-  process.env.SARVAM_API_KEY ||= 'test'; const { seal, sealed } = await import('../lib/sarvam.js'), l = say => ({ hi: say, say, en: say }), was = globalThis.fetch
-  let made, fine, calls = 0; globalThis.fetch = async (url, o) => { calls++; const b = JSON.parse(o.body); return Response.json(b.messages ? { usage: {}, choices: [{ message: { content: b.max_tokens === 3 ? fine : JSON.stringify(made) } }] } : { audios: ['AAAA'] }) }
-  const post = (job, past, more) => judge(new Request('http://x', { method: 'POST', body: JSON.stringify({ job, who: 'riya', floor: 'tv', past, ...more }) })), said = [{ round: 'a2', q: 'q1', said: 'Traffic tha', seal: seal('Traffic tha') }]
-  try {
-    made = { judge: l('The road is empty and a cow walks there.'), ask: l('Kaunsa traffic?'), replies: [1, 2, 3, 4].map(() => l('Gaay thi.')), send: true }; fine = 'yes'
-    const a = await (await post('twist', said)).json(); assert.ok(sealed(JSON.stringify(a.mine), a.sealOf)); assert.ok(!('send' in a.mine)); assert.equal(a.voices.length, 2)
-    fine = 'no'; assert.equal((await post('twist', said)).status, 204, 'the filter said no'); fine = 'yes'
-    made.replies.pop(); assert.equal((await post('twist', said)).status, 204, 'three replies')
-    made = { marks: 3, ...l('‘Traffic tha’, sach mein?') }; assert.equal((await (await post('marks', said, { won: false })).json()).say, 'Teen. ‘Traffic tha’, sach mein?')
-    assert.equal((await post('marks', said, { won: true })).status, 204, 'three marks are not for somebody who got through'); made.hi = '‘Metro thi’, sach mein?'; assert.equal((await post('marks', said, { won: false })).status, 204, 'never said')
-    calls = 0; assert.equal((await post('twist', [{ ...said[0], said: 'Metro thi' }])).status, 400); assert.equal((await post('twist', [{ round: 'a2', q: 'q1', pick: 0 }])).status, 400); assert.equal(calls, 0)
-  } finally { globalThis.fetch = was }
-})
 test('a floor brings another round each time', () => {
   const seen = {}, got = []; for (let i = 0; i < 6; i++) { const r = pick(['a', 'b', 'c'], seen); got.push(r); seen[r] = (seen[r] || 0) + 1 }
   assert.equal(got.join(''), 'abcabc')
@@ -190,6 +176,28 @@ test('a question of the player: nothing with a number, a link or an account in i
   assert.deepEqual(before([{ round: 'mine', q: 'q', said: 'x', seal: 'y'.repeat(32) }], 'riya', own), [], 'words without the right seal do not count')
 })
 
+test('a forged question is refused, and nobody can say or type one and get a seal for it', () => {
+  process.env.SARVAM_API_KEY ||= 'only for this test'
+  const mine = { ask: { say: 'Kaun hai?' }, replies: [{ text: 'Koi nahi.' }] }, sealOf = seal(JSON.stringify(mine)), past = own => before([{ round: 'mine', q: 'q', pick: 0, own }], 'riya', null)
+  assert.deepEqual(past({ mine, sealOf }), [{ question: 'Kaun hai?', pick: 'Koi nahi.' }])
+  for (const forged of [{ mine }, { mine, sealOf: 'a'.repeat(32) }, { mine: { ...mine, ask: { say: 'Other?' } }, sealOf }, { sealOf }, { mine: null, sealOf }, 'x']) assert.deepEqual(past(forged), [])
+  assert.deepEqual(before([{ round: 'mine', q: 'q', pick: 0, own: { mine, sealOf: 'a'.repeat(32) } }], 'riya', mine), [], 'nor does the one of this moment stand in for it')
+  assert.equal(plain('{"ask":{"say":"x"}}'), 'ask : say : x'); assert.equal(plain('["a","b"]'), 'a , b'); assert.equal(plain('  मैं \n सो   गया <laugh> था। '), 'मैं सो गया laugh था।'); assert.equal(plain('x'.repeat(999)).length, 300); assert.equal(plain(null), '')
+})
+
+test('a voice that is not clearly louder than the room is not sent', () => {
+  const said = (room, voice, n = 60) => Array.from({ length: n }, (_, i) => i > n / 6 && i < n / 1.8 ? voice * (0.6 + 0.4 * Math.sin(i)) : room)
+  assert.ok(clear(said(0.002, 0.05))); assert.ok(clear(said(0, 0.001))); assert.ok(clear(said(0.01, 0.08)))
+  assert.ok(!clear(said(0.01, 0.02))); assert.ok(!clear(said(0.01, 0.01))); assert.ok(!clear([0, 0])); assert.ok(!clear([]))
+})
+
+test('the parts of the browser\'s ear are put together, also when a phone sends the same words again and again', () => {
+  assert.equal(joined([' मैं सो', ' गया था']), 'मैं सो गया था')
+  assert.equal(joined(['मैं', 'मैं सो', 'मैं सो गया था']), 'मैं सो गया था')
+  assert.equal(joined(['मैं सोना', 'मैं सो गया था']), 'मैं सो गया था', 'the later part has thought again')
+  assert.equal(joined(['मैं सो गया था', 'गया था', '', ' ']), 'मैं सो गया था'); assert.equal(joined([]), '')
+})
+
 test('the test bench knows the same line in other letters, and another line', () => {
   assert.equal(alike('<happy>दस के दस मैं? [LAUGH] मज़ाक है।', '10 के 10 मैं? मजाक है'), 1)
   assert.equal(alike('तन्वी की photo', 'Tanvi की photo'), 1)
@@ -216,4 +224,18 @@ test('a recording is lifted to the loudness of a voice, and only true silence is
 })
 test('every picture of a person that a floor promises is there, tall and wide', () => {
   for (const f of read('floors.json')) for (const [by, n] of Object.entries(f.figure || {})) for (let i = 1; i <= n; i++) for (const s of ['tall', 'wide']) assert.ok(existsSync(new URL('../public/floors/' + [f.id, by, i, s].join('-') + '.webp', import.meta.url)), [f.id, by, i, s].join('-'))
+})
+test('the live judge: only for words that were heard here, sealed only after the filter, and nothing that could be shared', async () => {
+  process.env.SARVAM_API_KEY ||= 'test'; const { seal, sealed } = await import('../lib/sarvam.js'), l = say => ({ hi: say, say, en: say }), was = globalThis.fetch, now = Date.now; Date.now = () => now() + 864e5 // tomorrow: the test of the limits has used up today
+  let made, fine, calls = 0; globalThis.fetch = async (url, o) => { calls++; const b = JSON.parse(o.body); return Response.json(b.messages ? { usage: {}, choices: [{ message: { content: b.max_tokens === 3 ? fine : JSON.stringify(made) } }] } : { audios: ['AAAA'] }) }
+  const post = (job, past, more) => judge(new Request('http://x', { method: 'POST', body: JSON.stringify({ job, who: 'riya', floor: 'tv', past, ...more }) })), said = [{ round: 'a2', q: 'q1', said: 'Traffic tha', seal: seal('Traffic tha') }]
+  try {
+    made = { judge: l('The road is empty and a cow walks there.'), ask: l('Kaunsa traffic?'), replies: [1, 2, 3, 4].map(() => l('Gaay thi.')), send: true }; fine = 'yes'
+    const a = await (await post('twist', said)).json(); assert.ok(sealed(JSON.stringify(a.mine), a.sealOf)); assert.ok(!('send' in a.mine)); assert.equal(a.voices.length, 2)
+    fine = 'no'; assert.equal((await post('twist', said)).status, 204, 'the filter said no'); fine = 'yes'
+    made.replies.pop(); assert.equal((await post('twist', said)).status, 204, 'three replies')
+    made = { marks: 3, ...l('‘Traffic tha’, sach mein?') }; assert.equal((await (await post('marks', said, { won: false })).json()).say, 'Teen. ‘Traffic tha’, sach mein?')
+    assert.equal((await post('marks', said, { won: true })).status, 204, 'three marks are not for somebody who got through'); made.hi = '‘Metro thi’, sach mein?'; assert.equal((await post('marks', said, { won: false })).status, 204, 'never said')
+    calls = 0; assert.equal((await post('twist', [{ ...said[0], said: 'Metro thi' }])).status, 400); assert.equal((await post('twist', [{ round: 'a2', q: 'q1', pick: 0 }])).status, 400); assert.equal(calls, 0)
+  } finally { globalThis.fetch = was; Date.now = now }
 })
