@@ -106,13 +106,13 @@ async function listened({ tell, onWords, signal, question }) {
 }
 // What was heard stands large on a slip before it counts. It goes by itself after two quiet seconds; one touch stops the clock, and then it can be said again or typed.
 let hurry = null // the second tap, while the slip waits
-async function spoken(form, signal, question, fresh) { // the answer; null: no microphone; false: the player goes back to the four replies
+async function spoken(form, signal, question) { // the answer; null: no microphone; false: the player goes back to the four replies
   const mic = $('mic'), field = $('heard-words'); field.setAttribute('aria-label', W.heardIt); $('heard-x').setAttribute('aria-label', W.close); const clock = $('heard-clock'), fixing = on => { $('heard').classList.toggle('fixing', on); $('heard-fix').textContent = on ? W.send : W.typeIt; mic.disabled = on }
   const tell = (key, v = 0) => { mic.className = 'mic ' + { micSoon: 'thinking', micOn: 'on', micWait: 'thinking' }[key]; mic.style.setProperty('--v', v); $('mic-text').textContent = W[key]; $('mic-who').textContent = whoHears() }
   const fit = () => { field.style.height = 0; field.style.height = field.scrollHeight + 'px' }
   const write = (text, ms) => { if ($('heard').hidden) { show('heard'); fixing(false) } field.value = text; fit(); for (const a of clock.getAnimations()) a.cancel(); clock.animate([{ scale: '1 1' }, { scale: '0 1' }], { duration: ms, fill: 'forwards' }) }
   let asked = null // the close reader begins while the slip still waits, so that nobody waits twice
-  const ask = (text, sure) => { if (asked?.text !== text) { asked?.off.abort(); const off = new AbortController(); asked = { text, off, answer: understood(form, text, off.signal) }; asked.answer.catch(() => {}) } if (sure && fresh) asked.more ||= written(form, text); return asked.answer } // her own lines cost a voice, so they are asked for once the words are sure
+  const ask = (text, sure) => { if (asked?.text !== text) { asked?.off.abort(); const off = new AbortController(); asked = { text, off, answer: understood(form, text, off.signal) }; asked.answer.catch(() => {}) } if (sure) asked.more ||= written(form, text); return asked.answer } // her own lines cost a voice, so they are asked for once the words are sure
   const think = async answer => { if (await Promise.race([answer.then(() => 1, () => 1), wait(250)])) return answer; const k = 'hmm-' + (1 + again++ % 2); speak(voiceOf(SMALL(), k), small(k).say); return answer }, whole = async answer => { const a = await think(answer); if (a && asked?.more) a.more = asked.more; return a } // she thinks aloud
   for (;;) {
     const off = new AbortController(), stop = () => { off.abort(); asked?.off.abort(); asked = null; hurry = null; hush() }; signal.addEventListener('abort', stop)
@@ -152,7 +152,7 @@ async function understood(form, text, signal) { // a phone on the move loses a c
 }
 
 function choose(r, q, signal, last, now) { // shows the four replies, waits for one, and knows how long it took; now: the microphone opens at once
-  const box = $('replies'), order = q.replies.map((_, i) => i), fresh = !last && !r.shut && deep < 2; box.className = 'replies'
+  const box = $('replies'), order = q.replies.map((_, i) => i); box.className = 'replies'
   for (let i = order.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]] } // the way through must not have a fixed place
   box.replaceChildren(...order.map((n, i) => { const b = el('button', 'reply'); b.style.setProperty('--i', i); b.append(el('span')); return draw(b, () => { b.firstChild.textContent = both(q.replies[n])[0] }) }))
   const mic = $('mic'); mic.hidden = deaf || !canHear() || !!r.shut; mic.disabled = false; mic.className = 'mic'; $('mic-text').textContent = W.mic; show('heard', false)
@@ -178,8 +178,8 @@ function choose(r, q, signal, last, now) { // shows the four replies, waits for 
       const back = (text = W.mic) => { busy = false; mic.style.setProperty('--v', 0); mic.className = 'mic'; $('mic-text').textContent = text; $('mic-who').textContent = whoHears(); show('heard', false) }
       let heard = null
       try {
-        const form = new FormData(); form.set('talk', JSON.stringify({ round: r.id, q: q.key, who, past: told.slice(-40), used: used.slice(-30), clash: clashed, last, live: fresh, ...((r.own || letter) && { own: r.own || letter }) }))
-        heard = await spoken(form, over.signal, both(q)[0], fresh); if (!over.signal.aborted) failed = 0
+        const form = new FormData(); form.set('talk', JSON.stringify({ round: r.id, q: q.key, who, past: told.slice(-40), used: used.slice(-30), clash: clashed, last, live: true, ...((r.own || letter) && { own: r.own || letter }) }))
+        heard = await spoken(form, over.signal, both(q)[0]); if (!over.signal.aborted) failed = 0
       } catch (e) {
         if (over.signal.aborted) return
         return /^Not/.test(e.name) ? back(W.micNone) : e.message === '429' || ++failed > 1 ? closed() : back(W.micAgain) // Not...: the browser has no microphone for us
@@ -195,7 +195,7 @@ function choose(r, q, signal, last, now) { // shows the four replies, waits for 
     if (now) mic.onclick()
   })
 }
-let again = 0, failed = 0, deaf = false, told = [], used = [], clashed = null, deep = 0 // deep: how many questions in a row she made up herself; told: all answers of this game; used: the traps she has set; clashed: two sentences of this round that do not fit together
+let again = 0, failed = 0, deaf = false, told = [], used = [], clashed = null // told: all answers of this game; used: the traps she has set; clashed: two sentences of this round that do not fit together
 const help = box => { const p = el('a', 'help'); p.href = 'tel:14416'; if (!box.querySelector('.help')) box.append(draw(p, () => { p.textContent = W.help })) } // somebody is really sad: the free helpline of the Government of India
 
 const slip = (l, note) => { const b = el('blockquote'); return draw(b, () => b.replaceChildren(both(l)[0], el('small', '', note()))) }
@@ -208,11 +208,11 @@ async function redoable(run, signal) { // an answer that was heard wrongly can b
     const off = new AbortController(), again = new Promise(ok => { $('redo').onclick = () => { off.abort(); hush(); ok(null) } }); signal?.addEventListener('abort', () => off.abort())
     const end = await Promise.race([run(off.signal, back), again]); show('redo', false)
     if (end) return end
-    back = mark; clashed = back.clashed; thrown = back.thrown; deep = back.deep; told.length = back.told; used.length = back.used; pose(back.t ? 2 : 1); show('stamp', false)
+    back = mark; clashed = back.clashed; thrown = back.thrown; told.length = back.told; used.length = back.used; pose(back.t ? 2 : 1); show('stamp', false)
   }
 }
-const here = more => ({ told: told.length, used: used.length, clashed, thrown, deep, ...more })
-const play = (r, signal) => { clashed = letter = null; thrown = false; deep = 0; since = told.length; return redoable((off, back) => through(r, off, back), signal) }
+const here = more => ({ told: told.length, used: used.length, clashed, thrown, ...more })
+const play = (r, signal) => { clashed = letter = null; thrown = false; since = told.length; return redoable((off, back) => through(r, off, back), signal) }
 async function through(r, signal, back) {
   const live = hold(signal); if (back?.about) return duel(back.heard, r, signal, live, back)
   let { state, own, quoted } = back || { state: start(r), own: null, quoted: null }, joke // own: what you said aloud and will hear again; quoted: that, in her voice, asked for at once
@@ -266,30 +266,35 @@ async function duel(heard, r, signal, live, back) {
     let { t, q } = back || {}
     if (!back) {
       clashed = heard.clash || clashed
-      const own = mine(heard.voice), { x, y } = heard
-      if (heard.end) {
-        const won = heard.end === 'won', k = 'end-' + heard.end + '-' + (1 + Math.floor(Math.random() * (who === 'mummy' ? 2 : 3))), l = small(k), pair = x && filled({ say: "'{y}'... aur ab, '{x}'.", en: "'{y}'... and now, '{x}'." }, x, y)
+      const own = mine(heard.voice), { x, y, more } = heard, left = () => LATE - performance.now() + more.at
+      const hers = async (l, i, k = ['shout', 'jab'][i]) => { put('line', l[k]); await speak(mine(l.voices[i]) || !l.voices.some(Boolean) && !i && voiceOf(SMALL(), 'hmm-2'), l[k].say) } // without a voice the words stand on the screen
+      const made = async () => { let l = await live(soon(more.got, Math.min(400, left()))); if (!l && left() > 0) { speak(voiceOf(SMALL(), 'hmm-2'), small('hmm-2').say); l = await live(soon(more.got, left())) } return l }
+      const recorded = async t => { const line = { say: rest(t.line), en: rest({ say: t.line.en }) }; put('line', x ? filled(t.line, x, y) : line); if (own) await live(speak(own, x.say)); if (line.say) await live(speak(voiceOf(t.id, 'line'), line.say)) }
+      if (heard.end) { // she takes up this last answer as well, before she counts together
+        const won = heard.end === 'won', k = 'end-' + heard.end + '-' + (1 + Math.floor(Math.random() * (who === 'mummy' ? 2 : 3))), l = small(k), pair = y && filled({ say: "'{y}'... aur ab, '{x}'.", en: "'{y}'... and now, '{x}'." }, x, y)
         show('mic', false); ruling(won)
-        if (pair) { put('line', pair); $('replies').replaceChildren(...[y, x].map(l => slip(l, () => W.said))); await live(speak(own, both(pair)[0])) }
+        if (pair) { put('line', pair); $('replies').replaceChildren(...[y, x].map(l => slip(l, () => W.said))); await live(speak(own, both(pair)[0])) } else {
+          pose(2); const l = more && await made()
+          if (l) { await live(hers(l, 0)); await live(hers(l, 1)); if (!l.heat) return { won: true, calm: true, joke: l.jab, about, who, round: r.id } } else if (heard.trap) await recorded(round(heard.trap))
+        }
         await live(say(SMALL(), k, l)); return { won, joke: pair || l, about, who, round: r.id }
       }
-      t = round(heard.bomb || heard.trap); q = { ...t.nodes.n1, key: 'n1' }; const twice = used.includes(t.id), { more } = heard, left = () => LATE - performance.now() + more.at; let l = null
-      const hers = async (l, i, k = ['shout', 'jab'][i]) => { put('line', l[k]); await speak(mine(l.voices[i]) || !l.voices.some(Boolean) && !i && voiceOf(SMALL(), 'hmm-2'), l[k].say) } // without a voice the words stand on the screen
+      t = round(heard.bomb || heard.trap); q = { ...t.nodes.n1, key: 'n1' }; const twice = used.includes(t.id); let l = null
       pose(2); used.push(t.id); for (const c of clips(t)) load(voiceOf(t.id, c.key))
       if (heard.bomb) { // a moment of silence, then she explodes; the second time in one game it is worse. After the last answer only the four replies are left
         t = { ...t, shut: n >= DEPTH() }; const v = booms[t.id] = 3 - (booms[t.id] || 1 + Math.floor(Math.random() * 2))
         await live(wait(600)); navigator.vibrate?.([90, 50, 160]); if (twice) { l = more && await live(soon(more.got, left())); if (l) await live(hers(l, 0)); else await live(say(SMALL(), 'phir', small('phir'))) }
         if (!l) await live(say(t.id, 'bang-' + v, t.bang[v - 1])); l ||= more && await live(soon(more.got, 1200)); if (l?.heat) await live(hers(l, 1)); else await live(wait(350))
       } else {
-        if (more) { l = await live(soon(more.got, Math.min(400, left()))); if (!l && left() > 0) { speak(voiceOf(SMALL(), 'hmm-2'), small('hmm-2').say); l = await live(soon(more.got, left())) } }
+        if (more) l = await made()
         if (l) { await live(hers(l, 0)); await live(hers(l, 1)); if (!l.heat) return { won: true, calm: true, joke: l.jab, about, who, round: r.id } } // no game with somebody who is really down
-        else { const line = { say: rest(t.line), en: rest({ say: t.line.en }) }; put('line', x ? filled(t.line, x, y) : line); if (own) await live(speak(own, x.say)); if (line.say) await live(speak(voiceOf(t.id, 'line'), line.say)) }
+        else await recorded(t)
       }
       if (l?.own) { // her own question; the replies to it are always the same few, and what she says to those is recorded
-        if (heard.trap) used.pop(); deep++; t = { id: 'mine', own: l.own }
+        if (heard.trap) used.pop(); t = { id: 'mine', own: l.own }
         q = { ...l.own.mine.ask, key: 'q', replies: l.own.mine.replies.map(a => { const [id, k] = a.at, { react, outcome } = round(id).nodes.n1.replies[k - 1]; load(voiceOf(id, 'n1-' + k)); return { ...a, react, outcome } }) }
         put('line', q); await live(speak(mine(l.voices[2]), q.say))
-      } else { deep = 0; await live(say(t.id, 'n1', q)) }
+      } else await live(say(t.id, 'n1', q))
     }
     const at = here({ t, q, n, about }); heard = await live(choose(t, q, signal, n + 1 === DEPTH(), back)); back = null; if (heard.said) mark = at
     told.push({ round: t.id, q: q.key, ...(t.own && { own: t.own }), ...(heard.said ? { said: heard.said, seal: heard.seal } : { pick: heard.pick }) })
@@ -452,7 +457,7 @@ let letter = null, sheet = null, wrote = '', trap = null // the player's own que
 async function theirs(l) {
   if (playing) return; playing = true; hush(); const was = game, by = who
   try {
-    letter = { mine: l.mine, sealOf: l.sealOf }; who = l.mine.who; game = { ...begin(1), floor: 1 }; told = []; used = []; clashed = null; deep = 0; deaf = false; await light(1)
+    letter = { mine: l.mine, sealOf: l.sealOf }; who = l.mine.who; game = { ...begin(1), floor: 1 }; told = []; used = []; clashed = null; deaf = false; await light(1)
     const q = { key: 'q', ...l.mine.ask, replies: l.mine.replies }, r = { id: 'mine' }, hmm = small('hmm-1')
     const end = await redoable(async (signal, back) => {
       const live = hold(signal); if (back?.t) return duel(null, r, signal, live, back)

@@ -39,6 +39,7 @@ async function written(req, t, talk) {
   const no = new Response(null, { status: 204 }), plainly = alone(t); if (plainly.pick >= 0 || plainly.kind || !await afford(req, PRICE.lines)) return no
   const past = Array.isArray(talk.past) ? talk.past.slice(-40) : [], shouted = [...t.used.flatMap(id => bombs.find(b => b.id === id)?.bang.map(l => l.say) || []), ...past.flatMap(p => open(p?.own)?.shouted || [])].slice(-8)
   const l = await lines({ who: t.who, entered: [...before(past, t.who, open(talk.own), 40), { question: t.question, said: t.said }], shouted }).catch(e => console.log(e.message)); if (!l) return no
+  if (t.last) l.ask = null // she counts together now
   const boom = plainly.bomb, low = t.who === 'mummy' ? '<whisper>' : '', say = [boom && !t.used.includes(boom) ? '' : (l.heat ? '<shout>' : low) + l.shout.hi, low + l.jab.hi, l.ask ? low + l.ask.hi : ''] // a first explosion is recorded
   const paid = await spend('voices', [[visitor(req), 8]]) && await afford(req, say.join('').length * PRICE.letter) // above that her lines stand on the screen
   const voices = await Promise.all(say.map(s => paid && s ? speak(s, 1, 'hi', t.who).then(b => b.toString('base64')).catch(e => console.log(e.message)) : null))
@@ -58,7 +59,7 @@ export async function POST(req) {
   if (form.get('lines')) return written(req, t, talk)
   const paid = await afford(req, PRICE.answer)
   try {
-    const a = paid ? await hearOut(t).catch(e => { console.log(e.message); return alone(t) }) : alone(t), line = a.y || a.end ? aloud(a) : ''
+    const a = paid ? await hearOut(t).catch(e => { console.log(e.message); return alone(t) }) : alone(t), line = a.y ? aloud(a) : ''
     const voice = paid && line && await voiced(line, 0.95)
     return Response.json({ ...a, ...(a.clash && { clash: { pair: a.clash, seal: seal(JSON.stringify(a.clash)) } }), ...(a.kind ? {} : { said, seal: seal(said) }), ...(voice && { voice: voice.toString('base64') }) })
   } catch (e) { console.log(e.message); return new Response(null, { status: 502 }) }

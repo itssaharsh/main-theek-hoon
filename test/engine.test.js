@@ -162,7 +162,9 @@ test('without a model she still explodes, still asks, and still hears real distr
   const { alone } = await import('../lib/live.js'), t = (who, said, more) => alone({ who, said, replies: [], used: [], ...more })
   for (const [who, said, id] of [['riya', 'meri ex', 'b-ex'], ['kabir', 'mujhe breakup chahiye', 'b-breakup'], ['riya', 'थोड़ी मोटी लग रही हो', 'b-looks'], ['riya', 'यार मैं भूल गया', 'b-forgot'], ['riya', 'relax yaar', 'b-calm'], ['mummy', 'ek ladki ke saath tha', 'm92'], ['kabir', 'tumse pyaar nahi hai', 'b-nolove']]) assert.equal(t(who, said).bomb, id, said)
   for (const said of ['main kabhi nahi bhool ga tha', 'office mein tha', 'drama dekh raha tha', 'मैंने झूठ नहीं बोला']) assert.ok(t('riya', said).trap, said)
-  assert.equal(t('riya', 'jeene ka mann nahi karta').kind, 'sad'); assert.deepEqual(t('riya', 'office mein tha', { last: true }), { end: 'won' })
+  assert.equal(t('riya', 'jeene ka mann nahi karta').kind, 'sad'); const over = t('riya', 'office mein tha', { last: true }); assert.equal(over.end, 'won'); assert.equal(over.trap, 'u-meri-jagah')
+  for (const [who, said, id] of [['riya', 'घर पे ही था', 'u-best-friend'], ['kabir', 'dost ke saath thi', 'u-best-friend'], ['riya', 'match देख रहा था', 't-kis-number-pe'], ['riya', 'boss ने रोक लिया', 'u-meri-jagah'], ['riya', 'pata nahi', 't-pata-nahi'], ['kabir', 'कल बताती हूँ', 't-baad-mein'], ['riya', 'तुम सबसे सुंदर हो', 't-meetha'], ['riya', 'naya phone lunga', 't-plan'], ['riya', 'tum hi batao?', 't-ulta-sawaal'], ['riya', 'मैंने नहीं किया', 't-inkaar'],
+    ['mummy', 'हाँ Mummy, खा लिया', 'm11'], ['mummy', 'दोस्त के साथ था', 'm19'], ['mummy', 'sab theek hai', 'm25'], ['mummy', 'party में था', 'm30']]) assert.equal(t(who, said).trap, id, said)
   for (const who of ['riya', 'mummy']) for (let i = 0; i < 40; i++) { const a = t(who, 'main ghar pe tha', { used: traps.slice(0, i).map(x => x.id) }); assert.equal(/^m/.test(a.trap), who === 'mummy'); assert.ok(a.x.say) }
 })
 
