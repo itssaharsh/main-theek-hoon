@@ -7,12 +7,14 @@ const canRecord = () => Boolean(navigator.mediaDevices?.getUserMedia && window.M
 export const canHear = () => Boolean(Ear) || canRecord()
 const QUIET = 1800, LONGEST = 15000, PAUSE = 2000, NOTHING = 8000
 let stop = null, given = Promise.resolve() // given: the microphone is back
-let dead = !Ear || new URLSearchParams(location.search).get('ear') === 'saaras', skip = false, misses = 0
+const PHONE = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)
+const PHONE_SAARAS_FIRST = false // true: on a phone Sarvam listens from the start
+let dead = !Ear || PHONE && PHONE_SAARAS_FIRST && canRecord() || new URLSearchParams(location.search).get('ear') === 'saaras', skip = false, misses = 0
 export const enough = () => stop?.() // the second tap
 export const writesAlong = () => !dead && !skip // when it heard nothing, Sarvam listens the next time; after an error, or nothing three times in a row, from then on
 
 // The browser's ear often gives nothing for one single word. On a computer a recording runs beside it and takes its place then; a phone cannot do both.
-const TOGETHER = canRecord() && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent))
+const TOGETHER = canRecord() && !PHONE
 export async function dictate(how) { // words: the guesses, best first; none when this ear heard nothing; null when it does not work here. audio: the recording made beside it, only when there are no words
   await given; if (how.signal.aborted) return { words: [] }; session('play-and-record')
   const off = new AbortController(); how.signal.addEventListener('abort', () => off.abort()); let some = false

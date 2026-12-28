@@ -1,6 +1,7 @@
 import cases from '../data/cases.json'
 import talks from '../data/talks.json'
 import traps from '../data/traps.json'
+import bombs from '../data/bombs.json'
 import floors from '../data/floors.json'
 import forms from '../data/kabir.json'
 import smalls from '../data/small.json'
@@ -19,7 +20,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms))
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
 const url = new URLSearchParams(location.search)
 const asks = floor => floors[floor].who || kept.who
-const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id) || traps.find(t => t.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
+const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id) || traps.find(t => t.id === id) || bombs.find(b => b.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
 const PIC = '.webp?6' // raise the number whenever a picture changes: a phone keeps the old one for a day, and then the room would jump
 const SLOW = 4500 // she notices when an answer takes longer than this
 const LOWEST = floors.length - 1
@@ -150,7 +151,7 @@ function choose(r, q, signal, last, now) { // shows the four replies, waits for 
   const box = $('replies'), order = [0, 1, 2, 3]; box.className = 'replies'
   for (let i = 3; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]] } // the way through must not have a fixed place
   box.replaceChildren(...order.map((n, i) => { const b = el('button', 'reply'); b.style.setProperty('--i', i); b.append(el('span')); return draw(b, () => { b.firstChild.textContent = both(q.replies[n])[0] }) }))
-  const mic = $('mic'); mic.hidden = deaf || !canHear(); mic.disabled = false; mic.className = 'mic'; $('mic-text').textContent = W.mic; show('heard', false)
+  const mic = $('mic'); mic.hidden = deaf || !canHear() || !!r.shut; mic.disabled = false; mic.className = 'mic'; $('mic-text').textContent = W.mic; show('heard', false)
   return new Promise(done => {
     const over = new AbortController(); let slow = null, busy = false
     const ask = () => { if (!over.signal.aborted) put('line', q) }
@@ -183,7 +184,7 @@ function choose(r, q, signal, last, now) { // shows the four replies, waits for 
       if (!heard) return back(heard === false ? W.mic : W.micNone)
       back(heard.kind ? W.unclear : W.mic)
       if (heard?.pick != null) return take(order.indexOf(heard.pick), heard)
-      if (heard?.trap || heard?.end) return free(heard)
+      if (heard?.trap || heard?.bomb || heard?.end) return free(heard)
       const n = heard?.kind === 'sad' || heard?.kind === 'rude' ? heard.kind : 3 // 3: she heard nothing
       await say(SMALL(), n, small(n)); if (n === 'sad') return help(box); ask()
     }
@@ -245,6 +246,7 @@ async function through(r, signal, back) {
 
 // The player said something of their own. She makes a trap of it, of the answer to that another one, and so on; then she counts together what was said.
 const mine = b => b && URL.createObjectURL(new Blob([Uint8Array.from(atob(b), c => c.charCodeAt(0))], { type: 'audio/mpeg' }))
+const booms = {} // which of her two explosions was the last one
 const DEPTH = () => who === 'mummy' ? 5 : game.floor ? 4 : 3 // so many answers of one's own in a row
 async function duel(heard, r, signal, live, back) {
   const about = back?.about || { text: heard.said, en: heard.said }
@@ -259,9 +261,16 @@ async function duel(heard, r, signal, live, back) {
         if (pair) { put('line', pair); $('replies').replaceChildren(...[y, x].map(l => slip(l, () => W.said))); await live(speak(own, both(pair)[0])) }
         await live(say(SMALL(), k, l)); return { won, joke: pair || l, about, who, round: r.id }
       }
-      t = round(heard.trap); q = { ...t.nodes.n1, key: 'n1' }; const l = x ? filled(t.line, x, y) : { say: rest(t.line), en: rest({ say: t.line.en }) }
+      t = round(heard.bomb || heard.trap); q = { ...t.nodes.n1, key: 'n1' }; const twice = used.includes(t.id)
       pose(2); used.push(t.id); for (const c of clips(t)) load(voiceOf(t.id, c.key))
-      put('line', l); if (own) await live(speak(own, x.say)); if (rest(t.line)) await live(speak(voiceOf(t.id, 'line'), rest(t.line)))
+      if (heard.bomb) { // a moment of silence, then she explodes; the second time in one game it is worse. After the last answer only the four replies are left
+        t = { ...t, shut: n >= DEPTH() }; const v = booms[t.id] = 3 - (booms[t.id] || 1 + Math.floor(Math.random() * 2))
+        await live(wait(600)); navigator.vibrate?.([90, 50, 160]); if (twice) await live(say(SMALL(), 'phir', small('phir')))
+        if (!twice || !own) await live(say(t.id, 'bang-' + v, t.bang[v - 1])); if (own) { put('line', heard.react); await live(speak(own, heard.react.say)) } else await live(wait(350))
+      } else {
+        const r = heard.react, more = { say: rest(t.line), en: rest({ say: t.line.en }) }
+        put('line', r || (x ? filled(t.line, x, y) : more)); if (own) await live(speak(own, (r || x).say)); if (more.say && !r) await live(speak(voiceOf(t.id, 'line'), more.say))
+      }
       await live(say(t.id, 'n1', q))
     }
     const at = here({ t, q, n, about }); heard = await live(choose(t, q, signal, n + 1 === DEPTH(), back)); back = null; if (heard.said) mark = at
@@ -392,7 +401,7 @@ async function theirs(l) {
       const at = here(); let heard = await live(choose(r, q, signal, false, back)); if (heard.said) mark = at
       if (heard.pick != null) { // a tapped reply is an answer too: she makes a trap of it
         const form = new FormData(); form.set('talk', JSON.stringify({ round: 'mine', q: 'q', tap: heard.pick, who, past: [], used, own: letter })); speak(voiceOf(SMALL(), 'hmm-1'), hmm.say)
-        const a = await live(soon(fetch('api/hear', { method: 'POST', body: form }).catch(() => null), 14000)); heard = { end: 'won', said: both(q.replies[heard.pick])[0], ...(a?.ok && await a.json()) }; if (heard.trap) delete heard.end // when nothing comes back, nobody loses
+        const a = await live(soon(fetch('api/hear', { method: 'POST', body: form }).catch(() => null), 14000)); heard = { end: 'won', said: both(q.replies[heard.pick])[0], ...(a?.ok && await a.json()) }; if (heard.trap || heard.bomb) delete heard.end // when nothing comes back, nobody loses
       }
       told.push({ round: 'mine', q: 'q', said: heard.said, seal: heard.seal })
       return duel(heard, r, signal, live)

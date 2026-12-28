@@ -6,7 +6,7 @@ import { spend, visitor, afford } from '../lib/limits.js'
 import { worded } from '../src/lines.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
-const rounds = ['cases', 'talks', 'traps'].flatMap(f => read(f + '.json')), kabir = read('kabir.json')
+const rounds = ['cases', 'talks', 'traps', 'bombs'].flatMap(f => read(f + '.json')), kabir = read('kabir.json')
 export function find(id, key, who, own) {
   if (id === 'mine') return own ? { say: own.ask.say, replies: own.replies } : null // the player's own trap, see api/mine.js
   const found = rounds.find(r => r.id === id); if (!found) return null
@@ -40,9 +40,11 @@ export async function POST(req) {
   if (!q || !said) return new Response(null, { status: 400 })
   const past = before(talk.past, who, own) // the language models cost 4 to 13 paise, her voice 0.3 for a letter
   if (!await spend('hear', [[visitor(req), 300], ['all', 1500]]) || !await afford(8)) return new Response(null, { status: 429 })
+  const voiced = (text, pace) => afford(text.length * 0.3).then(ok => ok ? speak((who === 'mummy' ? '<whisper>' : '') + text, pace, 'hi', who) : null).catch(e => console.log(e.message)) // without her voice the words stand on the screen
   try {
-    const a = await hearOut({ who, question: q.say, replies: talk.round === 'mine' ? [] : q.replies, said, past, used: Array.isArray(talk.used) ? talk.used : [], clash: talk.clash?.pair && sealed(JSON.stringify(talk.clash.pair), talk.clash.seal) ? talk.clash.pair : null, last: talk.last === true }), line = aloud(a)
-    const voice = line && await afford(line.length * 0.3) ? await speak((who === 'mummy' ? '<whisper>' : '') + line, 0.95, 'hi', who).catch(e => console.log(e.message)) : null // without her voice the words stand on the screen
+    const { sound, ...a } = await hearOut({ who, speak: text => voiced(text, 1), question: q.say, replies: talk.round === 'mine' ? [] : q.replies, said, past, used: Array.isArray(talk.used) ? talk.used : [], clash: talk.clash?.pair && sealed(JSON.stringify(talk.clash.pair), talk.clash.seal) ? talk.clash.pair : null, last: talk.last === true }), line = aloud(a)
+    if (!sound) delete a.react // not spoken: her recorded line
+    const voice = sound || line && await voiced(line, 0.95)
     return Response.json({ ...a, ...(a.clash && { clash: { pair: a.clash, seal: seal(JSON.stringify(a.clash)) } }), ...(a.kind ? {} : { said, seal: seal(said) }), ...(voice && { voice: voice.toString('base64') }) })
   } catch (e) { console.log(e.message); return new Response(null, { status: 502 }) }
 }

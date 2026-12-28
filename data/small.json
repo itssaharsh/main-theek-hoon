@@ -91,6 +91,10 @@
   "hmm-2": {
    "say": "Hmm... achha...",
    "en": "Hmm... okay..."
+  },
+  "phir": {
+   "say": "PHIR SE?! Ek baar kam tha?!",
+   "en": "AGAIN?! Was once not enough?!"
   }
  },
  "kabir": {
@@ -192,6 +196,10 @@
   "hmm-2": {
    "say": "Hmm... achha...",
    "en": "Hmm... okay..."
+  },
+  "phir": {
+   "say": "PHIR SE?! Paani do mujhe!",
+   "en": "AGAIN?! Give me some water!"
   }
  }
 }
