@@ -58,7 +58,7 @@ export async function listen(how) { // a recording; null when it was called off;
   try { return await record(how) } finally { session('playback') }
 }
 async function record({ onLevel, signal, beside }) {
-  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } })
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }) // she is silent by now; the echo filter only swallows the first word after her line
   try { return signal?.aborted ? null : await take(stream, onLevel, signal, beside) } finally { stream.getTracks().forEach(t => t.stop()) } // aborted: a reply was tapped while the phone was asking for permission
 }
 async function take(stream, onLevel, signal, beside) {
