@@ -227,12 +227,12 @@ test('every picture of a person that a floor promises is there, tall and wide', 
 })
 test('the live judge: only for words that were heard here, sealed only after the filter, and nothing that could be shared', async () => {
   process.env.SARVAM_API_KEY ||= 'test'; const { seal, sealed } = await import('../lib/sarvam.js'), l = say => ({ hi: say, say, en: say }), was = globalThis.fetch, now = Date.now; Date.now = () => now() + 864e5 // tomorrow: the test of the limits has used up today
-  let made, fine, calls = 0; globalThis.fetch = async (url, o) => { calls++; const b = JSON.parse(o.body); return Response.json(b.messages ? { usage: {}, choices: [{ message: { content: b.max_tokens === 3 ? fine : JSON.stringify(made) } }] } : { audios: ['AAAA'] }) }
+  let made, fine, hit = 3, calls = 0; globalThis.fetch = async (url, o) => { calls++; const b = JSON.parse(o.body); return Response.json(b.messages ? { usage: {}, choices: [{ message: { content: b.max_tokens === 3 ? fine : JSON.stringify(b.max_tokens === 120 ? { hit, clear: 3 } : made) } }] } : { audios: ['AAAA'] }) }
   const post = (job, past, more) => judge(new Request('http://x', { method: 'POST', body: JSON.stringify({ job, who: 'riya', floor: 'tv', past, ...more }) })), said = [{ round: 'a2', q: 'q1', said: 'Traffic tha', seal: seal('Traffic tha') }]
   try {
     made = { judge: l('The road is empty and a cow walks there.'), ask: l('Kaunsa traffic?'), replies: [1, 2, 3, 4].map(() => l('Gaay thi.')), send: true }; fine = 'yes'
     const a = await (await post('twist', said)).json(); assert.ok(sealed(JSON.stringify(a.mine), a.sealOf)); assert.ok(!('send' in a.mine)); assert.equal(a.voices.length, 2)
-    fine = 'no'; assert.equal((await post('twist', said)).status, 204, 'the filter said no'); fine = 'yes'
+    fine = 'no'; assert.equal((await post('twist', said)).status, 204, 'the filter said no'); fine = 'yes'; hit = 2; assert.equal((await post('twist', said)).status, 204, 'it does not catch the player'); hit = 3
     made.replies.pop(); assert.equal((await post('twist', said)).status, 204, 'three replies')
     made = { marks: 3, ...l('‘Traffic tha’, sach mein?') }; assert.equal((await (await post('marks', said, { won: false })).json()).say, 'Teen. ‘Traffic tha’, sach mein?')
     assert.equal((await post('marks', said, { won: true })).status, 204, 'three marks are not for somebody who got through'); made.hi = '‘Metro thi’, sach mein?'; assert.equal((await post('marks', said, { won: false })).status, 204, 'never said')
