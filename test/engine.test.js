@@ -7,7 +7,7 @@ import { clips, worded, filled, rest } from '../src/lines.js'
 import { cut, aloud } from '../lib/live.js'
 import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
-import { spend, afford, ever } from '../lib/limits.js'
+import { spend, afford, ever, pot, POTS } from '../lib/limits.js'
 import { PRIVATE } from '../lib/mine.js'
 import { find, before, plain } from '../api/hear.js'
 import { alike } from '../lib/alike.js'
@@ -139,6 +139,14 @@ test('a question that names a thing needs that thing in the answer', async () =>
   assert.equal(traps.filter(t => t.keep).length, 7); assert.ok(traps.filter(t => t.keep).every(t => rest(t.line)))
 })
 
+test('without a model she still explodes, still asks, and still hears real distress', async () => {
+  const { alone } = await import('../lib/live.js'), t = (who, said, more) => alone({ who, said, replies: [], used: [], ...more })
+  for (const [who, said, id] of [['riya', 'meri ex', 'b-ex'], ['kabir', 'mujhe breakup chahiye', 'b-breakup'], ['riya', 'थोड़ी मोटी लग रही हो', 'b-looks'], ['riya', 'यार मैं भूल गया', 'b-forgot'], ['riya', 'relax yaar', 'b-calm'], ['mummy', 'ek ladki ke saath tha', 'm92'], ['kabir', 'tumse pyaar nahi hai', 'b-nolove']]) assert.equal(t(who, said).bomb, id, said)
+  for (const said of ['main kabhi nahi bhool ga tha', 'office mein tha', 'drama dekh raha tha', 'मैंने झूठ नहीं बोला']) assert.ok(t('riya', said).trap, said)
+  assert.equal(t('riya', 'jeene ka mann nahi karta').kind, 'sad'); assert.deepEqual(t('riya', 'office mein tha', { last: true }), { end: 'won' })
+  for (const who of ['riya', 'mummy']) for (let i = 0; i < 40; i++) { const a = t(who, 'main ghar pe tha', { used: traps.slice(0, i).map(x => x.id) }); assert.equal(/^m/.test(a.trap), who === 'mummy'); assert.ok(a.x.say) }
+})
+
 test('spoken words are kept as they were said', () => {
   const c = cases[0], s = answer(c, start(c), 0, 'main kuch bhi bolta').state
   assert.equal(s.list[0].text, 'main kuch bhi bolta')
@@ -154,16 +162,21 @@ test('a mark holds its numbers and nothing else', () => {
   const s = sum(['games/1_1_3_0_a', 'games/1_1_4_0_b', 'games/2_3_7_1_c', 'again/1_3_1_d', 'again/1_4_0_e', 'again/2_4_1_f', 'door/1_0_1_g', 'door/3_1_0_h'])
   assert.deepEqual([s['players who tried again after falling'], s['of them through the floor that sank them'], s['players who finished a game'], s['floor reached in the first game'], s['all finished games'], s['forgiven by Mummy'], s['guesses at the door'], s['of them heard right']], [2, 1, 2, 3.5, 3, 1, 2, 1])
 })
-test('the limits: so many for one visitor, and never more than 100 rupees a day', async () => {
+test('the pots: one visitor, one day, and a link with a word of its own', async () => {
   for (const want of [true, true, false]) assert.equal(await spend('t', [['a', 2], ['all', 9]], 'day'), want)
   assert.equal(await spend('t', [['b', 2], ['all', 9]], 'day'), true)
-  assert.deepEqual([await afford(6000), await afford(5000), await afford(3999.2), await afford(1)], [true, false, true, false])
+  process.env.POT_JUDGES = 'j'; process.env.POT_FILM = 'f'; const from = (ip, word = '') => new Request('http://x/api/hear' + word, { headers: { 'x-forwarded-for': ip } })
+  assert.deepEqual([pot(from('1')), pot(from('1', '?from=j')), pot(from('1', '?from=f'), 0), pot(from('1', '?from=f'), Date.parse('2026-12-31')), pot(from('1', '?from=x')), pot(from('1', '?from='))], ['public', 'judges', 'film', 'public', 'public', 'public'])
+  assert.deepEqual([await afford(from('1'), 150), await afford(from('1'), 60), await afford(from('1'), 49.2), await afford(from('1'), 1)], [true, false, true, false])
+  assert.deepEqual([await afford(from('2'), 200), await afford(from('3'), 101), await afford(from('3'), 100), await afford(from('4'), 1)], [true, false, true, false], 'five a day for all')
+  assert.deepEqual([await afford(from('1', '?from=j'), 600), await afford(from('1', '?from=j'), 1), await afford(from('9', '?from=j'), 600)], [true, false, true], 'the judges do not notice that')
+  assert.ok(Object.values(POTS).reduce((n, p) => n + p.all, 0) <= 64)
 })
 test('the stop for the whole time: a mark before each part, and an end', async () => {
-  const marks = [37, 38], store = { count: async () => 38, mark: async n => marks.push(n) } // the cache has forgotten: 38 parts count as used
-  await assert.rejects(ever(10, { count: async () => { throw new Error('away') } }))
-  assert.deepEqual([await ever(10, store), await ever(480.5, store), marks.at(-1)], [true, true, 39])
-  assert.deepEqual([await ever(20, store), marks.at(-1), await ever(490, store), await ever(1, store)], [true, 40, false, true])
+  const marks = [23, 24], store = { count: async () => 23, mark: async (_, n) => marks.push(n) } // the cache has forgotten: 23 parts count as used
+  await assert.rejects(ever('public', 5, { count: async () => { throw new Error('away') } }))
+  assert.deepEqual([await ever('public', 10, store), await ever('public', 85.5, store), marks.at(-1)], [true, true, 24])
+  assert.deepEqual([await ever('public', 20, store), marks.at(-1), await ever('public', 90, store), await ever('public', 1, store)], [true, 25, false, true])
 })
 
 test('a question of the player: nothing with a number, a link or an account in it is sent, and only a sealed one is asked', () => {
