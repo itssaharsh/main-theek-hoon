@@ -6,7 +6,7 @@ It is two in the morning. Your phone lights up in front of Mummy: 'Baad Mein', e
 
 Her questions are easy. Your answers are not.
 
-[Say "ex" to Mummy: 35 seconds, with sound](https://main-theek-hoon.vercel.app/mummy.mp4)
+[Say "ex" to Mummy: 34 seconds, with sound](https://main-theek-hoon.vercel.app/mummy.mp4)
 
 <img src="docs/1.jpg" width="19%" alt="The first screen"> <img src="docs/2.jpg" width="19%" alt="The roof: Riya answers a reply"> <img src="docs/3.jpg" width="19%" alt="The bedroom: the judge breaks in, your phone is on a video call with the whole family group"> <img src="docs/4.jpg" width="19%" alt="Mummy at two in the morning, with your own words in her hand"> <img src="docs/5.jpg" width="19%" alt="After every game: which question trapped you?">
 
