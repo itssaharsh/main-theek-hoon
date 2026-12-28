@@ -11,6 +11,8 @@ import { spend, afford, ever } from '../lib/limits.js'
 import { PRIVATE } from '../lib/mine.js'
 import { find, before } from '../api/hear.js'
 import { alike } from '../lib/alike.js'
+import { ear, lift } from '../src/ear.js'
+import { seconds } from '../lib/sarvam.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
 const cases = read('cases.json'), talks = read('talks.json'), traps = read('traps.json')
@@ -160,4 +162,21 @@ test('the test bench knows the same line in other letters, and another line', ()
   assert.ok(alike('Subtle? बाल कमर से कंधे तक', 'रिमोट कहाँ है?') < 0.5)
   const heard = read('heard.json'), made = Object.keys(read('recorded.json')).filter(f => !f.includes('/en/') || heard[f])
   assert.deepEqual(made.filter(f => !heard[f]), [], 'every Hinglish line was sent back')
+})
+
+// a voice as a row of volumes, 20 a second: 'on' while somebody speaks, with short gaps, and the room before and after
+const heard = (room, voice, wobble = i => 1 + 0.3 * Math.sin(i * 7)) => { const e = ear(); let t = 0, first = 0, end = 0
+  for (let i = 0; i < 300; i++) { t += 50; const v = i >= 20 && i < 80 && i % 9 < 7 ? voice * (0.6 + 0.4 * Math.sin(i) ** 2) : room * wobble(i); const q = e(v, t); if (q === 0 && !first && i >= 20) first = t; if (q > 1800) { end = t; break } }
+  return { first, end } }
+test('a quiet voice in a quiet room and a voice beside a fan are heard, and the recording ends about 1.8 s after them', () => {
+  for (const [room, voice] of [[0, 0.002], [0.00005, 0.0015], [0.0005, 0.007], [0.004, 0.03], [0.01, 0.1], [0.0001, 0.3]]) { const { first, end } = heard(room, voice); assert.ok(first && first < 1500, 'heard late: ' + [room, voice, first]); assert.ok(end > 5300 && end < 6100, 'ended at ' + [room, voice, end]) }
+})
+test('a room alone, a tap or a knock is not somebody speaking', () => {
+  assert.equal(heard(0.003, 0.003).end, 0); const e = ear(); for (let i = 1; i < 200; i++) assert.equal(e(i === 3 || i === 4 ? 0.3 : 0.0001, i * 50), 0)
+})
+test('a recording is lifted to the loudness of a voice, and only true silence is dropped', () => {
+  const x = Float32Array.from({ length: 16000 }, (_, i) => 0.001 * Math.sin(i / 5)), w = new Int16Array(lift(x).slice(44)), top = Math.max(...w) / 32768
+  assert.ok(top > 0.05 && top <= 1); assert.equal(w.length, 16000); assert.equal(lift(new Float32Array(16000)), null)
+  assert.equal(seconds(lift(x), 'audio/wav'), 32044 / 32000)
+  const loud = new Int16Array(lift(x.map(v => v * 900)).slice(44)); assert.ok(Math.abs(Math.max(...loud) / 32768 - 0.9) < 0.01)
 })

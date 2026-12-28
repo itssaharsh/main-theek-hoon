@@ -1,7 +1,7 @@
 // The player's own trap. make: nothing is kept. keep: only when the player presses send; whoever has the link can play it and can take it back; after 30 days it is gone.
 import { put, get, del, list } from '@vercel/blob'
 import { make } from '../lib/mine.js'
-import { hear, speak, seal, sealed } from '../lib/sarvam.js'
+import { hear, seconds, speak, seal, sealed } from '../lib/sarvam.js'
 import { spend, visitor, afford } from '../lib/limits.js'
 
 const no = status => new Response(null, { status }), at = id => /^[0-9a-f-]{36}$/.test(id || '') ? 'mine/' + id + '.json' : null, old = b => Date.now() - new Date(b.uploadedAt) > 30 * 864e5, soon = () => AbortSignal.timeout(8000)
@@ -20,8 +20,9 @@ export async function POST(req) {
     }
     const who = form?.get('who') === 'kabir' ? 'kabir' : 'riya'; let words = String(form?.get('words') || '').trim().slice(0, 200)
     if (!words && (!/^audio\/(webm|mp4|ogg|wav)$/.test(type) || sound.size < 800 || sound.size > 600_000)) return no(400)
-    if (!await spend('mine', [[visitor(req), 20], ['all', 200]]) || !await afford(12 + (words ? 0 : Math.min(30, sound.size / 750) * 0.82))) return no(429)
-    words ||= (await hear(await sound.arrayBuffer(), type)).slice(0, 200); if (!words) return Response.json({ kind: 'nothing' })
+    const audio = words ? null : await sound.arrayBuffer()
+    if (!await spend('mine', [[visitor(req), 20], ['all', 200]]) || !await afford(12 + (audio ? seconds(audio, type) * 0.82 : 0))) return no(429)
+    words ||= (await hear(audio, type)).slice(0, 200); if (!words) return Response.json({ kind: 'nothing' })
     const made = await make(words, who); if (made.kind) return Response.json(made)
     return Response.json({ ...made, sealOf: seal(JSON.stringify(made.mine)), voice: await voice(made.mine) })
   } catch (e) { console.log(e.message); return no(502) }
