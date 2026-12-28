@@ -91,6 +91,46 @@
   "hmm-2": {
    "say": "Hmm... achha...",
    "en": "Hmm... okay..."
+  },
+  "back-1": {
+   "say": "Achha. Hum kahan the?",
+   "en": "All right. Where were we?"
+  },
+  "back-2": {
+   "say": "Theek hai. Wapas mere sawaal pe.",
+   "en": "Fine. Back to my question."
+  },
+  "back-b5": {
+   "say": "Khair. Hum Kavya pe the.",
+   "en": "Anyway. We were at Kavya."
+  },
+  "back-n3": {
+   "say": "Khair. Hum Moti pe the.",
+   "en": "Anyway. We were at Moti."
+  },
+  "back-n1": {
+   "say": "Khair. Hum kitaab pe the.",
+   "en": "Anyway. We were at the book."
+  },
+  "back-n6": {
+   "say": "Khair. Hum Aunty ke phone pe the.",
+   "en": "Anyway. We were at Aunty's call."
+  },
+  "back-b3": {
+   "say": "Khair. Hum Bunty ke gift pe the.",
+   "en": "Anyway. We were at Bunty's gift."
+  },
+  "back-n4": {
+   "say": "Khair. Hum headphones pe the.",
+   "en": "Anyway. We were at the headphones."
+  },
+  "back-n2": {
+   "say": "Khair. Hum voice note pe the.",
+   "en": "Anyway. We were at the voice note."
+  },
+  "back-n11": {
+   "say": "Khair. Hum ghar ke rules pe the.",
+   "en": "Anyway. We were at the house rules."
   }
  },
  "kabir": {
@@ -192,6 +232,112 @@
   "hmm-2": {
    "say": "Hmm... achha...",
    "en": "Hmm... okay..."
+  },
+  "back-1": {
+   "say": "Hmm. Hum kahan the, beta?",
+   "en": "Hmm. Where were we, dear?"
+  },
+  "back-2": {
+   "say": "Chalo. Wapas meri baat pe.",
+   "en": "Well. Back to what I was saying."
+  },
+  "back-m3": {
+   "say": "Khair. Tumhare dost ke ghar ki baat thi.",
+   "en": "Anyway. This was about your friend's home."
+  },
+  "back-m5": {
+   "say": "Khair. Hum naye sweater pe the.",
+   "en": "Anyway. We were at the new sweater."
+  }
+ },
+ "judge": {
+  "ruko": {
+   "say": "Ruko. Twist.",
+   "en": "Wait. Twist."
+  },
+  "intro": {
+   "say": "Main judge hoon: bulaya kisi ne nahi, number phir bhi dungi.",
+   "en": "I am the judge: nobody invited me, you get marks anyway."
+  },
+  "lost-1": {
+   "marks": 2,
+   "say": "Do number. Ek himmat ka. Doosra galti se lag gaya.",
+   "en": "Two marks. One for courage. The other slipped in by mistake."
+  },
+  "lost-2": {
+   "marks": 3,
+   "say": "Teen. Jawaab kamzor the, confidence poora tha.",
+   "en": "Three. Weak answers, full confidence."
+  },
+  "lost-3": {
+   "marks": 1,
+   "say": "Ek. Woh bhi isliye, ki zero likhne mein pen atak gaya.",
+   "en": "One. And only because my pen got stuck writing a zero."
+  },
+  "lost-4": {
+   "marks": 4,
+   "say": "Chaar. Shuruaat achhi thi. Phir sawaal aa gaya.",
+   "en": "Four. A good start. Then came a question."
+  },
+  "lost-5": {
+   "marks": 2,
+   "say": "Do. Isse achhe bahane toh TT roz sunta hai, bina ticket walon se.",
+   "en": "Two. Ticket inspectors hear better excuses every day."
+  },
+  "lost-6": {
+   "marks": 3,
+   "say": "Teen. Gaddha bhi tumhara, chhalaang bhi tumhari.",
+   "en": "Three. Your own pit, and your own jump."
+  },
+  "lost-7": {
+   "marks": 0,
+   "say": "Zero. Itni safai se koi nahi phasta. Mubarak ho.",
+   "en": "Zero. Nobody walks into a trap that neatly. Congratulations."
+  },
+  "lost-8": {
+   "marks": 5,
+   "say": "Paanch. Aadha sach sun liya. Baaki aadha kahan hai?",
+   "en": "Five. I heard half the truth. Where is the other half?"
+  },
+  "won-1": {
+   "marks": 8,
+   "say": "Aath. Do isliye kaate, ki mujhe ab bhi shak hai.",
+   "en": "Eight. I took two off because I still have doubts."
+  },
+  "won-2": {
+   "marks": 9,
+   "say": "Nau. Das main sirf khud ko deti hoon.",
+   "en": "Nine. I give ten only to myself."
+  },
+  "won-3": {
+   "marks": 7,
+   "say": "Saat. Dil bach gaya. Kaise, yeh mujhe bhi samajhna hai.",
+   "en": "Seven. The heart survived. How, I would like to know too."
+  },
+  "won-4": {
+   "marks": 8,
+   "say": "Aath. Aakhri jawaab sahi tha. Pehle wale bhool jaate hain.",
+   "en": "Eight. The last answer was right. Let us forget the ones before."
+  },
+  "won-5": {
+   "marks": 6,
+   "say": "Chhe. Paas ho. Par copy dobara check hogi.",
+   "en": "Six. You pass. But I will check the paper again."
+  },
+  "won-6": {
+   "marks": 9,
+   "say": "Nau. Ek kaat liya, warna aadat kharab ho jaayegi.",
+   "en": "Nine. I kept one back, or you would get used to it."
+  },
+  "won-7": {
+   "marks": 7,
+   "say": "Saat. Sach tha ya practice, dono achhe the.",
+   "en": "Seven. Truth or practice, both were good."
+  },
+  "won-8": {
+   "marks": 10,
+   "say": "Das. Kahin likh lo, yeh roz nahi hota.",
+   "en": "Ten. Write it down, this does not happen daily."
   }
  }
 }

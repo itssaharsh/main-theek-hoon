@@ -1392,5 +1392,84 @@
   "won": {
    "say": "'Jisne padha nahi, bartan uske.' Arre. Ek line se bach gayi tum."
   }
+ },
+ "j1": {
+  "n1-3": {
+   "say": "Muskura raha hoon. Sirf upar se."
+  }
+ },
+ "j2": {
+  "n1-3": {
+   "say": "Dikhta hai. Aaj tak ek bhi jhagda nahi jeeti."
+  }
+ },
+ "j3": {
+  "r-n1-4": {
+   "say": "Main bhi yahi bolne wali thi."
+  },
+  "n1-2": {
+   "say": "Mere alarm pe tum toh nahi jaagti."
+  }
+ },
+ "j5": {
+  "n1": {
+   "say": "Main bhi sun raha hoon. Bolo."
+  }
+ },
+ "j7": {
+  "r-n1-1": {
+   "say": "Aunty, kal subah bata dungi!"
+  },
+  "n1-1": {
+   "say": "Aunty chhe baje aa rahi hain. Chai tum banaogi."
+  }
+ },
+ "j8": {
+  "n1": {
+   "say": "Main yahan hoon. Kya dekh rahi ho?"
+  },
+  "r-n1-1": {
+   "say": "Kaunsa match? Main toh tumhe dekh rahi thi."
+  },
+  "r-n1-4": {
+   "say": "Tumhara reflection. TV mein achhe lagte ho."
+  }
+ },
+ "j9": {
+  "r-n1-1": {
+   "say": "Recipes hain. Kabhi banaungi."
+  }
+ },
+ "j10": {
+  "n1": {
+   "say": "Boss ne haath hilaya. Ab kya karogi?"
+  },
+  "r-n1-1": {
+   "say": "Khaansti hoon. Zor se."
+  },
+  "r-n1-2": {
+   "say": "Menu ke peeche chhup jaati hoon."
+  },
+  "r-n1-3": {
+   "say": "Bol do, yeh meri judwa hai."
+  },
+  "r-n1-4": {
+   "say": "Haath hila deti hoon. Coffee toh aa gayi hai."
+  }
+ },
+ "j11": {
+  "r-n1-4": {
+   "say": "Main khadi ho jaun? Aadat hai."
+  }
+ },
+ "j13": {
+  "n1-1": {
+   "say": "Bahana bhi ratta maar ke aati ho."
+  }
+ },
+ "j15": {
+  "r-n1-3": {
+   "say": "Par main har baar aayi toh."
+  }
  }
 }

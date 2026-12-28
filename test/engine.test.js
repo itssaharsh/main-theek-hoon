@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { start, question, answer } from '../src/engine.js'
 import { HEARTS, begin, after, strike, doors, pick } from '../src/house.js'
 import { clips, worded, filled, rest } from '../src/lines.js'
+import { due, choice } from '../src/judge.js'
 import { cut, aloud } from '../lib/live.js'
 import { WORDS } from '../src/words.js'
 import { mark, sum } from '../lib/count.js'
@@ -15,7 +16,7 @@ import { ear, lift } from '../src/ear.js'
 import { seconds } from '../lib/sarvam.js'
 
 const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
-const cases = read('cases.json'), talks = read('talks.json'), traps = read('traps.json')
+const cases = read('cases.json'), talks = read('talks.json'), traps = read('traps.json'), twists = read('judge.json')
 
 // every way of answering a round, played to its end
 function* games(round, state = start(round), keys = []) {
@@ -60,11 +61,11 @@ test('every floor has rounds, and each of them has every line in both languages'
 test('Kabir asks the same rounds in his own forms, and every line of his is used', () => {
   const forms = read('kabir.json'), aloud = read('spoken-kabir.json'), spoken = read('spoken.json')
   for (const [id, own] of Object.entries(forms)) {
-    const his = worded([...cases, ...talks, ...traps].find(r => r.id === id), own), text = JSON.stringify(his)
+    const his = worded([...cases, ...talks, ...traps, ...twists].find(r => r.id === id), own), text = JSON.stringify(his)
     for (const [k, l] of Object.entries(own)) assert.ok(text.includes(JSON.stringify(l.say)), id + '/' + k)
     assert.ok(!/\bRiya\b|Tanvi/.test(text), id)
     for (const c of clips(his)) { // a line that is read otherwise is also spoken otherwise, and the other way round
-      const hers = clips([...cases, ...talks, ...traps].find(r => r.id === id)).find(x => x.key === c.key)
+      const hers = clips([...cases, ...talks, ...traps, ...twists].find(r => r.id === id)).find(x => x.key === c.key)
       assert.equal(c.say !== hers.say, Boolean(aloud[id]?.[c.key]), id + '/' + c.key)
     }
     for (const k in aloud[id]) assert.ok(spoken[id][k], id + '/' + k)
@@ -90,6 +91,24 @@ test('the small lines are written and spoken for all three', () => {
   const small = read('small.json'), spoken = read('spoken.json'), aloud = read('spoken-kabir.json').again
   for (const id of ['again', 'm0']) { assert.deepEqual(Object.keys(small[id]).sort(), Object.keys(spoken[id]).sort()); for (const l of Object.values(small[id])) assert.ok(l.say && l.en) }
   assert.deepEqual(Object.keys(aloud).filter(k => !k.startsWith('door')).sort(), Object.keys(small.kabir).sort())
+})
+test('the judge: every curveball is written and spoken, and every round off the roof with three questions or more gets one that fits', () => {
+  const spoken = read('spoken.json'), small = read('small.json').judge, floors = read('floors.json'), words = l => l.say.split(/\s+/).length
+  assert.deepEqual(Object.keys(spoken.judge).sort(), [...Object.keys(small), ...twists.map(t => t.id)].sort())
+  for (const t of twists) {
+    assert.ok(!traps.some(x => x.id === t.id) && t.judge.en && words(t.judge) >= 6 && words(t.judge) <= 18, t.id + ': ' + words(t.judge)); assert.equal(t.nodes.n1.replies.length, 4)
+    assert.deepEqual(Object.keys(spoken[t.id]).sort(), clips(t).map(c => c.key).sort(), t.id); for (const c of clips(t)) assert.ok(c.say && c.en, t.id)
+    const f = floors.find(f => f.id === t.floor); assert.equal(f.who === 'mummy', /^m\d/.test(t.id), t.id); for (const r of t.not) assert.ok(f.rounds.includes(r), t.id + ' ' + r)
+  }
+  const long = floors.slice(1).flatMap(f => f.rounds.map(id => [f.id, cases.find(c => c.id === id)])).filter(([, c]) => c?.steps.length > 2)
+  for (const [f, c] of long) {
+    assert.ok(choice(twists, f, c.id, '', {}), c.id + ' has none')
+    const at = c.steps.map((_, i) => due(c, { list: c.steps.slice(0, i) })); assert.equal(at.filter(Boolean).length, 1, c.id); assert.ok(at.indexOf(true) > 0, c.id)
+  }
+  const two = [{ id: 'a', floor: 'x', not: [], after: ['food'] }, { id: 'b', floor: 'x', not: ['r2'], after: ['phone'] }], of = (r, said, seen = {}) => choice(two, 'x', r, said, seen)?.id
+  assert.deepEqual([of('r1', 'My phone was off.'), of('r1', 'मेरा फ़ोन'), of('r2', 'My phone was off.'), of('r1', 'My phone was off.', { b: 1 }), of('r1', 'I ate.')], ['b', 'b', 'a', 'a', 'a'], 'the one that fits, but first the one heard least')
+  for (const kind of ['won', 'lost']) assert.equal(Object.keys(small).filter(k => k.startsWith(kind)).length, 8)
+  for (const [k, m] of Object.entries(small)) if (/^(won|lost)/.test(k)) assert.ok(m.marks >= 0 && m.marks <= 10 && words(m) <= 16 && m.en, k)
 })
 test('a floor brings another round each time', () => {
   const seen = {}, got = []; for (let i = 0; i < 6; i++) { const r = pick(['a', 'b', 'c'], seen); got.push(r); seen[r] = (seen[r] || 0) + 1 }

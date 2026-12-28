@@ -1,0 +1,1150 @@
+[
+ {
+  "id": "j1",
+  "floor": "kamra",
+  "not": [],
+  "after": [
+   "phone",
+   "family"
+  ],
+  "judge": {
+   "say": "Tumhara phone galti se video call pe laga hai. Us taraf poora family group baitha hai.",
+   "en": "Your phone is on a video call by mistake. On the other side sits the whole family group."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh call kab se chal raha hai?",
+    "en": "Since when has this call been on?",
+    "replies": [
+     {
+      "text": "Abhi laga hai. Kisi ne kuch nahi suna.",
+      "en": "It just started. Nobody heard anything.",
+      "react": {
+       "say": "Group pe message aaya: 'Hum toh sab sun chuke.'",
+       "en": "A message in the group: 'We have heard it all.'"
+      }
+     },
+     {
+      "text": "Namaste sabko! Hum theek hain!",
+      "en": "Hello everyone! We are fine!",
+      "react": {
+       "say": "Nani ne poocha, 'Phir chehra aisa kyun hai?'",
+       "en": "Granny asks, 'Then why that face?'"
+      }
+     },
+     {
+      "text": "Kaat do. Nahi, pehle muskurao.",
+      "en": "Cut it. No, smile first.",
+      "react": {
+       "say": "Muskura rahi hoon. Sirf upar se.",
+       "en": "I am smiling. Only on the outside."
+      }
+     },
+     {
+      "text": "Shuru se. Mummy ne popcorn bana liya hai.",
+      "en": "From the start. Mummy has made popcorn.",
+      "react": {
+       "say": "Unse bolo, interval khatam. Ab jawaab do.",
+       "en": "Tell them the interval is over. Now answer."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j2",
+  "floor": "kamra",
+  "not": [],
+  "after": [
+   "sorry"
+  ],
+  "judge": {
+   "say": "Gadde ke neeche se ek kaagaz nikla. Upar likha hai: 'Jhagde mein bolne wali baatein.'",
+   "en": "A sheet of paper came out from under the mattress. The title: 'Things to say in a fight.'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh list tumhari hai? Point ek mere baare mein hai.",
+    "en": "Is this list yours? Point one is about me.",
+    "replies": [
+     {
+      "text": "Meri. Par saare points purane hain.",
+      "en": "Mine. But all the points are old.",
+      "react": {
+       "say": "Purane? Point teen toh kal hi suna tha.",
+       "en": "Old? I heard point three only yesterday."
+      }
+     },
+     {
+      "text": "Tumhari handwriting hai. Dhyan se dekho.",
+      "en": "That is your handwriting. Look closely.",
+      "react": {
+       "say": "Meri list fridge pe lagi hai. Bees points.",
+       "en": "My list is up on the fridge. Twenty points."
+      }
+     },
+     {
+      "text": "Homework tha. Kabhi kaam nahi aaya.",
+      "en": "It was homework. It never helped.",
+      "react": {
+       "say": "Dikhta hai. Aaj tak ek bhi jhagda nahi jeeta.",
+       "en": "It shows. Not one fight won so far."
+      }
+     },
+     {
+      "text": "Point do padho. Usme sorry hai.",
+      "en": "Read point two. It has a sorry in it.",
+      "react": {
+       "say": "Point do: 'Sorry, agar tumhe bura laga.' Wah.",
+       "en": "Point two: 'Sorry if you felt bad.' Wow."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j3",
+  "floor": "kamra",
+  "not": [],
+  "after": [
+   "phone",
+   "sweet"
+  ],
+  "judge": {
+   "say": "Aur theek isi waqt tumhara phone khud bol padta hai: 'Sorry, main yeh samajh nahi paayi.'",
+   "en": "And right then your phone speaks up by itself: 'Sorry, I did not get that.'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh kaun hai, jo mere sawaal ke beech mein bol rahi hai?",
+    "en": "Who is she, talking in the middle of my question?",
+    "replies": [
+     {
+      "text": "Phone ki assistant hai. Bas dost hai.",
+      "en": "The phone's assistant. She is just a friend.",
+      "react": {
+       "say": "'Bas dost hai.' Yeh line toh mujhe bhi yaad hai.",
+       "en": "'Just a friend.' I know that line by heart."
+      }
+     },
+     {
+      "text": "Tumhari awaaz sunke jaag gayi.",
+      "en": "Your voice woke her up.",
+      "react": {
+       "say": "Mere alarm pe tum toh nahi jaagte.",
+       "en": "My alarm never wakes you."
+      }
+     },
+     {
+      "text": "Usko bhi mera jawaab ajeeb laga.",
+      "en": "She found my answer odd too.",
+      "react": {
+       "say": "Samajhdaar hai. Isko rakh lete hain, tum jao.",
+       "en": "Smart. We keep her, you can go."
+      }
+     },
+     {
+      "text": "Main bhi yahi bolne wala tha.",
+      "en": "I was about to say the same thing.",
+      "react": {
+       "say": "Kam se kam usne sorry toh bola.",
+       "en": "At least she said sorry."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j4",
+  "floor": "rasoi",
+  "not": [
+   "n15"
+  ],
+  "after": [
+   "food",
+   "sweet"
+  ],
+  "judge": {
+   "say": "Delivery wala darwaze pe hai: do pizza, tumhare naam pe. Aur khaana toh ban chuka hai.",
+   "en": "A delivery is at the door: two pizzas in your name. And dinner is already cooked."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Ghar ka khaana saamne hai. Pizza kisne mangwaya?",
+    "en": "Home food is right here. Who ordered pizza?",
+    "replies": [
+     {
+      "text": "Padosi ka hoga. Naam milta hai.",
+      "en": "Must be the neighbour's. Same name.",
+      "react": {
+       "say": "Naam bhi tumhara, number bhi, extra cheese bhi.",
+       "en": "Your name, your number, your extra cheese."
+      }
+     },
+     {
+      "text": "Tumhare haathon ko aaraam dena tha.",
+      "en": "I wanted to give your hands a rest.",
+      "react": {
+       "say": "Haathon ko aaraam hai. Dil ko nahi.",
+       "en": "My hands are at rest. My heart is not."
+      }
+     },
+     {
+      "text": "Galat ghar hai. Par wapas mat karna.",
+      "en": "Wrong flat. But do not send it back.",
+      "react": {
+       "say": "Do pizza aaye the. Ab dedh kyun hain?",
+       "en": "Two pizzas came. Why is it one and a half now?"
+      }
+     },
+     {
+      "text": "Maine. Tareef ke theek baad.",
+      "en": "Me. Right after the compliment.",
+      "react": {
+       "say": "Achha. Toh tareef starter thi.",
+       "en": "I see. So the compliment was the starter."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j5",
+  "floor": "rasoi",
+  "not": [],
+  "after": [
+   "family",
+   "food"
+  ],
+  "judge": {
+   "say": "Tumhari Mummy speaker pe hain. Unka sawaal: 'Beta, sach bolo, kiska khaana zyada achha hai?'",
+   "en": "Your mother is on speaker. Her question: 'Tell the truth, dear, whose food is better?'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Main bhi sun rahi hoon. Bolo.",
+    "en": "I am listening too. Go on.",
+    "replies": [
+     {
+      "text": "Hello? Hello? Awaaz kat rahi hai!",
+      "en": "Hello? Hello? The line is breaking up!",
+      "react": {
+       "say": "Network poora hai. Himmat kam hai.",
+       "en": "The signal is full. The courage is low."
+      }
+     },
+     {
+      "text": "Dono ka. Alag alag din pe.",
+      "en": "Both. On different days.",
+      "react": {
+       "say": "Mummy pooch rahi hain, 'Aaj kaunsa din hai?'",
+       "en": "Your mother asks, 'And which day is today?'"
+      }
+     },
+     {
+      "text": "Mummy, aap toh jaanti ho na.",
+      "en": "Mummy, you know the answer.",
+      "react": {
+       "say": "Unhone kaha, 'Haan.' Maine bhi kaha, 'Achha.'",
+       "en": "She said, 'Yes.' And I said, 'I see.'"
+      }
+     },
+     {
+      "text": "Mera. Meri Maggi ka koi jawaab nahi.",
+      "en": "Mine. Nobody beats my Maggi.",
+      "react": {
+       "say": "Dono ne phone rakh diya. Maggi thandi ho rahi hai.",
+       "en": "Both of us hung up. Your Maggi is getting cold."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j6",
+  "floor": "rasoi",
+  "not": [],
+  "after": [
+   "nobody",
+   "family"
+  ],
+  "judge": {
+   "say": "Upar wali Aunty darwaze pe hain. Unhe cheeni nahi chahiye, unhe jawaab sunna hai.",
+   "en": "The aunty from upstairs is at the door. She does not want sugar, she wants to hear the answer."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Aunty ko andar bulaun?",
+    "en": "Shall I ask Aunty in?",
+    "replies": [
+     {
+      "text": "Cheeni de do. Do kilo. Jaldi.",
+      "en": "Give her sugar. Two kilos. Quickly.",
+      "react": {
+       "say": "Aunty boli, 'Cheeni rehne do. Yahan sab meetha chal raha hai.'",
+       "en": "Aunty says, 'Keep the sugar. It is sweet enough here.'"
+      }
+     },
+     {
+      "text": "Bulao. Mera bhi ek gawah hona chahiye.",
+      "en": "Do. I need a witness too.",
+      "react": {
+       "say": "Gawah ne mujhe namaste kiya. Tumhe nahi.",
+       "en": "The witness greeted me. Not you."
+      }
+     },
+     {
+      "text": "Namaste Aunty! Hum bas so hi rahe the.",
+      "en": "Hello Aunty! We were just going to bed.",
+      "react": {
+       "say": "Rasoi mein? Khade khade?",
+       "en": "In the kitchen? Standing up?"
+      }
+     },
+     {
+      "text": "Aunty, aap hi bacha lo.",
+      "en": "Aunty, please save me.",
+      "react": {
+       "say": "Aunty kursi saath laayi hain. Woh nahi jaane wali.",
+       "en": "Aunty has brought her own chair. She is not leaving."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j7",
+  "floor": "tv",
+  "not": [],
+  "after": [
+   "nobody"
+  ],
+  "judge": {
+   "say": "Upar wali Aunty ne balcony se awaaz lagayi: 'TV dheere karo, jawaab sunai nahi diya!'",
+   "en": "The aunty upstairs shouts from her balcony: 'Turn the TV down, we missed the answer!'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Aunty ko jawaab phir se chahiye. Zor se.",
+    "en": "Aunty wants the answer again. Louder.",
+    "replies": [
+     {
+      "text": "Aunty, kal subah bata dunga!",
+      "en": "Aunty, I will tell you in the morning!",
+      "react": {
+       "say": "Aunty chhe baje aa rahi hain. Chai tum banaoge.",
+       "en": "Aunty is coming at six. You are making the tea."
+      }
+     },
+     {
+      "text": "Kuch nahi hua, Aunty! Sab theek hai!",
+      "en": "Nothing happened, Aunty! All is well!",
+      "react": {
+       "say": "Ab teen building ko pata hai, kuch hua hai.",
+       "en": "Now three buildings know that something happened."
+      }
+     },
+     {
+      "text": "Bolo, abhi ad chal raha hai.",
+      "en": "Tell her it is an ad break.",
+      "react": {
+       "say": "Aunty boli, 'Ad ke baad batana. Main baithi hoon.'",
+       "en": "Aunty says, 'After the ads then. I am sitting here.'"
+      }
+     },
+     {
+      "text": "Aunty, sahi jawaab aap hi bata do!",
+      "en": "Aunty, please tell me the right answer!",
+      "react": {
+       "say": "Aunty boli, 'Beta, bhaag jao.'",
+       "en": "Aunty says, 'Run, dear.'"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j8",
+  "floor": "tv",
+  "not": [
+   "n6"
+  ],
+  "after": [
+   "work",
+   "phone"
+  ],
+  "judge": {
+   "say": "Padosi ke ghar se shor aaya: chhakka! Aur tumhari aankhein seedha band TV pe gayi.",
+   "en": "A roar from next door: a six! And your eyes went straight to the switched off TV."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Main yahan hoon. Kya dekh rahe ho?",
+    "en": "I am over here. What are you looking at?",
+    "replies": [
+     {
+      "text": "Kaunsa match? Main toh tumhe dekh raha tha.",
+      "en": "What match? I was looking at you.",
+      "react": {
+       "say": "Maine match ka naam bhi nahi liya tha.",
+       "en": "I had not even mentioned a match."
+      }
+     },
+     {
+      "text": "Do sau chaar pe teen. Matlab, pata nahi.",
+      "en": "Two hundred and four for three. I mean, no idea.",
+      "react": {
+       "say": "Itna detail mein 'pata nahi' pehli baar suna.",
+       "en": "I never heard such a detailed 'no idea'."
+      }
+     },
+     {
+      "text": "Ek aankh tum pe hai. Kasam se.",
+      "en": "One eye is on you. I swear.",
+      "react": {
+       "say": "Doosri ko bhi bulao. Family saath rehni chahiye.",
+       "en": "Call the other one back too. Families stay together."
+      }
+     },
+     {
+      "text": "Tumhara reflection. TV mein achhi lagti ho.",
+      "en": "Your reflection. You look good on TV.",
+      "react": {
+       "say": "Hmm. Yeh achha tha. Chhakka nahi, par chaar.",
+       "en": "Hmm. That was good. Not a six, but a four."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j9",
+  "floor": "tv",
+  "not": [],
+  "after": [
+   "phone",
+   "work",
+   "nobody"
+  ],
+  "judge": {
+   "say": "Tumhara phone TV se jud gaya hai. Ab tumhari gallery badi screen pe chal rahi hai.",
+   "en": "Your phone has connected to the TV. Now your gallery is playing on the big screen."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Itne saare screenshots kis cheez ke hain?",
+    "en": "What are all these screenshots of?",
+    "replies": [
+     {
+      "text": "Recipes hain. Kabhi banaunga.",
+      "en": "Recipes. I will cook them some day.",
+      "react": {
+       "say": "Recipe mein mera last seen kyun hai?",
+       "en": "Why is my last seen in a recipe?"
+      }
+     },
+     {
+      "text": "Tumhare messages. Pyaar se rakhe hain.",
+      "en": "Your messages. I keep them with love.",
+      "react": {
+       "say": "Pyaar se? File ka naam 'saboot' hai.",
+       "en": "With love? The folder is called 'evidence'."
+      }
+     },
+     {
+      "text": "Wire nikaalo! Wire nikaalo!",
+      "en": "Pull the cable! Pull the cable!",
+      "react": {
+       "say": "Wire hai hi nahi. Aaraam se baitho, do sau hain.",
+       "en": "There is no cable. Sit back, there are two hundred."
+      }
+     },
+     {
+      "text": "Shopping. Sirf dekha, khareeda nahi.",
+      "en": "Shopping. I only looked, I bought nothing.",
+      "react": {
+       "say": "Parcel kal aaya tha. Dekhne wala.",
+       "en": "The parcel came yesterday. The one you only looked at."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j10",
+  "floor": "cafe",
+  "not": [
+   "n23"
+  ],
+  "after": [
+   "work"
+  ],
+  "judge": {
+   "say": "Peeche wali table pe tumhare boss baithe hain. Aur aaj tumne office mein 'bukhaar' bola hai.",
+   "en": "Your boss is at the table behind you. And today you told the office you have a fever."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Boss ne haath hilaya. Ab kya karoge?",
+    "en": "Your boss just waved. What now?",
+    "replies": [
+     {
+      "text": "Khaansta hoon. Zor se.",
+      "en": "I will cough. Loudly.",
+      "react": {
+       "say": "Khaansi mein bhi acting dikh rahi hai.",
+       "en": "Even your cough is overacted."
+      }
+     },
+     {
+      "text": "Menu ke peeche chhup jaata hoon.",
+      "en": "I will hide behind the menu.",
+      "react": {
+       "say": "Boss ne bhi menu uthaya. Woh bhi chhup rahe hain.",
+       "en": "Your boss picked up a menu too. He is also hiding."
+      }
+     },
+     {
+      "text": "Bol do, yeh mera judwa hai.",
+      "en": "Say this is my twin.",
+      "react": {
+       "say": "Judwa ke gale mein tumhara ID card hai.",
+       "en": "Your twin is wearing your ID card."
+      }
+     },
+     {
+      "text": "Haath hila deta hoon. Coffee toh aa gayi hai.",
+      "en": "I will wave back. The coffee is here anyway.",
+      "react": {
+       "say": "Boss coffee leke idhar aa rahe hain.",
+       "en": "Your boss is coming over with his coffee."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j11",
+  "floor": "cafe",
+  "not": [],
+  "after": [
+   "nobody"
+  ],
+  "judge": {
+   "say": "Paas wali table pe tumhari school ki maths teacher baithi hain. Unhone tumhe pehchaan liya.",
+   "en": "Your maths teacher from school is at the next table. She has recognised you."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Woh pooch rahi hain, 'Bahane ab bhi wahi hain?' Kya bolun?",
+    "en": "She asks, 'Still the same excuses?' What do I say?",
+    "replies": [
+     {
+      "text": "Bolo, ab naye hain.",
+      "en": "Say they are new now.",
+      "react": {
+       "say": "Bol diya. Unhone kaha, 'Naye bhi kamzor hain.'",
+       "en": "I did. She says, 'The new ones are weak too.'"
+      }
+     },
+     {
+      "text": "Ma'am, homework sach mein kho gaya tha!",
+      "en": "Ma'am, the homework really did get lost!",
+      "react": {
+       "say": "Unhone kaha, 'Kal laana.' Ab bhi.",
+       "en": "She says, 'Bring it tomorrow.' Still."
+      }
+     },
+     {
+      "text": "Bolo, maths chhod di. Ginti bhi.",
+      "en": "Say I gave up maths. Counting too.",
+      "react": {
+       "say": "Isiliye tumhara hisaab kabhi nahi milta.",
+       "en": "That is why your story never adds up."
+      }
+     },
+     {
+      "text": "Main khada ho jaun? Aadat hai.",
+      "en": "Shall I stand up? Old habit.",
+      "react": {
+       "say": "Baith jao. Haath bhi neeche karo.",
+       "en": "Sit down. And put your hand down."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j12",
+  "floor": "cafe",
+  "not": [
+   "n16",
+   "n23"
+  ],
+  "after": [
+   "sweet"
+  ],
+  "judge": {
+   "say": "Coffee aa gayi. Jhaag pe dil hona tha, barista ne question mark bana diya.",
+   "en": "The coffee is here. There should be a heart in the foam, but the barista drew a question mark."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Barista ko bhi shak hai. Kis baat ka?",
+    "en": "Even the barista has doubts. About what?",
+    "replies": [
+     {
+      "text": "Meri taraf se dekho. Dil hi hai.",
+      "en": "Look from my side. It is a heart.",
+      "react": {
+       "say": "Tumhari taraf se dekha. Ab do question mark hain.",
+       "en": "I looked from your side. Now there are two."
+      }
+     },
+     {
+      "text": "Cheeni ke baare mein pooch raha hai.",
+      "en": "He is asking about sugar.",
+      "react": {
+       "say": "Cheeni kitni bhi do. Jawaab kadwa tha.",
+       "en": "No amount of sugar helps. The answer was bitter."
+      }
+     },
+     {
+      "text": "Uska dil toota hoga. Mera theek hai.",
+      "en": "His heart must be broken. Mine is fine.",
+      "react": {
+       "say": "Theek hai? Yeh toh meri line hai.",
+       "en": "Fine? That is my line."
+      }
+     },
+     {
+      "text": "Usne mera jawaab sun liya hoga.",
+      "en": "He must have heard my answer.",
+      "react": {
+       "say": "Sun liya. Isliye extra shot bhi daala hai.",
+       "en": "He did. That is why he added an extra shot."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j13",
+  "floor": "thana",
+  "not": [
+   "a4"
+  ],
+  "after": [
+   "phone",
+   "sorry",
+   "nobody"
+  ],
+  "judge": {
+   "say": "Saboot ke thaile se tumhari ek chit nikli: 'Woh poochhe, toh bolna: network nahi tha.'",
+   "en": "A note of yours came out of the evidence bag: 'If asked, say: there was no network.'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh chit kiske liye thi?",
+    "en": "Who was this note for?",
+    "replies": [
+     {
+      "text": "Mere liye. Mujhe yaad nahi rehta.",
+      "en": "For me. I forget things.",
+      "react": {
+       "say": "Bahana bhi ratta maar ke aate ho.",
+       "en": "So you even learn your excuses by heart."
+      }
+     },
+     {
+      "text": "Dost ke liye. Woh bhi phasa tha.",
+      "en": "For a friend. He was in trouble too.",
+      "react": {
+       "say": "Dost ne pehle hi bayaan de diya hai.",
+       "en": "Your friend has already given a statement."
+      }
+     },
+     {
+      "text": "Likhai meri nahi. Itni saaf nahi hai meri.",
+      "en": "Not my handwriting. Mine is not this neat.",
+      "react": {
+       "say": "Sach hai. Par spelling ki galti tumhari hai.",
+       "en": "True. But the spelling mistake is yours."
+      }
+     },
+     {
+      "text": "Peeche bhi padho. Sorry likha hai.",
+      "en": "Read the back. It says sorry.",
+      "react": {
+       "say": "Peeche likha hai: 'Sorry, network nahi tha.'",
+       "en": "The back says: 'Sorry, there was no network.'"
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j14",
+  "floor": "thana",
+  "not": [],
+  "after": [
+   "nobody",
+   "sweet"
+  ],
+  "judge": {
+   "say": "Bayaan likhne wala ruk gaya. Tumhara jawaab dobara padha, aur hasne laga.",
+   "en": "The man typing your statement stopped. He read your answer again and started to laugh."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Woh ruk hi nahi raha. Kuch badalna hai?",
+    "en": "He cannot stop. Do you want to change anything?",
+    "replies": [
+     {
+      "text": "Haan. Aage 'kasam se' jod do.",
+      "en": "Yes. Add 'I swear' in front.",
+      "react": {
+       "say": "'Kasam se' pe woh kursi se gir gaya.",
+       "en": "At 'I swear' he fell off his chair."
+      }
+     },
+     {
+      "text": "Nahi. Aise hi likho.",
+      "en": "No. Leave it like that.",
+      "react": {
+       "say": "Theek hai. Usne upar likha hai, 'Comedy'.",
+       "en": "Fine. He has written 'Comedy' at the top."
+      }
+     },
+     {
+      "text": "Mera naam kaat do.",
+      "en": "Take my name out.",
+      "react": {
+       "say": "Naam kaat diya. Ab likha hai, 'Ek masoom'.",
+       "en": "Done. Now it says, 'An innocent person'."
+      }
+     },
+     {
+      "text": "Usko bolo, serious awaaz mein padhe.",
+      "en": "Tell him to read it in a serious voice.",
+      "react": {
+       "say": "Serious awaaz mein aur bura lag raha hai.",
+       "en": "It sounds even worse in a serious voice."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "j15",
+  "floor": "thana",
+  "not": [],
+  "after": [
+   "late",
+   "sorry"
+  ],
+  "judge": {
+   "say": "Table pe ek moti file giri. Andar tumhare saare 'bas paanch minute' likhe hain. Do saal ke.",
+   "en": "A thick file landed on the table. Inside are all your 'just five minutes'. Two years of them."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kitna banta hai, main jodun ya tum?",
+    "en": "What does it add up to? Shall I count, or you?",
+    "replies": [
+     {
+      "text": "Traffic tha. Har baar.",
+      "en": "There was traffic. Every time.",
+      "react": {
+       "say": "Traffic bhi file mein hai. Page saat.",
+       "en": "The traffic is in the file too. Page seven."
+      }
+     },
+     {
+      "text": "Jodo mat. Dil toot jaayega.",
+      "en": "Do not add it up. It will break your heart.",
+      "react": {
+       "say": "Dil theek hai. Calculator toot gaya.",
+       "en": "My heart is fine. The calculator broke."
+      }
+     },
+     {
+      "text": "Par main har baar aaya toh.",
+      "en": "But I did come every time.",
+      "react": {
+       "say": "Haan. Interval ke baad.",
+       "en": "Yes. After the interval."
+      }
+     },
+     {
+      "text": "Ek poori film ban jaayegi.",
+      "en": "It would make a whole film.",
+      "react": {
+       "say": "Film nahi. Teen season.",
+       "en": "Not a film. Three seasons."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m41",
+  "floor": "mummy",
+  "not": [],
+  "after": [
+   "phone",
+   "late"
+  ],
+  "judge": {
+   "say": "Papa neend mein bole: 'Bas do minute.' Bilkul tumhari tarah.",
+   "en": "Papa just said in his sleep: 'Just two minutes.' Exactly the way you say it."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh 'do minute' kisne kisko sikhaya?",
+    "en": "Who taught whom these 'two minutes'?",
+    "replies": [
+     {
+      "text": "Khandani hai, Mummy.",
+      "en": "It runs in the family, Mummy.",
+      "react": {
+       "say": "Khandaan mein main bhi hoon. Main time pe hoon.",
+       "en": "I am family too. And I am on time."
+      }
+     },
+     {
+      "text": "Papa ne. Main bekasoor.",
+      "en": "Papa did. I am innocent.",
+      "react": {
+       "say": "Papa ne swimming bhi sikhayi thi. Woh toh nahi seekhi.",
+       "en": "Papa taught you swimming as well. That you did not learn."
+      }
+     },
+     {
+      "text": "Unhe mat jagao. Aap akeli kaafi ho.",
+      "en": "Do not wake him. You alone are enough.",
+      "react": {
+       "say": "Kaafi hoon? Yeh tareef thi, ya shikayat?",
+       "en": "Enough? Was that praise, or a complaint?"
+      }
+     },
+     {
+      "text": "Do minute mein batate hain.",
+      "en": "I will tell you in two minutes.",
+      "react": {
+       "say": "Dekha? Do ho gaye ghar mein.",
+       "en": "See? Now there are two of them."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m42",
+  "floor": "mummy",
+  "not": [
+   "m2",
+   "m3"
+  ],
+  "after": [
+   "phone",
+   "friend"
+  ],
+  "judge": {
+   "say": "Tumhara phone chamka. Screen pe likha hai: 'Pahunch gaye? Mummy ko pata toh nahi chala?'",
+   "en": "Your phone lit up. The screen says: 'Home yet? Mummy did not find out, did she?'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Kya pata nahi chala mujhe?",
+    "en": "What did I not find out?",
+    "replies": [
+     {
+      "text": "Ki aap sabse achhi Mummy ho.",
+      "en": "That you are the best mummy.",
+      "react": {
+       "say": "Yeh mujhe pata tha. Ab doosri baat.",
+       "en": "That I knew. Now the other thing."
+      }
+     },
+     {
+      "text": "Group ka message hai. Sabko gaya hai.",
+      "en": "It is a group message. Everyone got it.",
+      "react": {
+       "say": "Achha. Toh aaj sabki Mummy jaag rahi hain.",
+       "en": "I see. So every mummy is awake tonight."
+      }
+     },
+     {
+      "text": "Yeh mera phone nahi hai.",
+      "en": "That is not my phone.",
+      "react": {
+       "say": "Cover pe naam maine hi likha tha.",
+       "en": "I wrote the name on that cover myself."
+      }
+     },
+     {
+      "text": "Ab toh chal gaya, Mummy.",
+      "en": "Well, now you have, Mummy.",
+      "react": {
+       "say": "Haan. Par tumhare muh se sunna hai.",
+       "en": "Yes. But I want to hear it from you."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m43",
+  "floor": "mummy",
+  "not": [
+   "m3",
+   "m7"
+  ],
+  "after": [
+   "food",
+   "friend",
+   "nobody"
+  ],
+  "judge": {
+   "say": "Tumhari jeb se ek bill gira: 'Do coffee, ek brownie, raat baarah baje.'",
+   "en": "A bill fell out of your pocket: 'Two coffees, one brownie, midnight.'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Do coffee? Doosri kisne pee?",
+    "en": "Two coffees? Who had the second one?",
+    "replies": [
+     {
+      "text": "Maine hi. Neend aa rahi thi.",
+      "en": "I did. I was sleepy.",
+      "react": {
+       "say": "Neend aa rahi thi, toh ghar kyun nahi aaye?",
+       "en": "If you were sleepy, why not come home?"
+      }
+     },
+     {
+      "text": "Galat bill hai, Mummy.",
+      "en": "It is the wrong bill, Mummy.",
+      "react": {
+       "say": "Galat bill, sahi jeb.",
+       "en": "Wrong bill, right pocket."
+      }
+     },
+     {
+      "text": "Dost ne. Bas dost ne.",
+      "en": "A friend. Just a friend.",
+      "react": {
+       "say": "Ek 'bas' zyada tha, beta.",
+       "en": "That was one 'just' too many, dear."
+      }
+     },
+     {
+      "text": "Aapse milwana tha. Kisi din.",
+      "en": "I meant to introduce you. Some day.",
+      "react": {
+       "say": "Kal naashte pe bulao. Brownie leke aaye.",
+       "en": "Breakfast tomorrow. Tell them to bring a brownie."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m44",
+  "floor": "mummy",
+  "not": [],
+  "after": [
+   "late",
+   "friend",
+   "nobody"
+  ],
+  "judge": {
+   "say": "Gali ka kutta tumhare peeche peeche andar aa gaya. Ab woh Mummy ke pairon pe so raha hai.",
+   "en": "The street dog followed you in. Now it is asleep on Mummy's feet."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Yeh bhi wahin tha, jahan tum the?",
+    "en": "Was he also where you were?",
+    "replies": [
+     {
+      "text": "Haan. Isse poochh lo, sab sach hai.",
+      "en": "Yes. Ask him, it is all true.",
+      "react": {
+       "say": "Isne toh aate hi so ke dikhaya. Tum?",
+       "en": "He came in and went straight to sleep. And you?"
+      }
+     },
+     {
+      "text": "Guard hai. Chhodne aaya tha.",
+      "en": "He is my guard. He walked me home.",
+      "react": {
+       "say": "Guard so gaya. Main jaag rahi hoon.",
+       "en": "The guard is asleep. I am awake."
+      }
+     },
+     {
+      "text": "Mummy, isse rakh lein?",
+      "en": "Mummy, can we keep him?",
+      "react": {
+       "say": "Ek toh pehle se hai. Do baje ghar aata hai.",
+       "en": "I already have one. Comes home at two."
+      }
+     },
+     {
+      "text": "Isi ne samjhaya, Mummy se sach bolna.",
+      "en": "He was the one who told me to tell you the truth.",
+      "react": {
+       "say": "Samajhdaar hai. Tum iske saath roz ghoomo.",
+       "en": "A wise dog. Spend more time with him."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m45",
+  "floor": "mummy",
+  "not": [],
+  "after": [
+   "late"
+  ],
+  "judge": {
+   "say": "Tumhara joota haath se chhoota, aur ek ek seedhi se takraata hua neeche tak gaya.",
+   "en": "Your shoe slipped from your hand and hit every single stair on its way down."
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Joote haath mein kyun the, beta?",
+    "en": "Why were your shoes in your hand, dear?",
+    "replies": [
+     {
+      "text": "Farsh ganda na ho, isliye.",
+      "en": "To keep the floor clean.",
+      "react": {
+       "say": "Farsh ka itna khayal? Pocha kal tum lagaoge.",
+       "en": "So fond of the floor? You can mop it tomorrow."
+      }
+     },
+     {
+      "text": "Pairon ko hawa chahiye thi.",
+      "en": "My feet needed air.",
+      "react": {
+       "say": "Do baje sabke pairon ko hawa chahiye hoti hai.",
+       "en": "At two in the morning everybody's feet need air."
+      }
+     },
+     {
+      "text": "Naye hain. Ghis jaate hain.",
+      "en": "They are new. They wear out.",
+      "react": {
+       "say": "Naye? Do saal se yahi sun rahi hoon.",
+       "en": "New? I have been hearing that for two years."
+      }
+     },
+     {
+      "text": "Taaki aapki neend na toote.",
+      "en": "So that you would not wake up.",
+      "react": {
+       "say": "Meri neend? Woh toh das baje se tooti hui hai.",
+       "en": "My sleep? That has been broken since ten."
+      }
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "m46",
+  "floor": "mummy",
+  "not": [],
+  "after": [
+   "nobody"
+  ],
+  "judge": {
+   "say": "Saamne wali Aunty ki khidki khuli. Woh pooch rahi hain: 'Do baje light? Sab theek hai na?'",
+   "en": "The window across the street opened. Aunty asks: 'Lights at two? Is everything all right?'"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "say": "Subah tak poori colony ko pata hoga. Kya bolun?",
+    "en": "By morning the whole colony will know. What do I tell her?",
+    "replies": [
+     {
+      "text": "Bolo, yoga chal raha hai.",
+      "en": "Say we are doing yoga.",
+      "react": {
+       "say": "Aunty boli, 'Ruko, main bhi mat laati hoon.'",
+       "en": "Aunty says, 'Wait, I will bring my mat.'"
+      }
+     },
+     {
+      "text": "Bolo, chor aaya tha. Chala gaya.",
+      "en": "Say there was a thief. He left.",
+      "react": {
+       "say": "Chor ne tumhare joote pehne hain?",
+       "en": "And the thief is wearing your shoes?"
+      }
+     },
+     {
+      "text": "Light band kar do. Hum nahi hain.",
+      "en": "Turn off the light. We are not home.",
+      "react": {
+       "say": "Band ki. Aunty ne torch nikaal li.",
+       "en": "I did. Aunty has found a torch."
+      }
+     },
+     {
+      "text": "Bolo, sab theek hai.",
+      "en": "Say everything is fine.",
+      "react": {
+       "say": "Bola. Ab woh chappal pehen rahi hain.",
+       "en": "I did. Now she is putting on her slippers."
+      }
+     }
+    ]
+   }
+  }
+ }
+]

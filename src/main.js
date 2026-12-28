@@ -4,9 +4,11 @@ import traps from '../data/traps.json'
 import floors from '../data/floors.json'
 import forms from '../data/kabir.json'
 import smalls from '../data/small.json'
+import twists from '../data/judge.json'
 import { start, question, answer } from './engine.js'
 import { HEARTS, begin, after, strike, doors, pick } from './house.js'
 import { clips, clip, quote, worded, filled, rest } from './lines.js'
+import { due, choice } from './judge.js'
 import { WORDS } from './words.js'
 import { HEART, MIRCHI } from './signs.js'
 import { unlock, load, only, soon, speak, hush, noise } from './voice.js'
@@ -18,7 +20,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms))
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
 const url = new URLSearchParams(location.search)
 const asks = floor => floors[floor].who || kept.who
-const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id) || traps.find(t => t.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
+const round = (id, by = who) => { const r = talks.find(t => t.id === id) || cases.find(c => c.id === id) || traps.find(t => t.id === id) || twists.find(t => t.id === id); return r && worded(r, by === 'kabir' && forms[id]) }
 const PIC = '.webp?6' // raise the number whenever a picture changes: a phone keeps the old one for a day, and then the room would jump
 const SLOW = 4500 // she notices when an answer takes longer than this
 const LOWEST = floors.length - 1
@@ -36,7 +38,7 @@ const NAME = { riya: 'Riya', kabir: 'Kabir', mummy: 'Mummy' }
 let post = null // a question that somebody sent to this player by link
 let W, game = begin(0), who = kept.who // who asks on this floor: riya, kabir or mummy
 const both = l => kept.lang === 'en' ? [l.en, ''] : [l.say ?? l.text ?? l.hi, l.en] // the big line and the small one under it
-const put = (id, l) => draw($(id), () => { const [a, b] = both(l); $(id).textContent = a; $(id + '-en').textContent = b })
+const put = (id, l) => { $(id).classList.toggle('judge', !!l.judge); draw($(id), () => { const [a, b] = both(l); $(id).textContent = a; $(id + '-en').textContent = b }) }
 const ENGLISH = ['s5'] // the rounds that Riya has recorded in English too; elsewhere the English words are heard in Hinglish
 const voiceOf = (id, key, by = who) => clip(by === 'riya' && ENGLISH.includes(id) ? kept.lang : 'hi', id, key, by)
 const floorName = f => both(f)[0], shortName = f => kept.lang === 'en' ? f.en.split(',')[0] : f.se
@@ -150,19 +152,23 @@ async function redoable(run, signal) { // an answer that was heard wrongly can b
     const off = new AbortController(), again = new Promise(ok => { $('redo').onclick = () => { off.abort(); hush(); ok(null) } }); signal?.addEventListener('abort', () => off.abort())
     const end = await Promise.race([run(off.signal, back), again]); show('redo', false)
     if (end) return end
-    back = mark; clashed = back.clashed; told.length = back.told; used.length = back.used; pose(back.t ? 2 : 1)
+    back = mark; clashed = back.clashed; thrown = back.thrown; told.length = back.told; used.length = back.used; pose(back.t ? 2 : 1); show('stamp', false)
   }
 }
-const here = more => ({ told: told.length, used: used.length, clashed, ...more })
-const play = (r, signal) => { clashed = null; return redoable((off, back) => through(r, off, back), signal) }
+const here = more => ({ told: told.length, used: used.length, clashed, thrown, ...more })
+const play = (r, signal) => { clashed = letter = null; thrown = false; return redoable((off, back) => through(r, off, back), signal) }
 async function through(r, signal, back) {
-  const live = hold(signal); if (back?.t) return duel(null, r, signal, live, back)
+  const live = hold(signal); if (back?.about) return duel(back.heard, r, signal, live, back)
   let { state, own, quoted } = back || { state: start(r), own: null, quoted: null }, joke // own: what you said aloud and will hear again; quoted: that, in her voice, asked for at once
   $('replies').replaceChildren(); show('mic', false); show('down', false)
-  const lines = [...clips(r).map(c => voiceOf(r.id, c.key)), ...['hmm-1', 'hmm-2', ...(r.nodes ? ['won', 'lost'] : []), '3', 'rude', 'sad', ...(DOOR ? Object.keys(smalls[SMALL()]).filter(k => k.includes('-')) : [])].map(k => voiceOf(SMALL(), k))]
+  const lines = [...hers(r), ...clips(r).map(c => voiceOf(r.id, c.key)), ...['hmm-1', 'hmm-2', ...(r.nodes ? ['won', 'lost'] : []), '3', 'rude', 'sad', ...(DOOR ? Object.keys(smalls[SMALL()]).filter(k => k.includes('-')) : [])].map(k => voiceOf(SMALL(), k))]
   const lane = async () => { while (!state.end && !signal?.aborted && lines.length) await load(lines.shift()) } // three at a time, so that on a slow line the one that is needed now gets through
   only(lines); soon(load(voiceOf(r.id, question(r, state).key))).then(() => { lane(); lane(); lane() })
   while (!state.end) {
+    if (back?.twist || !back && court?.rounds && !thrown && due(r, state)) {
+      const heard = await twist(r, state.list.at(-1), signal, live, { state, own, quoted }, back); back = null
+      if (heard) return duel(heard, r, signal, live)
+    }
     const q = question(r, state)
     if (!back) await live(say(r.id, q.key, q))
     const at = here({ state, own, quoted }), heard = await live(choose(r, q, signal, false, back)), { pick, said, seal } = heard; back = null; if (said) mark = at
@@ -177,6 +183,7 @@ async function through(r, signal, back) {
     if (a.reply.react) { if (a.reply.outcome !== 'heart') pose(2); await live(say(r.id, q.key + '-' + (pick + 1), joke = a.reply.react)) }
     else if (!state.end) { noise('tick', 0.6); await live(wait(300)) }
   }
+  ruling(state.end.won)
   const { won, quote: first, finisher, line, key } = state.end, slips = $('replies'), read = r.nodes ? own : !won && first; show('mic', false); slips.replaceChildren(); slips.className = 'quotes'; if (!won) pose(2)
   if (read) {
     slips.append(slip(read, () => W.question(read.step)))
@@ -196,13 +203,14 @@ const DEPTH = () => who === 'mummy' ? 5 : game.floor ? 4 : 3 // so many answers 
 async function duel(heard, r, signal, live, back) {
   const about = back?.about || { text: heard.said, en: heard.said }
   for (let n = back?.n || 1; ; n++) {
+    if (back?.twist || !back && court?.rounds && !thrown && !heard.end && n === 2) { heard = await twist(r, { text: heard.said }, signal, live, { n, about, heard }, back) || heard; back = null }
     let { t, q } = back || {}
     if (!back) {
       clashed = heard.clash || clashed
       const own = mine(heard.voice), { x, y } = heard
       if (heard.end) {
         const won = heard.end === 'won', k = 'end-' + heard.end + '-' + (1 + Math.floor(Math.random() * (who === 'mummy' ? 2 : 3))), l = small(k), pair = x && filled({ say: "'{y}'... aur ab, '{x}'.", en: "'{y}'... and now, '{x}'." }, x, y)
-        show('mic', false)
+        show('mic', false); ruling(won)
         if (pair) { put('line', pair); $('replies').replaceChildren(...[y, x].map(l => slip(l, () => W.said))); await live(speak(own, both(pair)[0])) }
         await live(say(SMALL(), k, l)); return { won, joke: pair || l, about, who, round: r.id }
       }
@@ -214,11 +222,43 @@ async function duel(heard, r, signal, live, back) {
     const at = here({ t, q, n, about }); heard = await live(choose(t, q, signal, n + 1 === DEPTH(), back)); back = null; if (heard.said) mark = at
     told.push({ round: t.id, q: 'n1', ...(heard.said ? { said: heard.said, seal: heard.seal } : { pick: heard.pick }) })
     if (heard.pick != null) { // a reply was tapped or read out: her last word on it is written
-      const reply = q.replies[heard.pick]; await live(wait(420)); show('mic', false); await live(say(t.id, 'n1-' + (heard.pick + 1), reply.react))
+      const reply = q.replies[heard.pick]; ruling(reply.outcome === 'heart'); await live(wait(420)); show('mic', false); await live(say(t.id, 'n1-' + (heard.pick + 1), reply.react))
       $('replies').className = 'quotes'; $('replies').replaceChildren(slip(reply, () => W.said))
       return { won: reply.outcome === 'heart', joke: reply.react, about: reply, who, round: r.id }
     }
   }
+}
+
+// ---- the judge: from the second round on she throws something into it, and at the end of each round she gives marks
+let court = null, thrown = false // court: for this game, how many rounds are over and the best marks; null where she has no say. thrown: something has happened in this round
+const rule = (key, l) => { put('line', { ...l, judge: true }); return speak(voiceOf('judge', key, 'riya'), both(l)[0]) }
+const stamp = text => { const s = $('stamp'); s.textContent = text; show('stamp', false); s.offsetWidth; show('stamp') } // read once, so that it lands anew
+const hers = r => { // what she may need in this round is there before it is needed
+  if (!court) return []
+  court.spare = { true: spare('won'), false: spare('lost') }
+  return [...(court.rounds ? twists.filter(t => t.floor === floors[game.floor].id && !t.not.includes(r.id)).flatMap(t => [voiceOf('judge', t.id, 'riya'), voiceOf(t.id, 'n1')]) : [voiceOf('judge', 'intro', 'riya')]), ...['ruko', ...Object.values(court.spare)].map(k => voiceOf('judge', k, 'riya')), ...[1, 2, r.id].filter(k => smalls[SMALL()]['back-' + k]).map(k => voiceOf(SMALL(), 'back-' + k))]
+}
+const homeward = (r, about) => 'back-' + (!about && smalls[SMALL()]['back-' + r.id] ? r.id : 1 + again++ % 2) // back to the round; where her next question would hang in the air she names what it was about
+const spare = kind => pick(Object.keys(smalls.judge).filter(k => k.startsWith(kind)), kept.seen)
+async function twist(r, last, signal, live, more, back) { // gives back what was said of one's own to it, and nothing when a reply was tapped: then the round goes on where it was
+  const t = back?.twist || round(choice(twists, floors[game.floor].id, r.id, last.text + ' ' + (last.en || ''), kept.seen)?.id); thrown = true; if (!t) return
+  const q = { ...t.nodes.n1, key: 'n1' }
+  if (!back) {
+    kept.seen[t.id] = (kept.seen[t.id] || 0) + 1; keep(); for (const c of clips(t)) load(voiceOf(t.id, c.key))
+    show('mic', false); noise('knock'); stamp(W.twist); await live(rule('ruko', smalls.judge.ruko)); await live(rule(t.id, t.judge)); show('stamp', false)
+    await live(say(t.id, 'n1', q))
+  }
+  const at = here({ ...more, twist: t }), heard = await live(choose(t, q, signal, false, back)); if (heard.said) mark = at
+  told.push({ round: t.id, q: 'n1', ...(heard.said ? { said: heard.said, seal: heard.seal } : { pick: heard.pick }) })
+  if (heard.pick == null) return heard
+  await live(wait(420)); await live(say(t.id, 'n1-' + (heard.pick + 1), q.replies[heard.pick].react))
+  const k = homeward(r, more.about); await live(say(SMALL(), k, small(k)))
+}
+const ruling = won => { if (court) court.now = court.spare[won] }
+async function marks(live) { // the best of a game stand on the end card
+  const k = court.now, m = smalls.judge[k]; court.rounds++; kept.seen[k] = (kept.seen[k] || 0) + 1; keep(); if (!(court.best?.marks > m.marks)) court.best = m
+  noise('knock'); if (!court.met) { court.met = true; await live(rule('intro', smalls.judge.intro)) }
+  stamp(m.marks + '/10'); await live(rule(k, m)); await live(wait(300))
 }
 
 // ---- the way down
@@ -236,18 +276,20 @@ async function light(floor) {
   pose(1, floor)
   await Promise.race([$('tall').decode().catch(() => {}), wait(1500)]) // the room is lit when you come in
   ahead = [2, 0].map(n => { const i = new Image(); i.src = shot(floor, n) + side(); i.decode().catch(() => {}); return i })
-  if ($('talk').hidden) await walk(floor, () => { words(); hearts(game.hearts); $('line').draw = null; $('line').textContent = $('line-en').textContent = ''; $('replies').replaceChildren(); for (const id of ['mic', 'redo', 'down']) show(id, false); screen('talk') })?.updateCallbackDone
+  if ($('talk').hidden) await walk(floor, () => { words(); hearts(game.hearts); $('line').draw = null; $('line').textContent = $('line-en').textContent = ''; $('replies').replaceChildren(); for (const id of ['mic', 'redo', 'down', 'stamp']) show(id, false); screen('talk') })?.updateCallbackDone
 }
 function ready(floor, from) { // the next room and its first line are fetched while she has the last word
   const id = pick(floors[floor].rounds, kept.seen), by = asks(floor)
   new Image().src = shot(floor, 1, by) + side(); load(voiceOf(id, round(id, by).start || 'q1', by))
 }
-async function turn(r, end, label) { // the button down; as long as you stay, she has one more thing to say
+async function turn(r, end, label) { // the judge gives her marks, and the button down; as long as you stay, she has one more thing to say
+  if (court) await wait(900) // first the heart
   draw($('down'), () => { $('down').textContent = W[label] }); show('down')
-  const go = new Promise(ok => { $('down').onclick = ok })
+  const off = new AbortController(), go = new Promise(ok => { $('down').onclick = () => { off.abort(); ok() } })
+  if (court) await Promise.race([go, marks(hold(off.signal))])
   await Promise.race([go, wait(end.won ? 300 : 900)])
   if (r.after) say(r.id, 'after', r.after)
-  await go; hush(); show('down', false)
+  await go; hush(); show('down', false); show('stamp', false)
 }
 async function door() { // null when her line cannot be heard: nobody loses a heart to a slow line. When you leave she says one thing, always in the same words; only her voice tells how she means it
   const fine = Math.random() < 0.5, key = 'door-' + ((fine ? 1 : 3) + Math.floor(Math.random() * 2)), box = $('replies'), tell = () => say(SMALL(), key, small(key))
@@ -276,7 +318,7 @@ async function visit() { // the last heart is broken: you fall through the house
 let playing = false // one game at a time, however often the button is tapped
 async function enter(floor, lost) { if (playing) return; playing = true; try { await descend(floor, lost) } finally { playing = false } }
 async function descend(floor, lost) { // lost: the round that broke the last heart; it is asked again, with three new hearts
-  unlock(); document.fonts.load('1em Kalam'); noise('knock', 0.6); game = begin(floor); deaf = false; told = []; trail()
+  unlock(); document.fonts.load('1em Kalam'); noise('knock', 0.6); game = begin(floor); deaf = false; told = []; trail(); court = { rounds: 0 }
   const says = DOOR ? doors(floor, LOWEST) : new Set()
   while (!game.over) {
     const was = game.floor, r = await room(was, lost); kept.reached = Math.max(kept.reached, was); keep()
@@ -294,8 +336,8 @@ async function descend(floor, lost) { // lost: the round that broke the last hea
     }
     if (game.over) {
       tally('games', [floor + 1, was + 1, game.hearts])
-      const mummy = falls() ? await visit() : null
-      refresh = () => card(end, mummy); return void walk(was, () => { refresh(); screen('end'); paper('shut'); setTimeout(() => { if (sheet === 'shut' && document.body.dataset.screen === 'end') { paper('ask'); noise('knock', 0.5); $('paper').focus({ preventScroll: true }) } }, 2200) })
+      const mummy = falls() ? await visit() : null, { best } = court; court = null
+      refresh = () => card(end, mummy, best); return void walk(was, () => { refresh(); screen('end'); paper('shut'); setTimeout(() => { if (sheet === 'shut' && document.body.dataset.screen === 'end') { paper('ask'); noise('knock', 0.5); $('paper').focus({ preventScroll: true }) } }, 2200) })
     }
     if (game.floor !== was) { await walk(was, () => { lookAt(was); show('door', false); screen('house') })?.finished; lookAt(game.floor); words(); noise('drop'); await wait(1900) }
   }
@@ -311,7 +353,7 @@ function send() { // sent twice is counted once, see api/count.js
   for (const m of kept.marks) fetch('api/count', { method: 'POST', keepalive: true, body: JSON.stringify(m) }).then(a => { if (a.ok || a.status === 400) { kept.marks = kept.marks.filter(x => x !== m); keep() } }).catch(() => {})
 }
 
-function card(end, mummy) { // her last line stands large, what you said small under it; then Mummy's
+function card(end, mummy, best) { // her last line stands large, what you said small under it; then Mummy's
   const won = game.over === 'forgiven', f = floors[game.floor]
   $('end-picture').src = shot(game.floor, 0) + side(); $('end-big').textContent = won ? W.forgiven : game.floor + 1; $('end-big').className = won ? 'big words' : 'big'
   $('end-house').replaceChildren(...[...$('floors').children].map((li, i) => { // the house, small: lit where you were
@@ -319,9 +361,10 @@ function card(end, mummy) { // her last line stands large, what you said small u
   }))
   $('end-where').textContent = won ? '' : W.reached(shortName(f)); $('end-hearts').textContent = won ? W.left(game.hearts) : ''
   $('end-quotes').replaceChildren(...[end, mummy].filter(Boolean).map(e => { const b = slip(e.joke, () => about(e.about)); b.prepend(el('b', '', NAME[e.who])); return b }))
+  show('end-judge', !!best); if (best) $('end-judge').replaceChildren(el('b', '', best.marks + '/10'), el('span', '', both(best)[0]))
   $('again').textContent = won ? W.again : W.from(shortName(f)); $('again').onclick = () => won ? enter(0) : enter(game.floor, end.round)
   $('share').onclick = async () => {
-    const text = won ? W.bragWon : W.brag(NAME[end.who], both(end.joke)[0], shortName(f)), link = location.origin + location.pathname
+    const text = (won ? W.bragWon : W.brag(NAME[end.who], both(end.joke)[0], shortName(f))) + (best ? ' ' + W.bragJudge(best.marks, both(best)[0]) : ''), link = location.origin + location.pathname
     try { if (navigator.share) return await navigator.share({ text, url: link }); await navigator.clipboard.writeText(text + ' ' + link); $('share').textContent = W.copied } catch {}
   }
 }
