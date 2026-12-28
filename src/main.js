@@ -227,8 +227,8 @@ async function room(floor, id) { // you come into this floor's room; the round t
   kept.seen[r.id] = (kept.seen[r.id] || 0) + 1; keep(); await light(floor)
   return r
 }
-// Somebody stands in the room, always still. 1: with the back to you, 2: turned round, 0: gone, only the room. A floor without such pictures ("figure" in floors.json) shows its room.
-const side = () => $('tall').currentSrc.includes('-wide') ? '-wide.webp' : '-tall.webp', shot = (floor, n, by = who) => 'floors/' + floors[floor].id + (n && floors[floor].figure?.includes(by) ? '-' + by + '-' + n : '')
+// Somebody stands in the room, always still. 1: with the back to you, 2: turned round, 0: gone, only the room. "figure" in floors.json says how many such pictures a floor has of whom; without any it shows its room.
+const side = () => $('tall').currentSrc.includes('-wide') ? '-wide.webp' : '-tall.webp', shot = (floor, n, by = who) => 'floors/' + floors[floor].id + ((n = Math.min(n, floors[floor].figure?.[by] || 0)) ? '-' + by + '-' + n : '')
 function pose(n, floor = game.floor) { const s = shot(floor, n); if ($('tall').getAttribute('src') !== s + '-tall.webp') { $('wide').srcset = s + '-wide.webp'; $('tall').src = s + '-tall.webp' } }
 let ahead = [] // the next pictures of this room wait ready, so that the cut has no gap
 async function light(floor) {
@@ -395,7 +395,6 @@ $('enter').onclick = () => enter(0); $('map').onclick = () => { if (playing) ret
 addEventListener('resize', () => { if (document.body.dataset.screen === 'house') lookAt(game.floor, !$('door').hidden) })
 
 home()
-new Image().src = 'floors/' + floors[0].id + '-tall.webp'
-const first = () => { const id = pick(floors[0].rounds, kept.seen); return load(voiceOf(id, round(id).start || 'q1')) } // the first line is there before the door opens
+const first = () => { new Image().src = shot(0, 1, kept.who) + side(); const id = pick(floors[0].rounds, kept.seen); return load(voiceOf(id, round(id).start || 'q1')) } // the first line and the first picture are there before the door opens
 await soon(first())
 $('enter').disabled = false; words(); send(); letters()

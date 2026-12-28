@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { start, question, answer } from '../src/engine.js'
 import { HEARTS, begin, after, strike, doors, pick } from '../src/house.js'
 import { clips, worded, filled, rest } from '../src/lines.js'
@@ -179,4 +179,7 @@ test('a recording is lifted to the loudness of a voice, and only true silence is
   assert.ok(top > 0.05 && top <= 1); assert.equal(w.length, 16000); assert.equal(lift(new Float32Array(16000)), null)
   assert.equal(seconds(lift(x), 'audio/wav'), 32044 / 32000)
   const loud = new Int16Array(lift(x.map(v => v * 900)).slice(44)); assert.ok(Math.abs(Math.max(...loud) / 32768 - 0.9) < 0.01)
+})
+test('every picture of a person that a floor promises is there, tall and wide', () => {
+  for (const f of read('floors.json')) for (const [by, n] of Object.entries(f.figure || {})) for (let i = 1; i <= n; i++) for (const s of ['tall', 'wide']) assert.ok(existsSync(new URL('../public/floors/' + [f.id, by, i, s].join('-') + '.webp', import.meta.url)), [f.id, by, i, s].join('-'))
 })
