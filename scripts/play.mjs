@@ -1,8 +1,9 @@
 // Plays the game in a browser and takes pictures. CHROME=... node scripts/play.mjs <folder> <width> <height> <floor 1-7> <lang> <how each round goes: w or l, such as llw> [wav file for the microphone]
 import { chromium } from 'playwright-core'
 import { readFileSync } from 'node:fs'
+import { worded } from '../src/lines.js'
 const [out, w, h, floor, lang, plan, wav] = process.argv.slice(2), read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url)))
-const cases = read('cases.json'), talks = read('talks.json'), t0 = Date.now(), say = (...x) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...x)
+const hers = process.env.WHO === 'kabir' ? read('kabir.json') : {}, [cases, talks] = ['cases', 'talks'].map(f => read(f + '.json').map(r => worded(r, hers[r.id]))), t0 = Date.now(), say = (...x) => console.log(((Date.now() - t0) / 1000).toFixed(1) + 's', ...x)
 const b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--autoplay-policy=no-user-gesture-required', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(wav ? ['--use-file-for-fake-audio-capture=' + wav + '%noloop'] : [])] })
 const p = await (await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: +(process.env.DPR || 1), hasTouch: +w < 800 })).newPage()
 p.on('pageerror', e => say('ERROR', e.message)); p.on('response', r => { if (r.status() >= 400) say(r.status(), r.url().split('/').slice(3).join('/')) })
@@ -12,7 +13,7 @@ if (process.env.VIA) await p.goto(process.env.VIA) // a share link opens the doo
 let bytes = 0; const net = await p.context().newCDPSession(p); await net.send('Network.enable'); await net.send('Network.setCacheDisabled', { cacheDisabled: true }); net.on('Network.loadingFinished', e => { bytes += e.encodedDataLength })
 let n = 0; const shot = async name => p.screenshot({ path: out + '/' + String(n++).padStart(2, '0') + '-' + name + '.png' })
 await p.goto((process.env.AT || 'http://127.0.0.1:4791/') + (floor > 1 ? '?open&' : '?') + (process.env.DOOR ? 'door&' : '') + 'lang=' + lang + (process.env.ROUND ? '&round=' + process.env.ROUND : '')); await p.waitForFunction(() => !document.querySelector('#enter').disabled); await p.waitForTimeout(600); say((bytes / 1e6).toFixed(2) + ' MB until the door opens')
-await shot('door'); const press = async l => +w < 800 ? l.tap() : l.click()
+await shot('door'); if (process.env.WHO) await p.locator('[data-who=' + process.env.WHO + ']').click(); const press = async l => +w < 800 ? l.tap() : l.click()
 await press(+floor > 1 ? p.locator('.room').nth(floor - 1) : p.locator('#enter'))
 const lineIs = l => (lang === 'en' ? l.en : l.say)
 for (const how of plan) {
