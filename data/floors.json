@@ -1,6 +1,6 @@
 [
  {"id":"chhat","hi":"Chhat","se":"Chhat","en":"The roof","mirchi":1,"figure":{"riya":1,"kabir":1},"rounds":["sabse-sundar","s25","s1","s4","s3","n9","n19","n13"]},
- {"id":"kamra","hi":"Kamra","se":"Kamre","en":"The bedroom","mirchi":1,"rounds":["s24","s22","a1","s14","b5","n7","n14","n20"]},
+ {"id":"kamra","figure":{"riya":1},"hi":"Kamra","se":"Kamre","en":"The bedroom","mirchi":1,"rounds":["s24","s22","a1","s14","b5","n7","n14","n20"]},
  {"id":"rasoi","hi":"Rasoi","se":"Rasoi","en":"The kitchen","mirchi":2,"rounds":["a3","b2","s13","s15","n3","n15","n1"]},
  {"id":"tv","hi":"TV wala kamra","se":"TV wale kamre","en":"The TV room","mirchi":2,"rounds":["a2","s2","s23","s21","n6","n12","n22"]},
  {"id":"cafe","hi":"Cafe","se":"Cafe","en":"The cafe","mirchi":3,"rounds":["b3","s12","s11","s5","b4","n16","n23","n4"]},
