@@ -118,7 +118,8 @@ header{view-transition-name:top}.paper{view-transition-name:paper}.panel{view-tr
 .fixing #heard-fix{background:var(--marigold);color:var(--ink);box-shadow:none}
 .heard.fixing{position:fixed;z-index:5;inset:calc(max(12px,env(safe-area-inset-top)) + 58px) var(--gap) auto;max-width:430px;margin-inline:auto;padding:12px;border-radius:14px;background:#120b08;box-shadow:0 0 0 100vmax #0b0705e0} /* above the keyboard */
 /* the judge: a stamp on the room, and her words where everybody's words stand */
-.stamp{position:absolute;z-index:2;top:15vh;left:50%;translate:-50% 0;rotate:-7deg;padding:.16em .42em .02em;border-radius:10px;background:var(--paper);color:var(--maroon);font:400 clamp(46px,14vw,64px)/1 Modak,serif;white-space:nowrap;box-shadow:0 0 0 5px var(--paper),0 0 0 9px var(--maroon),0 18px 40px 6px #000b;animation:stamp .28s cubic-bezier(.3,0,.2,1.3) both}
+.stamp{position:absolute;z-index:2;top:clamp(72px,11vh,100px);right:20px;width:min-content;rotate:-7deg;padding:.2em .4em .06em;border-radius:10px;background:var(--paper);color:var(--maroon);font:400 clamp(30px,9.4vw,40px)/.92 Modak,serif;text-align:center;box-shadow:0 0 0 5px var(--paper),0 0 0 9px var(--maroon),0 18px 40px 6px #000b;animation:stamp .28s cubic-bezier(.3,0,.2,1.3) both}
+.stamp.left{right:auto;left:20px} /* on the empty side of the wall, never over a head */
 @keyframes stamp{0%{opacity:0;scale:1.9}to{opacity:1;scale:1}}
 .line.judge{color:var(--marigold)}.line.judge:not(:empty)::before{content:"Judge";display:block;width:max-content;margin-bottom:5px;padding:3px 9px 0;border-radius:6px;background:var(--maroon);color:var(--paper);font:400 17px/1.2 Modak,serif;text-shadow:none}
 .verdict{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:600;line-height:1.2}
@@ -162,7 +163,7 @@ header{view-transition-name:top}.paper{view-transition-name:paper}.panel{view-tr
 @media (orientation:landscape) and (min-width:820px),(orientation:landscape) and (max-height:520px){
  .sky{height:clamp(150px,25vh,260px)}h1{font-size:min(7.6vw,16vh)}h1 br{display:none}.door .lead{font-size:27px}.door .small{font-size:16px}
  ol li{grid-template-columns:46px min(58vw,104vh)}
- .panel::before{display:none}.stamp{left:24%;top:38%}
+ .panel::before{display:none}.stamp,.stamp.left{left:2.6vw;right:auto;top:22%;font-size:clamp(34px,3.8vw,60px)}
  .talk::after,.end::after{height:auto;inset:0;background:linear-gradient(90deg,#120b0800 38%,#120b08d9 57%,#120b08f5 64%)}
  .panel{inset:0 6vw 0 auto;width:440px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:center}
  .door{inset:0 0 0 auto;width:min(38vw,480px);padding:0 5vw 0 0;align-content:center;justify-items:start;text-align:left;background:none}
@@ -178,7 +179,7 @@ header{view-transition-name:top}.paper{view-transition-name:paper}.panel{view-tr
  .mic{min-height:46px;margin-top:8px}.ring{width:42px;height:42px}
  .go{min-height:46px;margin-top:10px;font-size:18px}.row{margin-top:12px}.soft{min-height:44px}
  .quotes{margin:8px 0 4px;gap:7px;min-height:auto}.quotes blockquote{padding:7px 12px 4px;font-size:17px}.lost,.kept{margin-top:4px;font-size:16px}
- .stamp{font-size:42px}.verdict{margin:6px 0;font-size:14px}.verdict b{font-size:18px}
+.verdict{margin:6px 0;font-size:14px}.verdict b{font-size:18px}
  .big{font-size:84px}.big.words,.big.words:lang(en){font-size:50px}.mini,.end .panel .mini,.end .panel:has(blockquote+blockquote) .reach,.end .panel:has(.verdict:not([hidden])) .reach:not(:has(.words)),.end .panel:has(.verdict:not([hidden])) .quotes:has(blockquote+blockquote) small{display:none}
  h1{font-size:min(6.4vw,16vh)}.door{width:40vw;padding:52px max(14px,env(safe-area-inset-right)) 8px 0;align-content:safe center;overflow-y:auto}.door .lead{font-size:18px}.door .small{font-size:13px}.who button{min-height:40px}
  .paper{top:58px;inset-inline:max(14px,env(safe-area-inset-left)) auto;width:calc(45vw - 34px);max-height:calc(100% - 66px);overflow-y:auto;padding:8px 12px 10px}.paper h2 button{font-size:19px}.paper textarea,.paper input{padding:6px 10px;font-size:16px}.paper .go{min-height:44px}.paper.open{width:calc(45vw - 34px);top:58px;padding:8px 12px 10px}.paper.open h2 button{font-size:19px}.paper.open .ask{margin-bottom:6px;font-size:14px}.paper .row{margin-top:8px}.paper .fine{margin-top:6px;font-size:11px}

@@ -266,7 +266,6 @@
  },
  {
   "id": "t-itni-jaldi",
-  "keep": true,
   "when": "names one harmless thing, food, place, brand or film, and nothing more; not a person and not a complaint",
   "line": {
    "say": "{x}? Itni jaldi? Yeh jawaab toh pehle se ready tha.",
@@ -479,7 +478,6 @@
  },
  {
   "id": "t-meetha",
-  "keep": true,
   "when": "tells the one who asks something sweet or full of praise: \"I love you\", \"only you\", \"you are the best\"; not a joke at her expense, not a plan, not a plain fact",
   "line": {
    "say": "'{x}.' Itna meetha? Jab bhi aisa bolte ho, ghar mein kuch toota hota hai.",
@@ -1222,7 +1220,6 @@
  },
  {
   "id": "t-dil-ki-baat",
-  "keep": true,
   "when": "tells something real about themselves that she did not know: a fear, a shy feeling, a worry about work or money, a secret habit; not a joke and not something she did",
   "line": {
    "say": "'{x}.' Itne din se saath hain, aur yeh mujhe ek game se pata chala.",
@@ -1276,7 +1273,6 @@
  },
  {
   "id": "t-kis-number-pe",
-  "keep": true,
   "when": "says that food, sleep, a match, money or the phone matters more than the one who asks",
   "line": {
    "say": "'{x}.' Achha. Pehle yeh, phir main. Samajh gayi.",
@@ -1330,7 +1326,6 @@
  },
  {
   "id": "t-interesting",
-  "keep": true,
   "when": "a claim, an opinion or a quick answer that a mother would raise her eyebrows at",
   "line": {
    "say": "'{x}.' Theek hai. Yeh main tumhari Mummy ko forward kar rahi hoon.",
@@ -1437,7 +1432,6 @@
  },
  {
   "id": "t-alag-duniya",
-  "keep": true,
   "when": "imagines another life, a next birth, a dream, a big purchase or an absurd future; not something that really happened",
   "line": {
    "say": "{x}? Achha. Poori duniya bana li tumne.",
@@ -2816,7 +2810,6 @@
  },
  {
   "id": "u-kisne-sikhaya",
-  "keep": true,
   "when": "clever, filmy or unusual words, an English phrase",
   "line": {
    "say": "'{x}.' Yeh tumhari line toh nahi hai.",

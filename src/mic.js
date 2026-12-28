@@ -1,5 +1,5 @@
 // The microphone: tap, speak; it stops by itself when you have been quiet for a moment, and at once when you tap again.
-// Two ears. The browser's own comes first: it writes along while one speaks. Where there is none, or it fails, a recording goes to Sarvam. Never both at once: a phone gives its microphone to one of them only.
+// Two ears. Sarvam's Saaras listens: a recording goes there. The browser's own ear takes over only when Saaras is away: no answer, or nothing left to spend today. Never both at once: a phone gives its microphone to one of them only.
 import { session } from './voice.js'
 import { ear, lift, clear, joined } from './ear.js'
 const Ear = window.SpeechRecognition || window.webkitSpeechRecognition
@@ -7,25 +7,14 @@ const canRecord = () => Boolean(navigator.mediaDevices?.getUserMedia && window.M
 export const canHear = () => Boolean(Ear) || canRecord()
 const QUIET = 1800, LONGEST = 15000, PAUSE = 2000, NOTHING = 8000
 let stop = null, given = Promise.resolve() // given: the microphone is back
-const PHONE = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)
-const PHONE_SAARAS_FIRST = false // true: on a phone Sarvam listens from the start
-let dead = !Ear || PHONE && PHONE_SAARAS_FIRST && canRecord() || new URLSearchParams(location.search).get('ear') === 'saaras', skip = false, misses = 0
+let away = !canRecord(), dead = !Ear, misses = 0 // dead: the browser's ear does not work here
+export const saarasAway = () => { away = true }
 export const enough = () => stop?.() // the second tap
-export const writesAlong = () => !dead && !skip // when it heard nothing, Sarvam listens the next time; after an error, or nothing three times in a row, from then on
+export const writesAlong = () => away && !dead
 
-// The browser's ear often gives nothing for one single word. On a computer a recording runs beside it and takes its place then; a phone cannot do both.
-const TOGETHER = canRecord() && !PHONE
-export async function dictate(how) { // words: the guesses, best first; none when this ear heard nothing; null when it does not work here. audio: the recording made beside it, only when there are no words
-  await given; if (how.signal.aborted) return { words: [] }; session('play-and-record')
-  const off = new AbortController(); how.signal.addEventListener('abort', () => off.abort()); let some = false
-  try {
-    const beside = TOGETHER ? record({ onLevel: () => {}, signal: off.signal, beside: true }).catch(() => null) : Promise.resolve(null)
-    beside.then(a => { if (a && !some) stop?.() }) // somebody spoke and is quiet again, and still no word: do not wait any longer
-    const words = await write({ ...how, onWords: t => { some = true; how.onWords(t) } })
-    if (words?.length || how.signal.aborted) { off.abort(); return { words: words || [] } }
-    const audio = await beside; if (audio) { skip = false; misses = 0 }
-    return { words, audio }
-  } finally { off.abort(); session('playback') }
+export async function dictate(how) { // the guesses, best first; none when it heard nothing; null when it does not work here
+  await given; if (how.signal.aborted) return []; session('play-and-record')
+  try { return await write(how) } finally { session('playback') }
 }
 const write = ({ lang, onOpen, onWords, signal }) => new Promise(done => {
   const r = new Ear(); let words = [], quiet, fail = null, on = false
@@ -35,7 +24,7 @@ const write = ({ lang, onOpen, onWords, signal }) => new Promise(done => {
     if (signal.aborted) return done([])
     if (words.length) { misses = 0; return done(words) }
     if (fail && fail !== 'no-speech' || ++misses > 2) dead = true
-    skip = true; done(dead ? null : [])
+    done(dead ? null : [])
   }
   const halt = () => { clearTimeout(quiet); quiet = setTimeout(end, 1500); try { r.stop() } catch {} } // some never say that they have stopped
   const after = ms => { clearTimeout(quiet); quiet = setTimeout(halt, ms) }
@@ -56,21 +45,21 @@ const write = ({ lang, onOpen, onWords, signal }) => new Promise(done => {
 })
 
 export async function listen(how) { // a recording; null when it was called off; false when the microphone gave no sound at all; '' when nobody spoke clearly above the room
-  await given; skip = false; if (how.signal?.aborted) return null; session('play-and-record')
+  await given; if (how.signal?.aborted) return null; session('play-and-record')
   try { return await record(how) } finally { session('playback') }
 }
-async function record({ onLevel, signal, beside }) {
+async function record({ onLevel, signal }) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1 } }) // she is silent by now; the echo filter only swallows the first word after her line
-  try { return signal?.aborted ? null : await take(stream, onLevel, signal, beside) } finally { stream.getTracks().forEach(t => t.stop()) } // aborted: a reply was tapped while the phone was asking for permission
+  try { return signal?.aborted ? null : await take(stream, onLevel, signal) } finally { stream.getTracks().forEach(t => t.stop()) } // aborted: a reply was tapped while the phone was asking for permission
 }
-async function take(stream, onLevel, signal, beside) {
+async function take(stream, onLevel, signal) {
   const ctx = new AudioContext(), meter = ctx.createAnalyser(), wave = new Float32Array(2048), quiet = ear(); meter.fftSize = 2048
   ctx.createMediaStreamSource(stream).connect(meter); ctx.resume()
   const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t))
   const rec = new MediaRecorder(stream, { ...(type && { mimeType: type }), audioBitsPerSecond: 64000 }), parts = []
   rec.ondataavailable = e => e.data.size && parts.push(e.data)
   const t0 = performance.now(), done = new Promise(ok => { rec.onstop = ok }), levels = []; let loud = 0.002
-  const finish = () => { if (rec.state !== 'inactive') rec.stop() }; if (!beside) stop = finish
+  const finish = () => { if (rec.state !== 'inactive') rec.stop() }; stop = finish
   signal?.addEventListener('abort', finish); rec.start()
   const timer = setInterval(() => {
     meter.getFloatTimeDomainData(wave); const v = Math.sqrt(wave.reduce((s, x) => s + x * x, 0) / wave.length), t = performance.now()
@@ -78,7 +67,7 @@ async function take(stream, onLevel, signal, beside) {
     levels.push(v); loud = Math.max(loud * 0.98, v); onLevel(v / loud)
     const still = quiet(v, t); if (still ? still > QUIET : t - t0 > NOTHING) finish(); if (t - t0 > LONGEST) finish()
   }, 50)
-  await done; clearInterval(timer); if (!beside) stop = null; ctx.close()
+  await done; clearInterval(timer); stop = null; ctx.close()
   if (signal?.aborted) return null
   if (levels.some(v => v) && !clear(levels)) return ''
   const sound = new Blob(parts, { type: rec.mimeType.split(';')[0] })

@@ -156,7 +156,6 @@ test('every explosion: two shouts, one way out, the same bombshells for Riya and
 test('a question that names a thing needs that thing in the answer', async () => {
   const { fits } = await import('../lib/live.js')
   for (const [id, yes, no] of [['t-phone', 'phone silent पे था', 'light चली गई थी, मैं तो पसीने में उठी'], ['m12', 'battery khatam thi', 'cab nahi mili'], ['t-shayad', 'शायद बारह बजे', 'around four thousand'], ['t-theek-thaak', 'theek tha', 'thoda thoda'], ['t-neend', 'सो रहा था', 'सोमवार को मिलते हैं'], ['m15', 'sorry Mummy', 'nahi Mummy']]) { assert.ok(fits(id, yes), id + ' ' + yes); assert.ok(!fits(id, no), id + ' ' + no) }
-  assert.equal(traps.filter(t => t.keep).length, 7); assert.ok(traps.filter(t => t.keep).every(t => rest(t.line)))
 })
 
 test('without a model she still explodes, still asks, and still hears real distress', async () => {
@@ -165,6 +164,18 @@ test('without a model she still explodes, still asks, and still hears real distr
   for (const said of ['main kabhi nahi bhool ga tha', 'office mein tha', 'drama dekh raha tha', 'मैंने झूठ नहीं बोला']) assert.ok(t('riya', said).trap, said)
   assert.equal(t('riya', 'jeene ka mann nahi karta').kind, 'sad'); assert.deepEqual(t('riya', 'office mein tha', { last: true }), { end: 'won' })
   for (const who of ['riya', 'mummy']) for (let i = 0; i < 40; i++) { const a = t(who, 'main ghar pe tha', { used: traps.slice(0, i).map(x => x.id) }); assert.equal(/^m/.test(a.trap), who === 'mummy'); assert.ok(a.x.say) }
+})
+
+test('her own new lines: only clean ones, only names that were said, and replies whose answers are recorded', async () => {
+  process.env.SARVAM_API_KEY ||= 'test'; const { lines, ALWAYS } = await import('../lib/writer.js'), was = globalThis.fetch, say = ['PRIYA KE SAATH?!', 'Gyarah baje soye the na? (1)', 'Usne tumhein kya bola?'], en = ['WITH PRIYA?!', 'You slept at eleven, right?', 'What did she tell you?'], hi = ['PRIYA के साथ?!', 'ग्यारह बजे सोए थे ना?', 'उसने तुम्हें क्या बोला?']
+  let o; globalThis.fetch = async () => Response.json({ usage: {}, choices: [{ message: { content: JSON.stringify(o) } }] })
+  const get = more => { o = { heat: 3, shout: say[0], jab: say[1], from: 1, ask: say[2], hi, en, ...more }; return lines({ who: 'riya', entered: [{ question: 'Kab soye?', said: 'ग्यारह बजे' }, { question: 'Kiske saath?', said: 'प्रिया के साथ' }] }) }
+  try {
+    const l = await get(); assert.deepEqual([l.shout.hi, l.jab.say, l.ask.say], ['priya के साथ?!', 'Gyarah baje soye the na?', 'Usne tumhe kya bola?'])
+    assert.equal((await get({ en: [en[0], en[1], 'What did Neha tell you?'] })).ask, null, 'nobody spoke of Neha'); assert.equal((await get({ ask: 'Bolo.' })).ask, null); assert.equal((await get({ heat: 0 })).ask, null, 'no question to somebody who is down')
+    for (const bad of [{ jab: 'x {"ask": 1}' }, { heat: 7 }, { hi: hi.slice(0, 1) }, { shout: 'one two three four five six seven eight nine ten eleven' }, { en: ['See him', 'You told Rohan that', 'And?'] }]) assert.equal(await get(bad), null, JSON.stringify(bad))
+  } finally { globalThis.fetch = was }
+  for (const [who, sets] of Object.entries(ALWAYS)) sets.forEach((set, i) => { for (const [id, n, text, en] of set) { const r = traps.find(x => x.id === id).nodes.n1.replies[n - 1]; assert.equal(r.outcome === 'heart', !i, id + n); assert.equal(/^m/.test(id), who === 'mummy'); assert.ok(r.react.say && text && en) } })
 })
 
 test('spoken words are kept as they were said', () => {
@@ -188,6 +199,7 @@ test('the pots: one visitor, one day, and a link with a word of its own', async 
   process.env.POT_JUDGES = 'j'; process.env.POT_FILM = 'f'; const from = (ip, word = '') => new Request('http://x/api/hear' + word, { headers: { 'x-forwarded-for': ip } })
   assert.deepEqual([pot(from('1')), pot(from('1', '?from=j')), pot(from('1', '?from=f'), 0), pot(from('1', '?from=f'), Date.parse('2026-12-31')), pot(from('1', '?from=x')), pot(from('1', '?from='))], ['public', 'judges', 'film', 'public', 'public', 'public'])
   assert.deepEqual([await afford(from('1'), 150), await afford(from('1'), 60), await afford(from('1'), 49.2), await afford(from('1'), 1)], [true, false, true, false])
+  assert.deepEqual([await afford(from('6'), 200, true), await afford(from('6'), 200, true)], [true, true], 'only asked')
   assert.deepEqual([await afford(from('2'), 200), await afford(from('3'), 101), await afford(from('3'), 100), await afford(from('4'), 1)], [true, false, true, false], 'five a day for all')
   assert.deepEqual([await afford(from('1', '?from=j'), 600), await afford(from('1', '?from=j'), 1), await afford(from('9', '?from=j'), 600)], [true, false, true], 'the judges do not notice that')
   assert.ok(Object.values(POTS).reduce((n, p) => n + p.all, 0) <= 64)
